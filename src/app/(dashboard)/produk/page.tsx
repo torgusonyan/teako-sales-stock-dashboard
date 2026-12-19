@@ -1,4 +1,5 @@
 import PageHeader from "@/components/PageHeader";
+import DeleteButton from "@/components/DeleteButton";
 import { getProducts } from "@/lib/queries";
 import { nextCode } from "@/lib/next-code";
 import { formatIDR } from "@/lib/format";
@@ -18,7 +19,7 @@ export default async function ProdukPage() {
       <PageHeader title="Kelola Produk" showBack />
 
       <form action={createProduct} className="card grid grid-cols-1 gap-4">
-        <label className="space-y-1">
+        <label className="field">
           <span className="text-sm">ID Produk</span>
           <input
             name="id_product"
@@ -30,15 +31,15 @@ export default async function ProdukPage() {
             Saran otomatis: <b>{suggested}</b> (boleh diubah)
           </span>
         </label>
-        <label className="space-y-1">
+        <label className="field">
           <span className="text-sm">Nama Produk</span>
           <input name="nama_produk" className="input" required />
         </label>
-        <label className="space-y-1">
+        <label className="field">
           <span className="text-sm">Tipe Produk</span>
           <input name="tipe_produk" className="input" placeholder="mis. Material Struktur" />
         </label>
-        <label className="space-y-1">
+        <label className="field">
           <span className="text-sm">Harga Modal (IDR)</span>
           <input name="harga_modal" type="number" step="0.01" className="input" defaultValue={0} />
           <span className="text-xs" style={{ color: "var(--muted)" }}>
@@ -59,12 +60,7 @@ export default async function ProdukPage() {
                 {p.id_product} · {p.tipe_produk ?? "-"} · modal {formatIDR(p.harga_modal)}
               </div>
             </div>
-            <form action={deleteProduct}>
-              <input type="hidden" name="id_product" value={p.id_product} />
-              <button className="btn btn-ghost px-4 py-2 text-red-600" type="submit">
-                Hapus
-              </button>
-            </form>
+            <DeleteButton action={deleteProduct} id={p.id_product} idField="id_product" />
           </div>
         ))}
         {products.length === 0 && (

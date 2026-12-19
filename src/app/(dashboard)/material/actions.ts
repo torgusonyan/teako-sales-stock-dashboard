@@ -21,10 +21,12 @@ export async function createMaterial(formData: FormData): Promise<void> {
   revalidatePath("/input-stok");
 }
 
-export async function deleteMaterial(formData: FormData): Promise<void> {
+export async function deleteMaterial(formData: FormData) {
   const supabase = createClient();
   const id = String(formData.get("id_material") || "");
-  await supabase.from("materials").delete().eq("id_material", id);
+  const { error } = await supabase.from("materials").delete().eq("id_material", id);
+  if (error) return { ok: false, message: error.message };
   revalidatePath("/material");
   revalidatePath("/input-stok");
+  return { ok: true, message: "Terhapus." };
 }
