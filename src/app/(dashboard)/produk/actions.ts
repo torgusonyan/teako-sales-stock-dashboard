@@ -27,6 +27,28 @@ export async function createProduct(formData: FormData) {
   return { ok: true, message: "Produk ditambahkan." };
 }
 
+export async function updateProduct(formData: FormData) {
+  const supabase = createClient();
+  const id = String(formData.get("id_product") || "");
+  const nama_produk = String(formData.get("nama_produk") || "").trim();
+  if (!id || !nama_produk) return { ok: false, message: "Nama produk wajib diisi." };
+
+  const { error } = await supabase
+    .from("products")
+    .update({
+      nama_produk,
+      harga_modal: Number(formData.get("harga_modal") || 0),
+      harga_jual: Number(formData.get("harga_jual") || 0),
+    })
+    .eq("id_product", id);
+  if (error) return { ok: false, message: error.message };
+
+  revalidatePath("/produk");
+  revalidatePath("/input-penjualan");
+  revalidatePath("/");
+  return { ok: true, message: "Produk diperbarui." };
+}
+
 export async function deleteProduct(formData: FormData) {
   const supabase = createClient();
   const id = String(formData.get("id_product") || "");
