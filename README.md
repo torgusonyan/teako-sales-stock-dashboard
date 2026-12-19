@@ -35,7 +35,10 @@ Setiap dashboard punya tombol **Unduh PDF**. Tema **terang/gelap** di panel kont
 2. Buka **SQL Editor** dan jalankan migrasi **berurutan**:
    1. `supabase/migrations/0001_init.sql`
    2. `supabase/migrations/0002_auto_sales_number.sql`
-3. (Opsional) jalankan `supabase/seed.sql` untuk data contoh.
+   3. `supabase/migrations/0003_fix_write_permissions.sql` (perbaikan izin tulis)
+3. (Opsional) data dummy:
+   - `supabase/seed_teako.sql` — menu & bahan Kantin Kampus (13 menu, 53 bahan) + stok awal + penjualan contoh. **Direkomendasikan.**
+   - `supabase/seed.sql` — data contoh konstruksi lama (boleh dilewati).
 4. Ambil kunci di **Project Settings → API**:
    - `Project URL` → `NEXT_PUBLIC_SUPABASE_URL`
    - `anon public` key → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
