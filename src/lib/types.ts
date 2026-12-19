@@ -73,3 +73,25 @@ export interface Category {
   nama: string;
   domain: "produk" | "bahan";
 }
+
+export type CostType = "harian" | "mingguan" | "bulanan" | "tahunan" | "sekali";
+
+export interface CostCategory {
+  id: string;
+  nama: string;
+  tipe: CostType;
+  default_nominal: number;
+  catatan: string | null;
+  aktif: boolean;
+}
+
+export interface OperationalCost {
+  id: string;
+  category_id: string | null;
+  nama_biaya: string;
+  nominal: number;
+  tipe_pembayaran: "tunai" | "qris";
+  keterangan: string | null;
+  catatan: string | null;
+  tanggal: string;
+}
