@@ -36,6 +36,14 @@ export default function DashboardClient({
     [period, from, to]
   );
 
+  const periodLabel = useMemo(() => {
+    const base = OPTIONS.find((o) => o.key === period)?.label ?? "";
+    if (period === "custom" && (from || to)) {
+      return `${from || "…"} s/d ${to || "…"}`;
+    }
+    return base;
+  }, [period, from, to]);
+
   const filteredSales = useMemo(
     () => sales.filter((s) => within(s.tanggal_beli, range)),
     [sales, range]
@@ -119,6 +127,7 @@ export default function DashboardClient({
         products={products}
         stock={stock}
         costs={filteredCosts}
+        periodLabel={periodLabel}
       />
     </div>
   );
