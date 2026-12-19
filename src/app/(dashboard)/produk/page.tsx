@@ -1,62 +1,24 @@
 import PageHeader from "@/components/PageHeader";
 import DeleteButton from "@/components/DeleteButton";
-import { getProducts } from "@/lib/queries";
-import { nextCode } from "@/lib/next-code";
+import ProductForm from "@/components/ProductForm";
+import { getProducts, getCategories } from "@/lib/queries";
 import { formatIDR } from "@/lib/format";
-import { createProduct, deleteProduct } from "./actions";
+import { deleteProduct } from "./actions";
+import type { Category } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
 export default async function ProdukPage() {
-  const products = await getProducts();
-  const suggested = nextCode(
-    "PRD",
-    products.map((p) => p.id_product)
-  );
+  const [products, categories] = await Promise.all([
+    getProducts(),
+    getCategories("produk"),
+  ]);
 
   return (
     <div className="space-y-4">
       <PageHeader title="Kelola Produk" showBack />
 
-      <form action={createProduct} className="card grid grid-cols-1 gap-4">
-        <label className="field">
-          <span className="text-sm">ID Produk</span>
-          <input
-            name="id_product"
-            className="input"
-            defaultValue={suggested}
-            required
-          />
-          <span className="text-xs" style={{ color: "var(--muted)" }}>
-            Saran otomatis: <b>{suggested}</b> (boleh diubah)
-          </span>
-        </label>
-        <label className="field">
-          <span className="text-sm">Nama Produk</span>
-          <input name="nama_produk" className="input" required />
-        </label>
-        <label className="field">
-          <span className="text-sm">Tipe Produk</span>
-          <input name="tipe_produk" className="input" placeholder="mis. Material Struktur" />
-        </label>
-        <label className="field">
-          <span className="text-sm">Harga Modal (IDR)</span>
-          <input name="harga_modal" type="number" step="0.01" className="input" defaultValue={0} />
-          <span className="text-xs" style={{ color: "var(--muted)" }}>
-            Modal / HPP — untuk menghitung laba kotor.
-          </span>
-        </label>
-        <label className="field">
-          <span className="text-sm">Harga Jual (IDR)</span>
-          <input name="harga_jual" type="number" step="0.01" className="input" defaultValue={0} />
-          <span className="text-xs" style={{ color: "var(--muted)" }}>
-            Harga jual standar — mengisi otomatis saat input penjualan.
-          </span>
-        </label>
-        <button className="btn btn-primary w-full" type="submit">
-          Tambah Produk
-        </button>
-      </form>
+      <ProductForm categories={categories as Category[]} />
 
       <div className="space-y-3">
         {products.map((p) => (

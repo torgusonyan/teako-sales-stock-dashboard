@@ -15,6 +15,7 @@ const more = [
   { href: "/log-stok", label: "Log Mutasi Stok" },
   { href: "/produk", label: "Kelola Produk" },
   { href: "/material", label: "Kelola Bahan" },
+  { href: "/kategori", label: "Kelola Kategori" },
   { href: "/admin", label: "Admin" },
 ];
 
