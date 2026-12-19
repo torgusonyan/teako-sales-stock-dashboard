@@ -14,20 +14,21 @@
 -- ============================================================
 -- MENU (produk penjualan)  — harga_modal = perkiraan HPP
 -- ============================================================
-insert into public.products (id_product, nama_produk, tipe_produk, harga_modal) values
-  ('MN-01', 'Nasi Goreng Kampung / Telur',          'Makanan Berat',       9000),
-  ('MN-02', 'Ayam Geprek + Nasi + Lalapan',         'Makanan Berat',      11000),
-  ('MN-03', 'Nasi Ayam Bakar/Goreng + Tahu Tempe',  'Makanan Berat',      12000),
-  ('MN-04', 'Soto Ayam + Nasi',                     'Makanan Berat',      10000),
-  ('MN-05', 'Mie Goreng/Kuah + Telur + Sawi',       'Makanan Berat',       7000),
-  ('MN-06', 'Nasi Telur Dadar Crispy / Balado',     'Makanan Berat',       7000),
-  ('MN-07', 'Tahu Isi / Bakwan Sayur',              'Gorengan & Cemilan',  1200),
-  ('MN-08', 'Tempe Mendoan',                        'Gorengan & Cemilan',  1000),
-  ('MN-09', 'Cireng / Pisang Goreng Crispy',        'Gorengan & Cemilan',  1200),
-  ('MN-10', 'Es Teh Manis / Teh Hangat',            'Minuman',             2000),
-  ('MN-11', 'Es Jeruk / Jeruk Hangat',              'Minuman',             3000),
-  ('MN-12', 'Kopi Hitam / Kopi Susu Sachet',        'Minuman',             2500),
-  ('MN-13', 'Es Good Day / Milo / Pop Ice',         'Minuman',             3000)
+-- harga_jual = harga jual standar (dummy); mengisi otomatis saat input penjualan
+insert into public.products (id_product, nama_produk, tipe_produk, harga_modal, harga_jual) values
+  ('MN-01', 'Nasi Goreng Kampung / Telur',          'Makanan Berat',       9000, 15000),
+  ('MN-02', 'Ayam Geprek + Nasi + Lalapan',         'Makanan Berat',      11000, 18000),
+  ('MN-03', 'Nasi Ayam Bakar/Goreng + Tahu Tempe',  'Makanan Berat',      12000, 20000),
+  ('MN-04', 'Soto Ayam + Nasi',                     'Makanan Berat',      10000, 16000),
+  ('MN-05', 'Mie Goreng/Kuah + Telur + Sawi',       'Makanan Berat',       7000, 12000),
+  ('MN-06', 'Nasi Telur Dadar Crispy / Balado',     'Makanan Berat',       7000, 12000),
+  ('MN-07', 'Tahu Isi / Bakwan Sayur',              'Gorengan & Cemilan',  1200,  2000),
+  ('MN-08', 'Tempe Mendoan',                        'Gorengan & Cemilan',  1000,  2000),
+  ('MN-09', 'Cireng / Pisang Goreng Crispy',        'Gorengan & Cemilan',  1200,  2500),
+  ('MN-10', 'Es Teh Manis / Teh Hangat',            'Minuman',             2000,  5000),
+  ('MN-11', 'Es Jeruk / Jeruk Hangat',              'Minuman',             3000,  6000),
+  ('MN-12', 'Kopi Hitam / Kopi Susu Sachet',        'Minuman',             2500,  6000),
+  ('MN-13', 'Es Good Day / Milo / Pop Ice',         'Minuman',             3000,  6000)
 on conflict (id_product) do nothing;
 
 -- ============================================================

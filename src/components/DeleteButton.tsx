@@ -7,17 +7,19 @@ export default function DeleteButton({
   id,
   idField,
   label = "Hapus",
+  confirmText = "Yakin hapus data ini?",
 }: {
   action: (formData: FormData) => Promise<{ ok: boolean; message: string } | void>;
   id: string;
   idField: string;
   label?: string;
+  confirmText?: string;
 }) {
   const [pending, start] = useTransition();
   const [err, setErr] = useState<string | null>(null);
 
   function onClick() {
-    if (!confirm("Yakin hapus data ini?")) return;
+    if (!confirm(confirmText)) return;
     setErr(null);
     const fd = new FormData();
     fd.set(idField, id);
