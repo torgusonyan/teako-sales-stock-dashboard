@@ -1,0 +1,80 @@
+# UMKM Sales & Stock Dashboard
+
+Dashboard penjualan & stok material untuk UMKM. Dibangun dengan **Next.js 14 (App Router)**,
+**Supabase** (Postgres + Auth + RLS), **Recharts**, dan ekspor **PDF**. Antarmuka Bahasa
+Indonesia, mata uang **IDR**. Siap deploy ke **Vercel**.
+
+## Halaman
+
+1. **Ringkasan KPI** (`/`) — revenue, laba kotor, laba bersih; pertumbuhan harian/mingguan/
+   bulanan/tahunan (%); total penjualan, produk terlaris, sisa stok, material terbanyak
+   terpakai, jumlah jenis stok.
+2. **Dashboard Penjualan** (`/penjualan`) — grafik tren dengan pilihan **harian / mingguan /
+   bulanan / tahunan**, komposisi pembayaran, produk terlaris.
+3. **Dashboard Stok** (`/stok`) — status stok, material terbanyak terpakai, daftar perlu restok.
+4. **Log Penjualan** (`/log-penjualan`) — tabel log penjualan.
+5. **Log Mutasi Stok** (`/log-stok`) — tabel log mutasi dengan sisa & status otomatis.
+6. **Input Penjualan** (`/input-penjualan`).
+7. **Input Stok** (`/input-stok`).
+8. **Admin** (`/admin`) — manajemen pengguna & peran.
+
+Setiap dashboard punya tombol **Unduh PDF**. Tema **terang/gelap** di panel kontrol.
+
+## Setup
+
+### 1. Supabase
+1. Buat project di [supabase.com](https://supabase.com).
+2. Buka **SQL Editor** dan jalankan `supabase/migrations/0001_init.sql`.
+3. (Opsional) jalankan `supabase/seed.sql` untuk data contoh.
+4. Ambil kunci di **Project Settings → API**:
+   - `Project URL` → `NEXT_PUBLIC_SUPABASE_URL`
+   - `anon public` key → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+
+### 2. Variabel lingkungan
+```bash
+cp .env.local.example .env.local
+# isi kedua nilai di atas
+```
+
+### 3. Jalankan lokal
+```bash
+npm install
+npm run dev
+# buka http://localhost:3000 — akan diarahkan ke /login
+```
+
+Daftar akun pertama lewat halaman **/login** (tab "Daftar"). Setiap akun baru otomatis
+berperan `viewer`. Untuk menjadikan admin pertama, jalankan di SQL Editor:
+```sql
+update public.profiles set role = 'admin' where id = '<USER_ID_ANDA>';
+```
+Setelah itu admin bisa mengatur peran user lain dari halaman **/admin**.
+
+### 4. Deploy ke Vercel
+1. Push repo ini ke GitHub (sudah terhubung).
+2. Import project di [vercel.com](https://vercel.com).
+3. Tambahkan environment variables `NEXT_PUBLIC_SUPABASE_URL` dan
+   `NEXT_PUBLIC_SUPABASE_ANON_KEY` di **Settings → Environment Variables**.
+4. Deploy.
+
+## Peran pengguna
+- **admin** — kelola pengguna & semua data.
+- **editor** — input penjualan & stok.
+- **viewer** — hanya melihat dashboard.
+
+Hak akses dipaksakan di database lewat **Row Level Security**, bukan hanya di UI.
+
+## Catatan perhitungan laba
+- **Laba kotor** = total revenue − (quantity × `harga_modal` produk).
+- **Laba bersih** saat ini **sama dengan laba kotor** karena belum ada tabel biaya
+  operasional. Jika ingin laba bersih sesungguhnya, tambahkan tabel `expenses`
+  (tanggal, kategori, nominal) lalu kurangkan dari laba kotor di `src/lib/kpi.ts`.
+  Beri tahu saya jika ingin fitur ini ditambahkan.
+
+## Struktur data (ringkas)
+- `products` — master produk penjualan (termasuk `harga_modal`).
+- `sales` — log penjualan; `total` dihitung otomatis.
+- `materials` — master material (termasuk `stok_minimum`, `lokasi_penyimpanan`).
+- `stock_movements` — log masuk/keluar.
+- `material_stock` (view) — sisa stok & status (`aman`/`menipis`/`habis`) dihitung otomatis.
+- `profiles` — pengguna & peran.
