@@ -13,9 +13,9 @@ insert into public.sales
   (id_product, quantity, discount, harga_satuan, tanggal_beli, tipe_pembayaran, bank_tujuan)
 values
   ('PRD-01', 20, 0,     65000, current_date - 1,  'tunai',    null),
-  ('PRD-02', 15, 10000, 90000, current_date - 2,  'transfer', 'BCA'),
-  ('PRD-03', 10, 0,    110000, current_date - 8,  'kredit',   null),
-  ('PRD-01', 30, 0,     65000, current_date - 35, 'transfer', 'Mandiri'),
+  ('PRD-02', 15, 10000, 90000, current_date - 2,  'qris', 'BCA'),
+  ('PRD-03', 10, 0,    110000, current_date - 8,  'tunai',   null),
+  ('PRD-01', 30, 0,     65000, current_date - 35, 'qris', 'Mandiri'),
   ('PRD-04', 25, 5000,  55000, current_date - 70, 'tunai',    null);
 
 insert into public.materials

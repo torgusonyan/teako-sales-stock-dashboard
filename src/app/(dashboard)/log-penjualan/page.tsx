@@ -1,6 +1,6 @@
 import PageHeader from "@/components/PageHeader";
 import { getSales, getProducts } from "@/lib/queries";
-import { formatIDR, formatNumber, formatDate } from "@/lib/format";
+import { formatIDR, formatNumber, formatDateTime } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -29,8 +29,8 @@ export default async function LogPenjualanPage() {
             <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-xs">
               <span>Qty: {formatNumber(s.quantity)}</span>
               <span>Diskon: {formatIDR(s.discount)}</span>
-              <span className="capitalize">{s.tipe_pembayaran}{s.bank_tujuan ? ` · ${s.bank_tujuan}` : ""}</span>
-              <span style={{ color: "var(--muted)" }}>{formatDate(s.tanggal_beli)}</span>
+              <span className="capitalize">{s.tipe_pembayaran}{s.remarks ? ` · ${s.remarks}` : ""}</span>
+              <span style={{ color: "var(--muted)" }}>{formatDateTime(s.tanggal_beli)}</span>
             </div>
           </div>
         ))}
@@ -55,7 +55,7 @@ export default async function LogPenjualanPage() {
               <th className="th">Total</th>
               <th className="th">Tgl</th>
               <th className="th">Bayar</th>
-              <th className="th">Bank</th>
+              <th className="th">Remarks</th>
             </tr>
           </thead>
           <tbody>
@@ -68,9 +68,9 @@ export default async function LogPenjualanPage() {
                 <td className="td">{formatIDR(s.harga_satuan)}</td>
                 <td className="td">{formatIDR(s.discount)}</td>
                 <td className="td font-medium">{formatIDR(s.total)}</td>
-                <td className="td">{formatDate(s.tanggal_beli)}</td>
+                <td className="td">{formatDateTime(s.tanggal_beli)}</td>
                 <td className="td capitalize">{s.tipe_pembayaran}</td>
-                <td className="td">{s.bank_tujuan ?? "-"}</td>
+                <td className="td">{s.remarks ?? "-"}</td>
               </tr>
             ))}
           </tbody>
