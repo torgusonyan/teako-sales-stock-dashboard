@@ -19,6 +19,9 @@ export default function SaleForm({ products }: { products: Product[] }) {
 
   return (
     <form id="sale-form" action={onSubmit} className="panel max-w-2xl space-y-4 p-6">
+      <p className="rounded-md bg-brand/5 px-3 py-2 text-xs" style={{ color: "var(--muted)" }}>
+        Nomor penjualan dibuat otomatis (format <b>INV-YYYYMMDD-0001</b>, reset tiap hari).
+      </p>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <label className="space-y-1">
           <span className="text-sm">Produk</span>
@@ -30,10 +33,6 @@ export default function SaleForm({ products }: { products: Product[] }) {
               </option>
             ))}
           </select>
-        </label>
-        <label className="space-y-1">
-          <span className="text-sm">Nomor Penjualan</span>
-          <input name="nomor_penjualan" className="input" placeholder="INV-001" />
         </label>
         <label className="space-y-1">
           <span className="text-sm">Quantity</span>

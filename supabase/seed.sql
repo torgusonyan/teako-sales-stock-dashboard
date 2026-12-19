@@ -7,14 +7,16 @@ insert into public.products (id_product, nama_produk, tipe_produk, harga_modal) 
   ('PRD-04', 'Pipa PVC 4in',        'Plumbing & MEP',   40000)
 on conflict (id_product) do nothing;
 
+-- nomor_penjualan sengaja dikosongkan: diisi otomatis oleh trigger
+-- (format INV-YYYYMMDD-0001). Lihat 0002_auto_sales_number.sql.
 insert into public.sales
-  (id_product, nomor_penjualan, quantity, discount, harga_satuan, tanggal_beli, tipe_pembayaran, bank_tujuan)
+  (id_product, quantity, discount, harga_satuan, tanggal_beli, tipe_pembayaran, bank_tujuan)
 values
-  ('PRD-01', 'INV-001', 20, 0,     65000, current_date - 1,  'tunai',    null),
-  ('PRD-02', 'INV-002', 15, 10000, 90000, current_date - 2,  'transfer', 'BCA'),
-  ('PRD-03', 'INV-003', 10, 0,    110000, current_date - 8,  'kredit',   null),
-  ('PRD-01', 'INV-004', 30, 0,     65000, current_date - 35, 'transfer', 'Mandiri'),
-  ('PRD-04', 'INV-005', 25, 5000,  55000, current_date - 70, 'tunai',    null);
+  ('PRD-01', 20, 0,     65000, current_date - 1,  'tunai',    null),
+  ('PRD-02', 15, 10000, 90000, current_date - 2,  'transfer', 'BCA'),
+  ('PRD-03', 10, 0,    110000, current_date - 8,  'kredit',   null),
+  ('PRD-01', 30, 0,     65000, current_date - 35, 'transfer', 'Mandiri'),
+  ('PRD-04', 25, 5000,  55000, current_date - 70, 'tunai',    null);
 
 insert into public.materials
   (id_material, nama_material, tipe_material, satuan, harga_satuan, stok_minimum, lokasi_penyimpanan)
