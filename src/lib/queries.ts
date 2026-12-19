@@ -36,6 +36,21 @@ export async function getCategories(domain?: "produk" | "bahan") {
   return (data as { prefix: string; nama: string; domain: "produk" | "bahan" }[]) ?? [];
 }
 
+export async function getCostCategories() {
+  const supabase = createClient();
+  const { data } = await supabase.from("cost_categories").select("*").order("nama");
+  return (data as import("@/lib/types").CostCategory[]) ?? [];
+}
+
+export async function getOperationalCosts() {
+  const supabase = createClient();
+  const { data } = await supabase
+    .from("operational_costs")
+    .select("*")
+    .order("tanggal", { ascending: false });
+  return (data as import("@/lib/types").OperationalCost[]) ?? [];
+}
+
 export async function getMovements(): Promise<StockMovement[]> {
   const supabase = createClient();
   const { data } = await supabase

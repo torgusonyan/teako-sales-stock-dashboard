@@ -38,6 +38,7 @@ Setiap dashboard punya tombol **Unduh PDF**. Tema **terang/gelap** di panel kont
    3. `supabase/migrations/0003_fix_write_permissions.sql` (perbaikan izin tulis)
    4. `supabase/migrations/0004_harga_jual.sql` (kolom harga jual produk)
    5. `supabase/migrations/0005_categories_autonumber.sql` (kategori + ID otomatis)
+   6. `supabase/migrations/0006_biaya_operasional.sql` (biaya operasional + 4 kategori default)
 
    **Urutan dengan data dummy:** 0001 → 0002 → 0003 → 0004 → `seed_teako.sql` → 0005.
    Migrasi 0005 mengubah ID produk `MN-*` menjadi `MB/GC/MK` dan membuat ID
