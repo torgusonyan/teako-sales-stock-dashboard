@@ -5,27 +5,38 @@ export default function KpiCard({
   value,
   delta,
   hint,
+  accent = false,
 }: {
   label: string;
   value: string;
   delta?: number;
   hint?: string;
+  accent?: boolean;
 }) {
   return (
-    <div className="panel p-4">
-      <div className="kpi-label">{label}</div>
+    <div
+      className="card"
+      style={accent ? { background: "var(--accent)", color: "var(--accent-ink)" } : undefined}
+    >
+      <div className="kpi-label" style={accent ? { color: "var(--accent-ink)", opacity: 0.7 } : undefined}>
+        {label}
+      </div>
       <div className="kpi-value mt-1">{value}</div>
       {delta !== undefined && (
         <div
           className={`mt-1 text-xs font-medium ${
-            delta >= 0 ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"
+            accent
+              ? ""
+              : delta >= 0
+                ? "text-green-600 dark:text-green-400"
+                : "text-red-600 dark:text-red-400"
           }`}
         >
-          {formatPercent(delta)} vs periode lalu
+          {formatPercent(delta)} vs lalu
         </div>
       )}
       {hint && (
-        <div className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
+        <div className="mt-1 text-xs" style={{ color: accent ? "var(--accent-ink)" : "var(--muted)", opacity: 0.7 }}>
           {hint}
         </div>
       )}

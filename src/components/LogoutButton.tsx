@@ -12,7 +12,7 @@ export default function LogoutButton() {
     router.refresh();
   }
   return (
-    <button onClick={logout} className="btn btn-ghost">
+    <button onClick={logout} className="btn btn-ghost px-4 py-2">
       Keluar
     </button>
   );

@@ -18,11 +18,11 @@ export default function SaleForm({ products }: { products: Product[] }) {
   }
 
   return (
-    <form id="sale-form" action={onSubmit} className="panel max-w-2xl space-y-4 p-6">
-      <p className="rounded-md bg-brand/5 px-3 py-2 text-xs" style={{ color: "var(--muted)" }}>
+    <form id="sale-form" action={onSubmit} className="card space-y-4">
+      <p className="soft px-3 py-2 text-xs" style={{ color: "var(--muted)" }}>
         Nomor penjualan dibuat otomatis (format <b>INV-YYYYMMDD-0001</b>, reset tiap hari).
       </p>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4">
         <label className="space-y-1">
           <span className="text-sm">Produk</span>
           <select name="id_product" className="input" required>
@@ -64,14 +64,12 @@ export default function SaleForm({ products }: { products: Product[] }) {
         </label>
       </div>
 
-      <div className="flex items-center gap-3">
-        <button type="submit" className="btn btn-primary" disabled={pending}>
-          {pending ? "Menyimpan..." : "Simpan Penjualan"}
-        </button>
-        {msg && (
-          <span className={msg.ok ? "text-green-600" : "text-red-600"}>{msg.text}</span>
-        )}
-      </div>
+      <button type="submit" className="btn btn-primary w-full" disabled={pending}>
+        {pending ? "Menyimpan..." : "Simpan Penjualan"}
+      </button>
+      {msg && (
+        <p className={`text-sm ${msg.ok ? "text-green-600" : "text-red-600"}`}>{msg.text}</p>
+      )}
     </form>
   );
 }

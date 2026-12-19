@@ -1,3 +1,4 @@
+import PageHeader from "@/components/PageHeader";
 import { getMovements, getMaterialStock } from "@/lib/queries";
 import { formatNumber, formatIDR, formatDate } from "@/lib/format";
 import type { StockStatus } from "@/lib/types";
@@ -10,23 +11,54 @@ export default async function LogStokPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-bold">Log Mutasi Stok Material</h1>
-      <div className="panel overflow-x-auto p-0">
+      <PageHeader title="Log Mutasi Stok" showBack />
+
+      {/* mobile: kartu */}
+      <div className="space-y-3 md:hidden">
+        {movements.map((mv) => {
+          const m = info(mv.id_material);
+          const status = (m?.status_stok ?? "aman") as StockStatus;
+          return (
+            <div key={mv.id} className="card space-y-1">
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-semibold">{m?.nama_material ?? mv.id_material}</span>
+                <span className={`badge badge-${status}`}>{status}</span>
+              </div>
+              <div className="text-xs" style={{ color: "var(--muted)" }}>
+                {mv.id_material} · {m?.tipe_material ?? "-"}
+              </div>
+              <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-xs">
+                <span className="text-green-600 dark:text-green-400">+{formatNumber(mv.quantity_masuk)}</span>
+                <span className="text-red-600 dark:text-red-400">-{formatNumber(mv.quantity_keluar)}</span>
+                <span>Sisa: {formatNumber(m?.quantity_left ?? 0)}</span>
+                {mv.keperluan && <span>{mv.keperluan}</span>}
+                <span style={{ color: "var(--muted)" }}>{formatDate(mv.tanggal_mutasi)}</span>
+              </div>
+            </div>
+          );
+        })}
+        {movements.length === 0 && (
+          <div className="card text-sm" style={{ color: "var(--muted)" }}>
+            Belum ada data mutasi stok.
+          </div>
+        )}
+      </div>
+
+      {/* desktop: tabel */}
+      <div className="card hidden overflow-x-auto p-0 md:block">
         <table className="w-full">
-          <thead className="bg-brand text-white">
+          <thead>
             <tr>
-              <th className="th text-white">ID Material</th>
-              <th className="th text-white">Harga Satuan</th>
-              <th className="th text-white">Tipe</th>
-              <th className="th text-white">Qty Masuk</th>
-              <th className="th text-white">Qty Keluar</th>
-              <th className="th text-white">Keperluan</th>
-              <th className="th text-white">Sisa</th>
-              <th className="th text-white">Status</th>
-              <th className="th text-white">Lokasi</th>
-              <th className="th text-white">Tgl Kirim</th>
-              <th className="th text-white">Tgl Tiba</th>
-              <th className="th text-white">Tgl Beli</th>
+              <th className="th">ID</th>
+              <th className="th">Material</th>
+              <th className="th">Tipe</th>
+              <th className="th">Masuk</th>
+              <th className="th">Keluar</th>
+              <th className="th">Keperluan</th>
+              <th className="th">Sisa</th>
+              <th className="th">Status</th>
+              <th className="th">Lokasi</th>
+              <th className="th">Tgl Beli</th>
             </tr>
           </thead>
           <tbody>
@@ -36,29 +68,18 @@ export default async function LogStokPage() {
               return (
                 <tr key={mv.id}>
                   <td className="td">{mv.id_material}</td>
-                  <td className="td">{formatIDR(m?.harga_satuan ?? 0)}</td>
+                  <td className="td">{m?.nama_material ?? "-"}</td>
                   <td className="td">{m?.tipe_material ?? "-"}</td>
                   <td className="td">{formatNumber(mv.quantity_masuk)}</td>
                   <td className="td">{formatNumber(mv.quantity_keluar)}</td>
                   <td className="td">{mv.keperluan ?? "-"}</td>
                   <td className="td">{formatNumber(m?.quantity_left ?? 0)}</td>
-                  <td className="td">
-                    <span className={`badge badge-${status}`}>{status}</span>
-                  </td>
+                  <td className="td"><span className={`badge badge-${status}`}>{status}</span></td>
                   <td className="td">{m?.lokasi_penyimpanan ?? "-"}</td>
-                  <td className="td">{formatDate(mv.tanggal_pengiriman)}</td>
-                  <td className="td">{formatDate(mv.tanggal_tiba)}</td>
                   <td className="td">{formatDate(mv.tanggal_pembelian)}</td>
                 </tr>
               );
             })}
-            {movements.length === 0 && (
-              <tr>
-                <td className="td" colSpan={12}>
-                  Belum ada data mutasi stok.
-                </td>
-              </tr>
-            )}
           </tbody>
         </table>
       </div>
