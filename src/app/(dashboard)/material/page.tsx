@@ -65,7 +65,12 @@ export default async function MaterialPage() {
                 min {formatNumber(m.stok_minimum)} · {m.lokasi_penyimpanan ?? "-"}
               </div>
             </div>
-            <DeleteButton action={deleteMaterial} id={m.id_material} idField="id_material" />
+            <DeleteButton
+              action={deleteMaterial}
+              id={m.id_material}
+              idField="id_material"
+              confirmText={`Hapus "${m.nama_material}" beserta SELURUH riwayat mutasi stoknya? Tindakan ini tidak bisa dibatalkan.`}
+            />
           </div>
         ))}
         {materials.length === 0 && (
