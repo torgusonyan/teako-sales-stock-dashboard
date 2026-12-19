@@ -126,12 +126,12 @@ insert into public.stock_movements (id_material, quantity_keluar, keperluan, tan
 -- ============================================================
 insert into public.sales (id_product, quantity, discount, harga_satuan, tanggal_beli, tipe_pembayaran, bank_tujuan) values
   ('MN-01', 12, 0,     15000, current_date,      'tunai',    null),
-  ('MN-02', 10, 0,     18000, current_date,      'transfer', 'BCA'),
+  ('MN-02', 10, 0,     18000, current_date,      'qris', 'BCA'),
   ('MN-10', 25, 0,      5000, current_date,      'tunai',    null),
   ('MN-04',  8, 0,     16000, current_date - 1,  'tunai',    null),
-  ('MN-12', 15, 0,      6000, current_date - 1,  'transfer', 'Dana'),
-  ('MN-02',  9, 5000,  18000, current_date - 8,  'kredit',   null),
+  ('MN-12', 15, 0,      6000, current_date - 1,  'qris', 'Dana'),
+  ('MN-02',  9, 5000,  18000, current_date - 8,  'tunai',   null),
   ('MN-05', 14, 0,     12000, current_date - 9,  'tunai',    null),
-  ('MN-01', 20, 0,     15000, current_date - 35, 'transfer', 'Mandiri'),
+  ('MN-01', 20, 0,     15000, current_date - 35, 'qris', 'Mandiri'),
   ('MN-13', 30, 0,      6000, current_date - 40, 'tunai',    null),
   ('MN-03', 11, 0,     20000, current_date - 70, 'tunai',    null);

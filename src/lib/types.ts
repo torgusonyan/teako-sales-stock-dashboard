@@ -1,4 +1,4 @@
-export type PaymentType = "tunai" | "kredit" | "transfer";
+export type PaymentType = "qris" | "tunai";
 export type StockStatus = "aman" | "menipis" | "habis";
 export type Role = "admin" | "editor" | "viewer";
 
@@ -21,7 +21,7 @@ export interface Sale {
   total: number;
   tanggal_beli: string;
   tipe_pembayaran: PaymentType;
-  bank_tujuan: string | null;
+  remarks: string | null;
 }
 
 export interface Material {
