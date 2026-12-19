@@ -43,7 +43,14 @@ export default async function ProdukPage() {
           <span className="text-sm">Harga Modal (IDR)</span>
           <input name="harga_modal" type="number" step="0.01" className="input" defaultValue={0} />
           <span className="text-xs" style={{ color: "var(--muted)" }}>
-            Dipakai untuk menghitung laba kotor.
+            Modal / HPP — untuk menghitung laba kotor.
+          </span>
+        </label>
+        <label className="field">
+          <span className="text-sm">Harga Jual (IDR)</span>
+          <input name="harga_jual" type="number" step="0.01" className="input" defaultValue={0} />
+          <span className="text-xs" style={{ color: "var(--muted)" }}>
+            Harga jual standar — mengisi otomatis saat input penjualan.
           </span>
         </label>
         <button className="btn btn-primary w-full" type="submit">
@@ -57,10 +64,18 @@ export default async function ProdukPage() {
             <div>
               <div className="text-sm font-semibold">{p.nama_produk}</div>
               <div className="text-xs" style={{ color: "var(--muted)" }}>
-                {p.id_product} · {p.tipe_produk ?? "-"} · modal {formatIDR(p.harga_modal)}
+                {p.id_product} · {p.tipe_produk ?? "-"}
+              </div>
+              <div className="text-xs" style={{ color: "var(--muted)" }}>
+                modal {formatIDR(p.harga_modal)} · jual {formatIDR(p.harga_jual)}
               </div>
             </div>
-            <DeleteButton action={deleteProduct} id={p.id_product} idField="id_product" />
+            <DeleteButton
+              action={deleteProduct}
+              id={p.id_product}
+              idField="id_product"
+              confirmText={`Hapus "${p.nama_produk}" beserta SELURUH riwayat penjualannya? Tindakan ini tidak bisa dibatalkan.`}
+            />
           </div>
         ))}
         {products.length === 0 && (

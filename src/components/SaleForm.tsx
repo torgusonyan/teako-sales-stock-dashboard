@@ -7,6 +7,13 @@ import { createSale } from "@/app/(dashboard)/input-penjualan/actions";
 export default function SaleForm({ products }: { products: Product[] }) {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [pending, setPending] = useState(false);
+  const [harga, setHarga] = useState<number | "">("");
+
+  function onPickProduct(e: React.ChangeEvent<HTMLSelectElement>) {
+    const p = products.find((x) => x.id_product === e.target.value);
+    // isi otomatis harga satuan dari harga jual standar produk
+    setHarga(p && p.harga_jual > 0 ? Number(p.harga_jual) : "");
+  }
 
   async function onSubmit(formData: FormData) {
     setPending(true);
@@ -25,7 +32,7 @@ export default function SaleForm({ products }: { products: Product[] }) {
       <div className="grid grid-cols-1 gap-4">
         <label className="field">
           <span className="text-sm">Produk</span>
-          <select name="id_product" className="input" required>
+          <select name="id_product" className="input" required onChange={onPickProduct}>
             <option value="">— Pilih produk —</option>
             {products.map((p) => (
               <option key={p.id_product} value={p.id_product}>
@@ -40,7 +47,18 @@ export default function SaleForm({ products }: { products: Product[] }) {
         </label>
         <label className="field">
           <span className="text-sm">Harga Satuan (IDR)</span>
-          <input name="harga_satuan" type="number" step="0.01" className="input" required />
+          <input
+            name="harga_satuan"
+            type="number"
+            step="0.01"
+            className="input"
+            required
+            value={harga}
+            onChange={(e) => setHarga(e.target.value === "" ? "" : Number(e.target.value))}
+          />
+          <span className="text-xs" style={{ color: "var(--muted)" }}>
+            Terisi otomatis dari harga jual produk, bisa diubah.
+          </span>
         </label>
         <label className="field">
           <span className="text-sm">Diskon (IDR)</span>

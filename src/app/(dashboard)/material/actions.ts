@@ -24,9 +24,17 @@ export async function createMaterial(formData: FormData): Promise<void> {
 export async function deleteMaterial(formData: FormData) {
   const supabase = createClient();
   const id = String(formData.get("id_material") || "");
+
+  // hapus mutasi stok terkait dulu agar tidak melanggar foreign key
+  const delMoves = await supabase.from("stock_movements").delete().eq("id_material", id);
+  if (delMoves.error) return { ok: false, message: delMoves.error.message };
+
   const { error } = await supabase.from("materials").delete().eq("id_material", id);
   if (error) return { ok: false, message: error.message };
+
   revalidatePath("/material");
   revalidatePath("/input-stok");
+  revalidatePath("/stok");
+  revalidatePath("/");
   return { ok: true, message: "Terhapus." };
 }
