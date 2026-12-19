@@ -1,15 +1,17 @@
 import PageHeader from "@/components/PageHeader";
 import ProductForm from "@/components/ProductForm";
 import ProductRow from "@/components/ProductRow";
-import { getProducts, getCategories } from "@/lib/queries";
+import { getProducts, getCategories, getMaterials, getRecipes } from "@/lib/queries";
 import type { Category } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
 export default async function ProdukPage() {
-  const [products, categories] = await Promise.all([
+  const [products, categories, materials, recipes] = await Promise.all([
     getProducts(),
     getCategories("produk"),
+    getMaterials(),
+    getRecipes(),
   ]);
 
   return (
@@ -20,7 +22,12 @@ export default async function ProdukPage() {
 
       <div className="space-y-3">
         {products.map((p) => (
-          <ProductRow key={p.id_product} p={p} />
+          <ProductRow
+            key={p.id_product}
+            p={p}
+            materials={materials}
+            recipes={recipes.filter((r) => r.id_product === p.id_product)}
+          />
         ))}
         {products.length === 0 && (
           <div className="card text-sm" style={{ color: "var(--muted)" }}>

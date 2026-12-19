@@ -51,6 +51,24 @@ export async function getOperationalCosts() {
   return (data as import("@/lib/types").OperationalCost[]) ?? [];
 }
 
+export async function getRecipes(id_product?: string) {
+  const supabase = createClient();
+  let q = supabase.from("product_recipes").select("*");
+  if (id_product) q = q.eq("id_product", id_product);
+  const { data } = await q;
+  return (data as import("@/lib/types").Recipe[]) ?? [];
+}
+
+export async function getStockPolicy(): Promise<"warn" | "block"> {
+  const supabase = createClient();
+  const { data } = await supabase
+    .from("app_settings")
+    .select("value")
+    .eq("key", "stock_policy")
+    .single();
+  return (data?.value as "warn" | "block") ?? "warn";
+}
+
 export async function getMovements(): Promise<StockMovement[]> {
   const supabase = createClient();
   const { data } = await supabase
