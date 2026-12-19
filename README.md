@@ -36,6 +36,7 @@ Setiap dashboard punya tombol **Unduh PDF**. Tema **terang/gelap** di panel kont
    1. `supabase/migrations/0001_init.sql`
    2. `supabase/migrations/0002_auto_sales_number.sql`
    3. `supabase/migrations/0003_fix_write_permissions.sql` (perbaikan izin tulis)
+   4. `supabase/migrations/0004_harga_jual.sql` (kolom harga jual produk)
 3. (Opsional) data dummy:
    - `supabase/seed_teako.sql` — menu & bahan Kantin Kampus (13 menu, 53 bahan) + stok awal + penjualan contoh. **Direkomendasikan.**
    - `supabase/seed.sql` — data contoh konstruksi lama (boleh dilewati).

@@ -7,6 +7,7 @@ export interface Product {
   nama_produk: string;
   tipe_produk: string | null;
   harga_modal: number;
+  harga_jual: number;
 }
 
 export interface Sale {
