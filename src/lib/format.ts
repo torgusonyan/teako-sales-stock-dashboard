@@ -29,6 +29,19 @@ export function formatDate(value: string | Date | null | undefined): string {
   }).format(d);
 }
 
+export function formatDateTime(value: string | Date | null | undefined): string {
+  if (!value) return "-";
+  const d = typeof value === "string" ? new Date(value) : value;
+  return new Intl.DateTimeFormat("id-ID", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  }).format(d);
+}
+
 // Hitung selisih persen dua periode (performance day-to-day dsb.)
 export function growthPercent(current: number, previous: number): number {
   if (previous === 0) return current > 0 ? 100 : 0;
