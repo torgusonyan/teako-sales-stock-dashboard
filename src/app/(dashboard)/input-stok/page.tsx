@@ -8,9 +8,10 @@ export default async function InputStokPage() {
   const materials = await getMaterials();
   return (
     <div className="space-y-4">
-      <PageHeader title="Input Stok" showBack />
+      <PageHeader title="Input Stok Masuk" showBack />
       <p className="px-1 text-sm" style={{ color: "var(--muted)" }}>
-        Sisa stok &amp; status dihitung otomatis dari masuk − keluar.
+        Halaman ini untuk <b>stok masuk</b> saja. Stok keluar berkurang otomatis
+        saat penjualan (lewat resep/BOM produk).
       </p>
       <StockForm materials={materials} />
     </div>

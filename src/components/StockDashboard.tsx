@@ -49,6 +49,24 @@ export default function StockDashboard({ stock }: { stock: MaterialStock[] }) {
     <div className="space-y-5">
       <PageHeader title="Stok Bahan" showBack />
 
+      {(() => {
+        const negatif = stock.filter((m) => Number(m.quantity_left) < 0);
+        if (negatif.length === 0) return null;
+        return (
+          <div className="card border border-red-300" style={{ background: "rgba(239,83,80,0.08)" }}>
+            <div className="text-sm font-semibold text-red-600">
+              ⚠ {negatif.length} bahan stoknya minus
+            </div>
+            <div className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
+              {negatif.map((m) => `${m.nama_material} (${formatNumber(m.quantity_left)})`).join(", ")}
+            </div>
+            <div className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
+              Penjualan tetap diizinkan (kebijakan: peringatkan). Segera input stok masuk.
+            </div>
+          </div>
+        );
+      })()}
+
       <div id="stock-report" className="space-y-4">
         <div className="grid grid-cols-2 gap-3">
           <KpiCard label="Jenis Bahan" value={formatNumber(stock.length)} accent />

@@ -95,3 +95,10 @@ export interface OperationalCost {
   catatan: string | null;
   tanggal: string;
 }
+
+export interface Recipe {
+  id: string;
+  id_product: string;
+  id_material: string;
+  qty_used: number;
+}

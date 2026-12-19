@@ -9,10 +9,14 @@ export async function createMovement(formData: FormData) {
     data: { user },
   } = await supabase.auth.getUser();
 
+  // Halaman ini KHUSUS stok masuk. quantity_keluar dikunci 0.
+  // Pengurangan stok terjadi otomatis via BOM (penjualan); keluar manual
+  // (spoilage/opname) ditangani lewat tipe mutasi lain di masa depan.
   const payload = {
     id_material: String(formData.get("id_material") || ""),
     quantity_masuk: Number(formData.get("quantity_masuk") || 0),
-    quantity_keluar: Number(formData.get("quantity_keluar") || 0),
+    quantity_keluar: 0,
+    tipe_mutasi: "in",
     keperluan: String(formData.get("keperluan") || ""),
     tanggal_pembelian: emptyToNull(formData.get("tanggal_pembelian")),
     tanggal_pengiriman: emptyToNull(formData.get("tanggal_pengiriman")),
