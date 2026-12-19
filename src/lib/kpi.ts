@@ -50,6 +50,56 @@ export function periodGrowth(sales: Sale[], g: Granularity): number {
   return growthPercent(current, previous);
 }
 
+export type Period = "harian" | "mingguan" | "bulanan" | "tahunan" | "all" | "custom";
+
+export interface DateRange {
+  from: Date | null;
+  to: Date | null;
+}
+
+// Rentang tanggal untuk periode terpilih. 'all' -> tak terbatas.
+export function periodRange(period: Period, custom?: { from?: string; to?: string }): DateRange {
+  const now = new Date();
+  const start = new Date(now);
+  start.setHours(0, 0, 0, 0);
+
+  if (period === "all") return { from: null, to: null };
+  if (period === "custom") {
+    return {
+      from: custom?.from ? new Date(custom.from + "T00:00:00") : null,
+      to: custom?.to ? new Date(custom.to + "T23:59:59") : null,
+    };
+  }
+  if (period === "harian") return { from: start, to: now };
+  if (period === "mingguan") {
+    const d = new Date(start);
+    const day = (d.getDay() + 6) % 7; // Senin awal pekan
+    d.setDate(d.getDate() - day);
+    return { from: d, to: now };
+  }
+  if (period === "bulanan") {
+    const d = new Date(start);
+    d.setDate(1);
+    return { from: d, to: now };
+  }
+  // tahunan
+  const d = new Date(start);
+  d.setMonth(0, 1);
+  return { from: d, to: now };
+}
+
+function inRange(dateStr: string, range: DateRange): boolean {
+  const t = new Date(dateStr).getTime();
+  if (range.from && t < range.from.getTime()) return false;
+  if (range.to && t > range.to.getTime()) return false;
+  return true;
+}
+
+export function filterByPeriod<T extends { date: string }>(items: T[], range: DateRange): T[] {
+  if (!range.from && !range.to) return items;
+  return items.filter((i) => inRange(i.date, range));
+}
+
 export function computeKpi(
   sales: Sale[],
   products: Product[],
