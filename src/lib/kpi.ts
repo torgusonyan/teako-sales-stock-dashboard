@@ -1,4 +1,4 @@
-import type { Sale, MaterialStock, Product } from "@/lib/types";
+import type { Sale, MaterialStock, Product, OperationalCost } from "@/lib/types";
 import { growthPercent } from "@/lib/format";
 
 type Granularity = "day" | "week" | "month" | "year";
@@ -53,7 +53,8 @@ export function periodGrowth(sales: Sale[], g: Granularity): number {
 export function computeKpi(
   sales: Sale[],
   products: Product[],
-  stock: MaterialStock[]
+  stock: MaterialStock[],
+  costs: OperationalCost[] = []
 ) {
   const totalRevenue = sales.reduce((a, s) => a + Number(s.total), 0);
 
@@ -63,7 +64,11 @@ export function computeKpi(
     0
   );
   const grossProfit = totalRevenue - totalCost;
-  const cleanProfit = grossProfit; // tanpa biaya operasional tambahan (lihat README)
+
+  // total biaya operasional pada periode data yang diberikan
+  const totalOpFee = costs.reduce((a, c) => a + Number(c.nominal), 0);
+  // laba bersih = laba kotor - biaya operasional
+  const cleanProfit = grossProfit - totalOpFee;
 
   // Produk terlaris (berdasarkan qty)
   const qtyByProduct = new Map<string, number>();
@@ -96,6 +101,7 @@ export function computeKpi(
     totalRevenue,
     grossProfit,
     cleanProfit,
+    totalOpFee,
     totalSales: sales.length,
     topProduct,
     sisaStok,

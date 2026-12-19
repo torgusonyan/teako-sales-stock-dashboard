@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Sale, MaterialStock, Product } from "@/lib/types";
+import type { Sale, MaterialStock, Product, OperationalCost } from "@/lib/types";
 import { formatIDR, formatNumber, formatDate } from "@/lib/format";
 import { computeKpi } from "@/lib/kpi";
 
@@ -9,10 +9,12 @@ export default function ReportPdfButton({
   sales,
   products,
   stock,
+  costs = [],
 }: {
   sales: Sale[];
   products: Product[];
   stock: MaterialStock[];
+  costs?: OperationalCost[];
 }) {
   const [loading, setLoading] = useState(false);
 
@@ -20,7 +22,7 @@ export default function ReportPdfButton({
     setLoading(true);
     try {
       const { default: jsPDF } = await import("jspdf");
-      const kpi = computeKpi(sales, products, stock);
+      const kpi = computeKpi(sales, products, stock, costs);
 
       const doc = new jsPDF({ orientation: "portrait", unit: "pt", format: "a4" });
       const pageW = doc.internal.pageSize.getWidth();
@@ -62,7 +64,8 @@ export default function ReportPdfButton({
       const kpiRows: [string, string][] = [
         ["Total Penjualan (Revenue)", formatIDR(kpi.totalRevenue)],
         ["Laba Kotor", formatIDR(kpi.grossProfit)],
-        ["Laba Bersih", formatIDR(kpi.cleanProfit)],
+        ["Total Biaya Operasional", formatIDR(kpi.totalOpFee)],
+        ["Laba Bersih (setelah biaya op.)", formatIDR(kpi.cleanProfit)],
         ["Jumlah Transaksi", formatNumber(kpi.totalSales)],
         ["Produk Terlaris", kpi.topProduct],
         ["Bahan Terbanyak Terpakai", kpi.topUsed],
