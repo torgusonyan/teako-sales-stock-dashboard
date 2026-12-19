@@ -1,6 +1,4 @@
-import Sidebar from "@/components/Sidebar";
-import ThemeToggle from "@/components/ThemeToggle";
-import LogoutButton from "@/components/LogoutButton";
+import BottomNav from "@/components/BottomNav";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function DashboardLayout({
@@ -19,23 +17,15 @@ export default async function DashboardLayout({
   }
 
   return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header
-          className="flex items-center justify-between border-b px-6 py-3"
-          style={{ borderColor: "var(--border)" }}
-        >
-          <div className="text-sm" style={{ color: "var(--muted)" }}>
-            Panel Kontrol · <span className="capitalize">{role}</span>
-            {user?.email ? ` · ${user.email}` : ""}
-          </div>
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <LogoutButton />
-          </div>
-        </header>
-        <main className="flex-1 p-6">{children}</main>
+    <div className="min-h-screen">
+      {/* kontainer mobile-first, terpusat di layar lebar */}
+      <div className="mx-auto w-full max-w-[520px] px-4 pb-28 pt-5">
+        {children}
+      </div>
+      <BottomNav />
+      {/* indikator peran kecil, opsional */}
+      <div className="pointer-events-none fixed left-1/2 top-2 z-30 -translate-x-1/2 text-[10px]" style={{ color: "var(--muted)" }}>
+        {user?.email ? `${user.email} · ${role}` : ""}
       </div>
     </div>
   );

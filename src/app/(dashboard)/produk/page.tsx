@@ -1,3 +1,4 @@
+import PageHeader from "@/components/PageHeader";
 import { getProducts } from "@/lib/queries";
 import { nextCode } from "@/lib/next-code";
 import { formatIDR } from "@/lib/format";
@@ -13,10 +14,10 @@ export default async function ProdukPage() {
   );
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-xl font-bold">Kelola Produk</h1>
+    <div className="space-y-4">
+      <PageHeader title="Kelola Produk" showBack />
 
-      <form action={createProduct} className="panel grid max-w-3xl grid-cols-1 gap-4 p-6 md:grid-cols-2">
+      <form action={createProduct} className="card grid grid-cols-1 gap-4">
         <label className="space-y-1">
           <span className="text-sm">ID Produk</span>
           <input
@@ -44,50 +45,33 @@ export default async function ProdukPage() {
             Dipakai untuk menghitung laba kotor.
           </span>
         </label>
-        <div className="md:col-span-2">
-          <button className="btn btn-primary" type="submit">
-            Tambah Produk
-          </button>
-        </div>
+        <button className="btn btn-primary w-full" type="submit">
+          Tambah Produk
+        </button>
       </form>
 
-      <div className="panel overflow-x-auto p-0">
-        <table className="w-full">
-          <thead className="bg-brand text-white">
-            <tr>
-              <th className="th text-white">ID</th>
-              <th className="th text-white">Nama Produk</th>
-              <th className="th text-white">Tipe</th>
-              <th className="th text-white">Harga Modal</th>
-              <th className="th text-white">Aksi</th>
-            </tr>
-          </thead>
-          <tbody>
-            {products.map((p) => (
-              <tr key={p.id_product}>
-                <td className="td font-mono">{p.id_product}</td>
-                <td className="td">{p.nama_produk}</td>
-                <td className="td">{p.tipe_produk ?? "-"}</td>
-                <td className="td">{formatIDR(p.harga_modal)}</td>
-                <td className="td">
-                  <form action={deleteProduct}>
-                    <input type="hidden" name="id_product" value={p.id_product} />
-                    <button className="btn btn-ghost py-1 text-red-600" type="submit">
-                      Hapus
-                    </button>
-                  </form>
-                </td>
-              </tr>
-            ))}
-            {products.length === 0 && (
-              <tr>
-                <td className="td" colSpan={5}>
-                  Belum ada produk.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
+      <div className="space-y-3">
+        {products.map((p) => (
+          <div key={p.id_product} className="card flex items-center justify-between">
+            <div>
+              <div className="text-sm font-semibold">{p.nama_produk}</div>
+              <div className="text-xs" style={{ color: "var(--muted)" }}>
+                {p.id_product} · {p.tipe_produk ?? "-"} · modal {formatIDR(p.harga_modal)}
+              </div>
+            </div>
+            <form action={deleteProduct}>
+              <input type="hidden" name="id_product" value={p.id_product} />
+              <button className="btn btn-ghost px-4 py-2 text-red-600" type="submit">
+                Hapus
+              </button>
+            </form>
+          </div>
+        ))}
+        {products.length === 0 && (
+          <div className="card text-sm" style={{ color: "var(--muted)" }}>
+            Belum ada produk.
+          </div>
+        )}
       </div>
     </div>
   );

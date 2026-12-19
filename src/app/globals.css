@@ -3,42 +3,66 @@
 @tailwind utilities;
 
 :root {
-  --bg: #f1f5f9;
-  --panel: #ffffff;
-  --border: #e2e8f0;
-  --text: #0f172a;
-  --muted: #64748b;
+  --bg: #ececec;
+  --surface: #ffffff;
+  --surface-2: #f4f4f4;
+  --border: #e4e4e4;
+  --text: #111111;
+  --muted: #8a8a8a;
+  --accent: #c6f432;
+  --accent-ink: #1a1a1a;
 }
 
 .dark {
-  --bg: #0b1220;
-  --panel: #111a2e;
-  --border: #1e2a44;
-  --text: #e2e8f0;
-  --muted: #94a3b8;
+  --bg: #0c0d0f;
+  --surface: #17191c;
+  --surface-2: #1f2227;
+  --border: #2a2e34;
+  --text: #f2f3f5;
+  --muted: #9aa0a8;
+  --accent: #c6f432;
+  --accent-ink: #15270a;
 }
 
 html,
 body {
   background: var(--bg);
   color: var(--text);
+  -webkit-font-smoothing: antialiased;
 }
 
 @layer components {
-  .panel {
-    @apply rounded-lg border shadow-sm;
-    background: var(--panel);
-    border-color: var(--border);
+  /* kartu bergaya fintech: putih, radius besar, bayangan lembut */
+  .card {
+    @apply rounded-card p-4;
+    background: var(--surface);
+    box-shadow: var(--shadow, 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05));
   }
+  .soft {
+    @apply rounded-card;
+    background: var(--surface-2);
+  }
+
   .kpi-value {
-    @apply text-2xl font-bold tracking-tight;
+    @apply text-xl font-semibold tracking-tight;
   }
   .kpi-label {
-    @apply text-xs uppercase tracking-wide;
+    @apply text-xs;
     color: var(--muted);
   }
+
+  /* pill toggle */
+  .pill {
+    @apply rounded-full px-4 py-2 text-sm font-medium transition;
+    color: var(--muted);
+  }
+  .pill-active {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
   .badge {
-    @apply inline-flex items-center rounded px-2 py-0.5 text-xs font-medium;
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
   }
   .badge-aman {
     @apply bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300;
@@ -49,25 +73,32 @@ body {
   .badge-habis {
     @apply bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300;
   }
+
   .input {
-    @apply w-full rounded-md border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-light;
-    background: var(--panel);
-    border-color: var(--border);
+    @apply w-full rounded-2xl px-4 py-3 text-sm outline-none transition;
+    background: var(--surface-2);
     color: var(--text);
+    border: 1px solid var(--border);
   }
+  .input:focus {
+    border-color: var(--accent);
+  }
+
   .btn {
-    @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition active:scale-[0.98];
   }
   .btn-primary {
-    @apply bg-brand text-white hover:bg-brand-light;
+    background: var(--accent);
+    color: var(--accent-ink);
   }
   .btn-ghost {
-    @apply border;
-    border-color: var(--border);
+    background: var(--surface-2);
     color: var(--text);
+    border: 1px solid var(--border);
   }
+
   .th {
-    @apply px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide;
+    @apply px-3 py-2 text-left text-xs font-semibold;
     color: var(--muted);
   }
   .td {

@@ -41,12 +41,12 @@ export default function LoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center p-6">
-      <div className="panel w-full max-w-sm space-y-4 p-6">
+      <div className="card w-full max-w-sm space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-lg font-bold text-brand-accent">UMKM Dashboard</div>
+            <div className="text-lg font-bold">Kantin Syrasia</div>
             <div className="text-xs" style={{ color: "var(--muted)" }}>
-              Penjualan &amp; Stok Material
+              Penjualan &amp; Stok
             </div>
           </div>
           <ThemeToggle />
