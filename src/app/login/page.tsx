@@ -44,7 +44,7 @@ export default function LoginPage() {
       <div className="card w-full max-w-sm space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-lg font-bold">Kantin Syrasia</div>
+            <div className="text-lg font-bold">Teako Cups</div>
             <div className="text-xs" style={{ color: "var(--muted)" }}>
               Penjualan &amp; Stok
             </div>

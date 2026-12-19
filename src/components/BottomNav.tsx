@@ -7,101 +7,120 @@ import { useState } from "react";
 const primary = [
   { href: "/", label: "Beranda", icon: HomeIcon },
   { href: "/penjualan", label: "Penjualan", icon: SalesIcon },
-  { href: "/input-penjualan", label: "Input", icon: PlusIcon, center: true },
   { href: "/stok", label: "Stok", icon: BoxIcon },
 ];
 
 const more = [
-  { href: "/input-stok", label: "Input Stok" },
   { href: "/log-penjualan", label: "Log Penjualan" },
   { href: "/log-stok", label: "Log Mutasi Stok" },
   { href: "/produk", label: "Kelola Produk" },
-  { href: "/material", label: "Kelola Material" },
+  { href: "/material", label: "Kelola Bahan" },
   { href: "/admin", label: "Admin" },
 ];
 
 export default function BottomNav() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const [sheet, setSheet] = useState<null | "more" | "input">(null);
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
   const moreActive = more.some((m) => isActive(m.href));
+  const inputActive = pathname.startsWith("/input-");
+
+  function closeAll() {
+    setSheet(null);
+  }
 
   return (
     <>
-      {/* sheet "Lainnya" */}
-      {open && (
-        <div className="fixed inset-0 z-40" onClick={() => setOpen(false)}>
+      {/* overlay + sheet */}
+      {sheet && (
+        <div className="fixed inset-0 z-40" onClick={closeAll}>
           <div className="absolute inset-0 bg-black/30" />
           <div
             className="card absolute bottom-24 left-1/2 w-[min(420px,calc(100%-2rem))] -translate-x-1/2 space-y-1 p-3"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-2 pb-2 text-xs font-semibold" style={{ color: "var(--muted)" }}>
-              Lainnya
-            </div>
-            {more.map((m) => (
-              <Link
-                key={m.href}
-                href={m.href}
-                onClick={() => setOpen(false)}
-                className={`block rounded-2xl px-4 py-3 text-sm ${
-                  isActive(m.href) ? "font-semibold" : ""
-                }`}
-                style={{
-                  background: isActive(m.href) ? "var(--accent)" : "var(--surface-2)",
-                  color: isActive(m.href) ? "var(--accent-ink)" : "var(--text)",
-                }}
-              >
-                {m.label}
-              </Link>
-            ))}
+            {sheet === "input" ? (
+              <>
+                <div className="px-2 pb-2 text-xs font-semibold" style={{ color: "var(--muted)" }}>
+                  Input Baru
+                </div>
+                <Link
+                  href="/input-penjualan"
+                  onClick={closeAll}
+                  className="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm"
+                  style={{ background: "var(--surface-2)", color: "var(--text)" }}
+                >
+                  <span className="text-lg">💰</span> Input Penjualan
+                </Link>
+                <Link
+                  href="/input-stok"
+                  onClick={closeAll}
+                  className="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm"
+                  style={{ background: "var(--surface-2)", color: "var(--text)" }}
+                >
+                  <span className="text-lg">📦</span> Input Stok
+                </Link>
+              </>
+            ) : (
+              <>
+                <div className="px-2 pb-2 text-xs font-semibold" style={{ color: "var(--muted)" }}>
+                  Lainnya
+                </div>
+                {more.map((m) => (
+                  <Link
+                    key={m.href}
+                    href={m.href}
+                    onClick={closeAll}
+                    className="block rounded-2xl px-4 py-3 text-sm"
+                    style={{
+                      background: isActive(m.href) ? "var(--accent)" : "var(--surface-2)",
+                      color: isActive(m.href) ? "var(--accent-ink)" : "var(--text)",
+                      fontWeight: isActive(m.href) ? 600 : 400,
+                    }}
+                  >
+                    {m.label}
+                  </Link>
+                ))}
+              </>
+            )}
           </div>
         </div>
       )}
 
-      <nav className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full px-2 py-2 shadow-nav"
+      <nav
+        className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full px-2 py-2 shadow-nav"
         style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
       >
-        {primary.map((item) => {
-          const active = isActive(item.href);
-          const Icon = item.icon;
-          if (item.center) {
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="mx-1 flex h-12 w-12 items-center justify-center rounded-full"
-                style={{ background: "var(--accent)", color: "var(--accent-ink)" }}
-                aria-label={item.label}
-              >
-                <Icon />
-              </Link>
-            );
-          }
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="flex min-w-[56px] flex-col items-center gap-0.5 rounded-full px-3 py-1.5"
-              style={{
-                color: active ? "var(--text)" : "var(--muted)",
-              }}
-            >
-              <span style={{ color: active ? "var(--accent-ink)" : "inherit" }}>
-                <Icon active={active} />
-              </span>
-              <span className="text-[10px] font-medium">{item.label}</span>
-            </Link>
-          );
-        })}
+        <NavItem item={primary[0]} active={isActive(primary[0].href)} />
+        <NavItem item={primary[1]} active={isActive(primary[1].href)} />
+
+        {/* tombol tengah: buka pilihan input */}
         <button
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => setSheet(sheet === "input" ? null : "input")}
+          className="mx-1 flex h-12 w-12 items-center justify-center rounded-full transition active:scale-95"
+          style={{ background: "var(--accent)", color: "var(--accent-ink)" }}
+          aria-label="Input Baru"
+        >
+          <span
+            className="transition-transform"
+            style={{ transform: sheet === "input" ? "rotate(45deg)" : "none" }}
+          >
+            <PlusIcon />
+          </span>
+        </button>
+
+        <NavItem item={primary[2]} active={isActive(primary[2].href)} />
+
+        <button
+          onClick={() => setSheet(sheet === "more" ? null : "more")}
           className="flex min-w-[56px] flex-col items-center gap-0.5 rounded-full px-3 py-1.5"
-          style={{ color: moreActive || open ? "var(--text)" : "var(--muted)" }}
+          style={{ color: moreActive || sheet === "more" ? "var(--text)" : "var(--muted)" }}
           aria-label="Lainnya"
         >
-          <MoreIcon />
+          <span style={{ color: moreActive || sheet === "more" ? "var(--text)" : "var(--muted)" }}>
+            <MoreIcon />
+          </span>
           <span className="text-[10px] font-medium">Lainnya</span>
         </button>
       </nav>
@@ -109,7 +128,30 @@ export default function BottomNav() {
   );
 }
 
-/* --- ikon SVG sederhana (stroke mengikuti currentColor) --- */
+function NavItem({
+  item,
+  active,
+}: {
+  item: { href: string; label: string; icon: (p: { active?: boolean }) => JSX.Element };
+  active: boolean;
+}) {
+  const Icon = item.icon;
+  return (
+    <Link
+      href={item.href}
+      className="flex min-w-[56px] flex-col items-center gap-0.5 rounded-full px-3 py-1.5"
+      style={{ color: active ? "var(--text)" : "var(--muted)" }}
+    >
+      {/* ikon mewarisi warna currentColor -> ikut tema & status aktif */}
+      <span style={{ color: active ? "var(--text)" : "var(--muted)" }}>
+        <Icon active={active} />
+      </span>
+      <span className="text-[10px] font-medium">{item.label}</span>
+    </Link>
+  );
+}
+
+/* --- ikon SVG (mewarisi currentColor) --- */
 function base(active?: boolean) {
   return {
     width: 22,
