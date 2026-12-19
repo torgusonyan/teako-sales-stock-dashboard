@@ -1,6 +1,6 @@
-# UMKM Sales & Stock Dashboard
+# Kantin Syrasia — Sales & Stock Dashboard
 
-Dashboard penjualan & stok material untuk UMKM. Dibangun dengan **Next.js 14 (App Router)**,
+Dashboard penjualan & stok untuk Kantin Syrasia. Dibangun dengan **Next.js 14 (App Router)**,
 **Supabase** (Postgres + Auth + RLS), **Recharts**, dan ekspor **PDF**. Antarmuka Bahasa
 Indonesia, mata uang **IDR**. Siap deploy ke **Vercel**.
 

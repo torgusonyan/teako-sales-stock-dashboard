@@ -18,8 +18,8 @@ export default function StockForm({ materials }: { materials: Material[] }) {
   }
 
   return (
-    <form id="stock-form" action={onSubmit} className="panel max-w-2xl space-y-4 p-6">
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <form id="stock-form" action={onSubmit} className="card space-y-4">
+      <div className="grid grid-cols-1 gap-4">
         <label className="space-y-1 md:col-span-2">
           <span className="text-sm">Material</span>
           <select name="id_material" className="input" required>
@@ -61,14 +61,12 @@ export default function StockForm({ materials }: { materials: Material[] }) {
         </label>
       </div>
 
-      <div className="flex items-center gap-3">
-        <button type="submit" className="btn btn-primary" disabled={pending}>
-          {pending ? "Menyimpan..." : "Simpan Mutasi"}
-        </button>
-        {msg && (
-          <span className={msg.ok ? "text-green-600" : "text-red-600"}>{msg.text}</span>
-        )}
-      </div>
+      <button type="submit" className="btn btn-primary w-full" disabled={pending}>
+        {pending ? "Menyimpan..." : "Simpan Mutasi"}
+      </button>
+      {msg && (
+        <p className={`text-sm ${msg.ok ? "text-green-600" : "text-red-600"}`}>{msg.text}</p>
+      )}
     </form>
   );
 }
