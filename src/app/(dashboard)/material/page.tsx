@@ -1,4 +1,5 @@
 import PageHeader from "@/components/PageHeader";
+import DeleteButton from "@/components/DeleteButton";
 import { getMaterials } from "@/lib/queries";
 import { formatIDR, formatNumber } from "@/lib/format";
 import { createMaterial, deleteMaterial } from "./actions";
@@ -10,40 +11,40 @@ export default async function MaterialPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Kelola Material" showBack />
+      <PageHeader title="Kelola Bahan" showBack />
 
       <form action={createMaterial} className="card grid grid-cols-1 gap-4">
-        <label className="space-y-1">
-          <span className="text-sm">ID Material</span>
+        <label className="field">
+          <span className="text-sm">ID Bahan</span>
           <input name="id_material" className="input" placeholder="mis. SM-03" required />
           <span className="text-xs" style={{ color: "var(--muted)" }}>
             Gunakan kode singkat, mis. <b>SM-03</b> (Semen), <b>BS-01</b> (Besi).
           </span>
         </label>
-        <label className="space-y-1">
-          <span className="text-sm">Nama Material</span>
+        <label className="field">
+          <span className="text-sm">Nama Bahan</span>
           <input name="nama_material" className="input" required />
         </label>
-        <label className="space-y-1">
-          <span className="text-sm">Tipe Material</span>
+        <label className="field">
+          <span className="text-sm">Tipe Bahan</span>
           <input name="tipe_material" className="input" placeholder="mis. Besi & Pembesian" />
         </label>
-        <label className="space-y-1">
+        <label className="field">
           <span className="text-sm">Satuan</span>
           <input name="satuan" className="input" placeholder="zak / btg / kg / m3" />
         </label>
-        <label className="space-y-1">
+        <label className="field">
           <span className="text-sm">Harga Satuan (IDR)</span>
           <input name="harga_satuan" type="number" step="0.01" className="input" defaultValue={0} />
         </label>
-        <label className="space-y-1">
+        <label className="field">
           <span className="text-sm">Stok Minimum</span>
           <input name="stok_minimum" type="number" step="0.01" className="input" defaultValue={0} />
           <span className="text-xs" style={{ color: "var(--muted)" }}>
             Batas untuk status &quot;menipis&quot;.
           </span>
         </label>
-        <label className="space-y-1 md:col-span-2">
+        <label className="field">
           <span className="text-sm">Lokasi Penyimpanan</span>
           <input name="lokasi_penyimpanan" className="input" placeholder="mis. Gudang - Rak A1" />
         </label>
@@ -64,17 +65,12 @@ export default async function MaterialPage() {
                 min {formatNumber(m.stok_minimum)} · {m.lokasi_penyimpanan ?? "-"}
               </div>
             </div>
-            <form action={deleteMaterial}>
-              <input type="hidden" name="id_material" value={m.id_material} />
-              <button className="btn btn-ghost px-4 py-2 text-red-600" type="submit">
-                Hapus
-              </button>
-            </form>
+            <DeleteButton action={deleteMaterial} id={m.id_material} idField="id_material" />
           </div>
         ))}
         {materials.length === 0 && (
           <div className="card text-sm" style={{ color: "var(--muted)" }}>
-            Belum ada material.
+            Belum ada bahan.
           </div>
         )}
       </div>

@@ -17,7 +17,6 @@ import {
 import type { Sale, Product } from "@/lib/types";
 import { formatIDR } from "@/lib/format";
 import PageHeader from "@/components/PageHeader";
-import DownloadPdfButton from "@/components/DownloadPdfButton";
 
 type Granularity = "harian" | "mingguan" | "bulanan" | "tahunan";
 
@@ -102,8 +101,16 @@ export default function SalesDashboard({
               <CartesianGrid strokeDasharray="3 3" opacity={0.15} vertical={false} />
               <XAxis dataKey="periode" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 10 }} width={40} axisLine={false} tickLine={false} />
-              <Tooltip formatter={(v: number) => formatIDR(v)} />
-              <Bar dataKey="total" radius={[8, 8, 8, 8]}>
+              <Tooltip
+                cursor={{ fill: "var(--surface-2)", radius: 8 }}
+                formatter={(v: number) => formatIDR(v)}
+              />
+              <Bar
+                dataKey="total"
+                radius={[8, 8, 8, 8]}
+                animationDuration={700}
+                activeBar={{ fill: LIME, stroke: "var(--accent-ink)", strokeWidth: 1 }}
+              >
                 {timeSeries.map((d, i) => (
                   <Cell key={i} fill={d.fill} />
                 ))}
@@ -116,7 +123,15 @@ export default function SalesDashboard({
           <h2 className="mb-3 text-sm font-semibold">Per Tipe Pembayaran</h2>
           <ResponsiveContainer width="100%" height={240}>
             <PieChart>
-              <Pie data={byPayment} dataKey="value" nameKey="name" innerRadius={55} outerRadius={95} paddingAngle={2}>
+              <Pie
+                data={byPayment}
+                dataKey="value"
+                nameKey="name"
+                innerRadius={55}
+                outerRadius={95}
+                paddingAngle={2}
+                animationDuration={700}
+              >
                 {byPayment.map((_, i) => (
                   <Cell key={i} fill={COLORS[i % COLORS.length]} />
                 ))}
@@ -134,13 +149,21 @@ export default function SalesDashboard({
               <CartesianGrid strokeDasharray="3 3" opacity={0.15} horizontal={false} />
               <XAxis type="number" tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
               <YAxis type="category" dataKey="name" width={100} tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
-              <Tooltip formatter={(v: number) => formatIDR(v)} />
-              <Bar dataKey="total" fill={LIME} radius={[8, 8, 8, 8]} />
+              <Tooltip
+                cursor={{ fill: "var(--surface-2)", radius: 8 }}
+                formatter={(v: number) => formatIDR(v)}
+              />
+              <Bar
+                dataKey="total"
+                fill={LIME}
+                radius={[8, 8, 8, 8]}
+                animationDuration={700}
+                activeBar={{ fill: "var(--accent-ink)", opacity: 0.85 }}
+              />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
-        <DownloadPdfButton targetId="sales-report" filename="dashboard-penjualan" />
       </div>
     </div>
   );

@@ -20,10 +20,10 @@ export default function StockForm({ materials }: { materials: Material[] }) {
   return (
     <form id="stock-form" action={onSubmit} className="card space-y-4">
       <div className="grid grid-cols-1 gap-4">
-        <label className="space-y-1 md:col-span-2">
-          <span className="text-sm">Material</span>
+        <label className="field">
+          <span className="text-sm">Bahan</span>
           <select name="id_material" className="input" required>
-            <option value="">— Pilih material —</option>
+            <option value="">— Pilih bahan —</option>
             {materials.map((m) => (
               <option key={m.id_material} value={m.id_material}>
                 {m.id_material} — {m.nama_material} ({m.satuan})
@@ -31,31 +31,31 @@ export default function StockForm({ materials }: { materials: Material[] }) {
             ))}
           </select>
         </label>
-        <label className="space-y-1">
+        <label className="field">
           <span className="text-sm">Quantity Masuk</span>
           <input name="quantity_masuk" type="number" step="0.01" className="input" defaultValue={0} />
         </label>
-        <label className="space-y-1">
+        <label className="field">
           <span className="text-sm">Quantity Keluar</span>
           <input name="quantity_keluar" type="number" step="0.01" className="input" defaultValue={0} />
         </label>
-        <label className="space-y-1 md:col-span-2">
+        <label className="field">
           <span className="text-sm">Keperluan / Tujuan</span>
           <input name="keperluan" className="input" placeholder="Gudang / Proyek A / ..." />
         </label>
-        <label className="space-y-1">
+        <label className="field">
           <span className="text-sm">Tanggal Pembelian</span>
           <input name="tanggal_pembelian" type="date" className="input" />
         </label>
-        <label className="space-y-1">
+        <label className="field">
           <span className="text-sm">Tanggal Pengiriman</span>
           <input name="tanggal_pengiriman" type="date" className="input" />
         </label>
-        <label className="space-y-1">
+        <label className="field">
           <span className="text-sm">Tanggal Tiba</span>
           <input name="tanggal_tiba" type="date" className="input" />
         </label>
-        <label className="space-y-1">
+        <label className="field">
           <span className="text-sm">Catatan</span>
           <input name="catatan" className="input" />
         </label>

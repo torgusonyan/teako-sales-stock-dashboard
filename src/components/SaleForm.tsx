@@ -23,7 +23,7 @@ export default function SaleForm({ products }: { products: Product[] }) {
         Nomor penjualan dibuat otomatis (format <b>INV-YYYYMMDD-0001</b>, reset tiap hari).
       </p>
       <div className="grid grid-cols-1 gap-4">
-        <label className="space-y-1">
+        <label className="field">
           <span className="text-sm">Produk</span>
           <select name="id_product" className="input" required>
             <option value="">— Pilih produk —</option>
@@ -34,23 +34,23 @@ export default function SaleForm({ products }: { products: Product[] }) {
             ))}
           </select>
         </label>
-        <label className="space-y-1">
+        <label className="field">
           <span className="text-sm">Quantity</span>
           <input name="quantity" type="number" step="0.01" className="input" required />
         </label>
-        <label className="space-y-1">
+        <label className="field">
           <span className="text-sm">Harga Satuan (IDR)</span>
           <input name="harga_satuan" type="number" step="0.01" className="input" required />
         </label>
-        <label className="space-y-1">
+        <label className="field">
           <span className="text-sm">Diskon (IDR)</span>
           <input name="discount" type="number" step="0.01" className="input" defaultValue={0} />
         </label>
-        <label className="space-y-1">
+        <label className="field">
           <span className="text-sm">Tanggal Beli</span>
           <input name="tanggal_beli" type="date" className="input" required />
         </label>
-        <label className="space-y-1">
+        <label className="field">
           <span className="text-sm">Tipe Pembayaran</span>
           <select name="tipe_pembayaran" className="input" required>
             <option value="tunai">Tunai</option>
@@ -58,7 +58,7 @@ export default function SaleForm({ products }: { products: Product[] }) {
             <option value="transfer">Transfer</option>
           </select>
         </label>
-        <label className="space-y-1">
+        <label className="field">
           <span className="text-sm">Bank Tujuan</span>
           <input name="bank_tujuan" className="input" placeholder="BCA / Mandiri / -" />
         </label>

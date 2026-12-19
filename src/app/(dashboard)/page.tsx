@@ -1,6 +1,6 @@
 import KpiCard from "@/components/KpiCard";
 import PageHeader from "@/components/PageHeader";
-import DownloadPdfButton from "@/components/DownloadPdfButton";
+import ReportPdfButton from "@/components/ReportPdfButton";
 import { getSales, getProducts, getMaterialStock } from "@/lib/queries";
 import { computeKpi } from "@/lib/kpi";
 import { formatIDR, formatNumber } from "@/lib/format";
@@ -17,7 +17,7 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="Kantin Syrasia" />
+      <PageHeader title="Teako Cups" />
 
       <div id="kpi-report" className="space-y-5">
         {/* kartu utama: revenue (aksen lime) */}
@@ -46,19 +46,16 @@ export default async function HomePage() {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <KpiCard label="Produk Terlaris" value={kpi.topProduct} />
-            <KpiCard label="Material Terpakai" value={kpi.topUsed} />
+            <KpiCard label="Bahan Terpakai" value={kpi.topUsed} />
             <KpiCard label="Sisa Stok (unit)" value={formatNumber(kpi.sisaStok)} />
             <KpiCard label="Jenis Stok" value={formatNumber(kpi.jumlahStok)} />
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <KpiCard label="Jumlah Transaksi" value={formatNumber(kpi.totalSales)} />
-          <div className="card flex items-center justify-center">
-            <DownloadPdfButton targetId="kpi-report" filename="ringkasan-kpi" />
-          </div>
-        </div>
+        <KpiCard label="Jumlah Transaksi" value={formatNumber(kpi.totalSales)} />
       </div>
+
+      <ReportPdfButton sales={sales} products={products} stock={stock} />
     </div>
   );
 }
