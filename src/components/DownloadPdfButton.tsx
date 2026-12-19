@@ -39,8 +39,8 @@ export default function DownloadPdfButton({
   }
 
   return (
-    <button onClick={handleDownload} className="btn btn-primary" disabled={loading}>
-      {loading ? "Menyiapkan..." : "⬇️ Unduh PDF"}
+    <button onClick={handleDownload} className="btn btn-primary w-full" disabled={loading}>
+      {loading ? "Menyiapkan..." : "Unduh PDF"}
     </button>
   );
 }

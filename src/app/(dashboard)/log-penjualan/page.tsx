@@ -1,3 +1,4 @@
+import PageHeader from "@/components/PageHeader";
 import { getSales, getProducts } from "@/lib/queries";
 import { formatIDR, formatNumber, formatDate } from "@/lib/format";
 
@@ -12,31 +13,57 @@ export default async function LogPenjualanPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-bold">Log Penjualan</h1>
-      <div className="panel overflow-x-auto p-0">
+      <PageHeader title="Log Penjualan" showBack />
+
+      {/* mobile: kartu */}
+      <div className="space-y-3 md:hidden">
+        {sales.map((s) => (
+          <div key={s.id} className="card space-y-1">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-semibold">{nameOf(s.id_product)}</span>
+              <span className="text-sm font-semibold">{formatIDR(s.total)}</span>
+            </div>
+            <div className="text-xs" style={{ color: "var(--muted)" }}>
+              {s.nomor_penjualan ?? "-"} · {typeOf(s.id_product)}
+            </div>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-xs">
+              <span>Qty: {formatNumber(s.quantity)}</span>
+              <span>Diskon: {formatIDR(s.discount)}</span>
+              <span className="capitalize">{s.tipe_pembayaran}{s.bank_tujuan ? ` · ${s.bank_tujuan}` : ""}</span>
+              <span style={{ color: "var(--muted)" }}>{formatDate(s.tanggal_beli)}</span>
+            </div>
+          </div>
+        ))}
+        {sales.length === 0 && (
+          <div className="card text-sm" style={{ color: "var(--muted)" }}>
+            Belum ada data penjualan.
+          </div>
+        )}
+      </div>
+
+      {/* desktop: tabel */}
+      <div className="card hidden overflow-x-auto p-0 md:block">
         <table className="w-full">
-          <thead className="bg-brand text-white">
+          <thead>
             <tr>
-              <th className="th text-white">ID Produk</th>
-              <th className="th text-white">Nama Produk</th>
-              <th className="th text-white">Tipe</th>
-              <th className="th text-white">No. Penjualan</th>
-              <th className="th text-white">Qty</th>
-              <th className="th text-white">Harga Satuan</th>
-              <th className="th text-white">Diskon</th>
-              <th className="th text-white">Total</th>
-              <th className="th text-white">Tgl Beli</th>
-              <th className="th text-white">Pembayaran</th>
-              <th className="th text-white">Bank Tujuan</th>
+              <th className="th">No. Penjualan</th>
+              <th className="th">Produk</th>
+              <th className="th">Tipe</th>
+              <th className="th">Qty</th>
+              <th className="th">Harga</th>
+              <th className="th">Diskon</th>
+              <th className="th">Total</th>
+              <th className="th">Tgl</th>
+              <th className="th">Bayar</th>
+              <th className="th">Bank</th>
             </tr>
           </thead>
           <tbody>
             {sales.map((s) => (
               <tr key={s.id}>
-                <td className="td">{s.id_product ?? "-"}</td>
+                <td className="td">{s.nomor_penjualan ?? "-"}</td>
                 <td className="td">{nameOf(s.id_product)}</td>
                 <td className="td">{typeOf(s.id_product)}</td>
-                <td className="td">{s.nomor_penjualan ?? "-"}</td>
                 <td className="td">{formatNumber(s.quantity)}</td>
                 <td className="td">{formatIDR(s.harga_satuan)}</td>
                 <td className="td">{formatIDR(s.discount)}</td>
@@ -46,13 +73,6 @@ export default async function LogPenjualanPage() {
                 <td className="td">{s.bank_tujuan ?? "-"}</td>
               </tr>
             ))}
-            {sales.length === 0 && (
-              <tr>
-                <td className="td" colSpan={11}>
-                  Belum ada data penjualan.
-                </td>
-              </tr>
-            )}
           </tbody>
         </table>
       </div>
