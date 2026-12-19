@@ -33,15 +33,15 @@ export default function StockForm({ materials }: { materials: Material[] }) {
         </label>
         <label className="field">
           <span className="text-sm">Quantity Masuk</span>
-          <input name="quantity_masuk" type="number" step="0.01" className="input" defaultValue={0} />
+          <input name="quantity_masuk" type="number" step="0.01" className="input" defaultValue={0} required />
         </label>
         <label className="field">
-          <span className="text-sm">Quantity Keluar</span>
-          <input name="quantity_keluar" type="number" step="0.01" className="input" defaultValue={0} />
-        </label>
-        <label className="field">
-          <span className="text-sm">Keperluan / Tujuan</span>
-          <input name="keperluan" className="input" placeholder="Gudang / Proyek A / ..." />
+          <span className="text-sm">Keperluan / Sumber</span>
+          <input
+            name="keperluan"
+            className="input"
+            placeholder="mis. Belanja pasar / Supplier / Gudang - Rak A1"
+          />
         </label>
         <label className="field">
           <span className="text-sm">Tanggal Pembelian</span>
