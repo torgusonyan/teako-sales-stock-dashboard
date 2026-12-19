@@ -8,6 +8,7 @@ export interface Product {
   tipe_produk: string | null;
   harga_modal: number;
   harga_jual: number;
+  kategori: string | null;
 }
 
 export interface Sale {
@@ -31,6 +32,7 @@ export interface Material {
   harga_satuan: number;
   stok_minimum: number;
   lokasi_penyimpanan: string | null;
+  kategori: string | null;
 }
 
 export interface StockMovement {
@@ -64,4 +66,10 @@ export interface Profile {
   id: string;
   full_name: string | null;
   role: Role;
+}
+
+export interface Category {
+  prefix: string;
+  nama: string;
+  domain: "produk" | "bahan";
 }
