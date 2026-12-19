@@ -37,6 +37,12 @@ Setiap dashboard punya tombol **Unduh PDF**. Tema **terang/gelap** di panel kont
    2. `supabase/migrations/0002_auto_sales_number.sql`
    3. `supabase/migrations/0003_fix_write_permissions.sql` (perbaikan izin tulis)
    4. `supabase/migrations/0004_harga_jual.sql` (kolom harga jual produk)
+   5. `supabase/migrations/0005_categories_autonumber.sql` (kategori + ID otomatis)
+
+   **Urutan dengan data dummy:** 0001 → 0002 → 0003 → 0004 → `seed_teako.sql` → 0005.
+   Migrasi 0005 mengubah ID produk `MN-*` menjadi `MB/GC/MK` dan membuat ID
+   dibuat otomatis dari kategori. Admin bisa menambah kategori di halaman
+   **Kelola Kategori**.
 3. (Opsional) data dummy:
    - `supabase/seed_teako.sql` — menu & bahan Kantin Kampus (13 menu, 53 bahan) + stok awal + penjualan contoh. **Direkomendasikan.**
    - `supabase/seed.sql` — data contoh konstruksi lama (boleh dilewati).

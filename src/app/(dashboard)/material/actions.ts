@@ -3,22 +3,30 @@
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
 
-export async function createMaterial(formData: FormData): Promise<void> {
+export async function createMaterial(formData: FormData) {
   const supabase = createClient();
+  const kategori = String(formData.get("kategori") || "").trim();
+  const nama_material = String(formData.get("nama_material") || "").trim();
+  if (!kategori || !nama_material) {
+    return { ok: false, message: "Kategori dan nama bahan wajib diisi." };
+  }
+
+  // id_material sengaja tidak dikirim -> digenerate trigger DB (<PREFIX>-NN)
   const payload = {
-    id_material: String(formData.get("id_material") || "").trim(),
-    nama_material: String(formData.get("nama_material") || "").trim(),
-    tipe_material: String(formData.get("tipe_material") || "").trim() || null,
+    kategori,
+    nama_material,
     satuan: String(formData.get("satuan") || "").trim() || null,
     harga_satuan: Number(formData.get("harga_satuan") || 0),
     stok_minimum: Number(formData.get("stok_minimum") || 0),
     lokasi_penyimpanan: String(formData.get("lokasi_penyimpanan") || "").trim() || null,
   };
-  if (!payload.id_material || !payload.nama_material) return;
 
-  await supabase.from("materials").insert(payload);
+  const { error } = await supabase.from("materials").insert(payload);
+  if (error) return { ok: false, message: error.message };
+
   revalidatePath("/material");
   revalidatePath("/input-stok");
+  return { ok: true, message: "Bahan ditambahkan." };
 }
 
 export async function deleteMaterial(formData: FormData) {
