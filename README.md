@@ -14,9 +14,17 @@ Indonesia, mata uang **IDR**. Siap deploy ke **Vercel**.
 3. **Dashboard Stok** (`/stok`) — status stok, material terbanyak terpakai, daftar perlu restok.
 4. **Log Penjualan** (`/log-penjualan`) — tabel log penjualan.
 5. **Log Mutasi Stok** (`/log-stok`) — tabel log mutasi dengan sisa & status otomatis.
-6. **Input Penjualan** (`/input-penjualan`).
+6. **Input Penjualan** (`/input-penjualan`) — nomor penjualan dibuat otomatis.
 7. **Input Stok** (`/input-stok`).
-8. **Admin** (`/admin`) — manajemen pengguna & peran.
+8. **Kelola Produk** (`/produk`) — tambah/hapus produk, saran kode otomatis (PRD-05).
+9. **Kelola Material** (`/material`) — tambah/hapus material.
+10. **Admin** (`/admin`) — manajemen pengguna & peran.
+
+### Nomor penjualan otomatis
+`nomor_penjualan` diisi otomatis oleh trigger database dengan format
+**`INV-YYYYMMDD-0001`** — tanggal transaksi + counter yang **reset setiap hari**.
+Anda tidak perlu mengetiknya. (Jika sebuah baris sudah punya nomor manual, nomor itu
+tetap dipakai.)
 
 Setiap dashboard punya tombol **Unduh PDF**. Tema **terang/gelap** di panel kontrol.
 
@@ -24,7 +32,9 @@ Setiap dashboard punya tombol **Unduh PDF**. Tema **terang/gelap** di panel kont
 
 ### 1. Supabase
 1. Buat project di [supabase.com](https://supabase.com).
-2. Buka **SQL Editor** dan jalankan `supabase/migrations/0001_init.sql`.
+2. Buka **SQL Editor** dan jalankan migrasi **berurutan**:
+   1. `supabase/migrations/0001_init.sql`
+   2. `supabase/migrations/0002_auto_sales_number.sql`
 3. (Opsional) jalankan `supabase/seed.sql` untuk data contoh.
 4. Ambil kunci di **Project Settings → API**:
    - `Project URL` → `NEXT_PUBLIC_SUPABASE_URL`

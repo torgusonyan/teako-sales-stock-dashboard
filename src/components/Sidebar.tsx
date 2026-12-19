@@ -11,6 +11,8 @@ const nav = [
   { href: "/log-stok", label: "Log Mutasi Stok", icon: "📋" },
   { href: "/input-penjualan", label: "Input Penjualan", icon: "➕" },
   { href: "/input-stok", label: "Input Stok", icon: "➕" },
+  { href: "/produk", label: "Kelola Produk", icon: "🏷️" },
+  { href: "/material", label: "Kelola Material", icon: "🧱" },
   { href: "/admin", label: "Admin", icon: "⚙️" },
 ];
 
