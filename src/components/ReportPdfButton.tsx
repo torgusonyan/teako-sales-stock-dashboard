@@ -118,7 +118,8 @@ export default function ReportPdfButton({
             formatIDR(s.total),
             formatDate(s.tanggal_beli),
             s.tipe_pembayaran,
-          ])
+          ]),
+        [2.4, 3, 0.9, 1.7, 1.6, 1.1]
       );
       S.y += 10;
 
@@ -137,7 +138,8 @@ export default function ReportPdfButton({
           formatNumber(m.total_keluar),
           formatNumber(m.quantity_left),
           m.status_stok,
-        ])
+        ]),
+        [1, 3.2, 1, 1, 1, 1.2]
       );
 
       doc.save(`laporan-teako-cups-${new Date().toISOString().slice(0, 10)}.pdf`);
@@ -153,18 +155,38 @@ export default function ReportPdfButton({
   );
 }
 
-// tabel manual ringan; S.y dibagikan agar kursor konsisten
+// tabel manual ringan; lebar kolom proporsional (weights) agar tidak tabrakan.
 function drawTable(
   doc: any,
   S: { y: number },
   margin: number,
   pageH: number,
   headers: string[],
-  rows: string[][]
+  rows: string[][],
+  weights?: number[]
 ) {
   const pageW = doc.internal.pageSize.getWidth();
   const usable = pageW - margin * 2;
-  const colW = usable / headers.length;
+  const n = headers.length;
+  const w = weights && weights.length === n ? weights : headers.map(() => 1);
+  const wSum = w.reduce((a, b) => a + b, 0);
+  const colW = w.map((x) => (x / wSum) * usable);
+  // posisi x awal tiap kolom
+  const colX: number[] = [];
+  let acc = margin;
+  for (let i = 0; i < n; i++) {
+    colX.push(acc);
+    acc += colW[i];
+  }
+  const pad = 4;
+
+  // potong teks agar muat di lebar kolomnya (approx via getTextWidth)
+  const fit = (text: string, maxW: number) => {
+    let t = String(text);
+    if (doc.getTextWidth(t) <= maxW) return t;
+    while (t.length > 1 && doc.getTextWidth(t + "…") > maxW) t = t.slice(0, -1);
+    return t + "…";
+  };
 
   const drawHeader = () => {
     doc.setFillColor(30, 41, 59);
@@ -172,7 +194,7 @@ function drawTable(
     doc.setTextColor(255, 255, 255);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(8);
-    headers.forEach((h, i) => doc.text(h, margin + 4 + i * colW, S.y + 13));
+    headers.forEach((h, i) => doc.text(fit(h, colW[i] - pad * 2), colX[i] + pad, S.y + 13));
     S.y += 20;
     doc.setFont("helvetica", "normal");
     doc.setTextColor(20, 20, 20);
@@ -181,7 +203,7 @@ function drawTable(
   drawHeader();
   if (rows.length === 0) {
     doc.setTextColor(120, 120, 120);
-    doc.text("Tidak ada data.", margin + 4, S.y + 13);
+    doc.text("Tidak ada data.", margin + pad, S.y + 13);
     S.y += 20;
     return;
   }
@@ -198,9 +220,7 @@ function drawTable(
     doc.setFontSize(8);
     doc.setTextColor(20, 20, 20);
     r.forEach((cell, i) => {
-      const text = String(cell);
-      const clipped = text.length > 24 ? text.slice(0, 23) + "…" : text;
-      doc.text(clipped, margin + 4 + i * colW, S.y + 11);
+      doc.text(fit(cell, colW[i] - pad * 2), colX[i] + pad, S.y + 11);
     });
     S.y += 16;
   });
