@@ -13,10 +13,18 @@ const primary = [
 const more = [
   { href: "/log-penjualan", label: "Log Penjualan" },
   { href: "/log-stok", label: "Log Mutasi Stok" },
+  { href: "/log-biaya", label: "Log Biaya Operasional" },
   { href: "/produk", label: "Kelola Produk" },
   { href: "/material", label: "Kelola Bahan" },
+  { href: "/biaya", label: "Kelola Biaya Operasional" },
   { href: "/kategori", label: "Kelola Kategori" },
   { href: "/admin", label: "Admin" },
+];
+
+const inputOptions = [
+  { href: "/input-penjualan", label: "Input Penjualan", icon: "💰" },
+  { href: "/input-stok", label: "Input Stok", icon: "📦" },
+  { href: "/input-biaya", label: "Input Biaya Operasional", icon: "🧾" },
 ];
 
 export default function BottomNav() {
@@ -25,15 +33,11 @@ export default function BottomNav() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
   const moreActive = more.some((m) => isActive(m.href));
-  const inputActive = pathname.startsWith("/input-");
 
-  function closeAll() {
-    setSheet(null);
-  }
+  const closeAll = () => setSheet(null);
 
   return (
     <>
-      {/* overlay + sheet */}
       {sheet && (
         <div className="fixed inset-0 z-40" onClick={closeAll}>
           <div className="absolute inset-0 bg-black/30" />
@@ -46,22 +50,17 @@ export default function BottomNav() {
                 <div className="px-2 pb-2 text-xs font-semibold" style={{ color: "var(--muted)" }}>
                   Input Baru
                 </div>
-                <Link
-                  href="/input-penjualan"
-                  onClick={closeAll}
-                  className="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm"
-                  style={{ background: "var(--surface-2)", color: "var(--text)" }}
-                >
-                  <span className="text-lg">💰</span> Input Penjualan
-                </Link>
-                <Link
-                  href="/input-stok"
-                  onClick={closeAll}
-                  className="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm"
-                  style={{ background: "var(--surface-2)", color: "var(--text)" }}
-                >
-                  <span className="text-lg">📦</span> Input Stok
-                </Link>
+                {inputOptions.map((o) => (
+                  <Link
+                    key={o.href}
+                    href={o.href}
+                    onClick={closeAll}
+                    className="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm"
+                    style={{ background: "var(--surface-2)", color: "var(--text)" }}
+                  >
+                    <span className="text-lg">{o.icon}</span> {o.label}
+                  </Link>
+                ))}
               </>
             ) : (
               <>
@@ -89,47 +88,43 @@ export default function BottomNav() {
         </div>
       )}
 
+      {/* bar ikon-saja (tanpa teks), dengan tooltip + aria-label */}
       <nav
-        className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full px-2 py-2 shadow-nav"
+        className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full px-3 py-2 shadow-nav"
         style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
       >
-        <NavItem item={primary[0]} active={isActive(primary[0].href)} />
-        <NavItem item={primary[1]} active={isActive(primary[1].href)} />
+        <IconLink item={primary[0]} active={isActive(primary[0].href)} />
+        <IconLink item={primary[1]} active={isActive(primary[1].href)} />
 
-        {/* tombol tengah: buka pilihan input */}
         <button
           onClick={() => setSheet(sheet === "input" ? null : "input")}
           className="mx-1 flex h-12 w-12 items-center justify-center rounded-full transition active:scale-95"
           style={{ background: "var(--accent)", color: "var(--accent-ink)" }}
-          aria-label="Input Baru"
+          aria-label="Input baru"
+          title="Input baru"
         >
-          <span
-            className="transition-transform"
-            style={{ transform: sheet === "input" ? "rotate(45deg)" : "none" }}
-          >
+          <span className="transition-transform" style={{ transform: sheet === "input" ? "rotate(45deg)" : "none" }}>
             <PlusIcon />
           </span>
         </button>
 
-        <NavItem item={primary[2]} active={isActive(primary[2].href)} />
+        <IconLink item={primary[2]} active={isActive(primary[2].href)} />
 
         <button
           onClick={() => setSheet(sheet === "more" ? null : "more")}
-          className="flex min-w-[56px] flex-col items-center gap-0.5 rounded-full px-3 py-1.5"
+          className="flex h-10 w-10 items-center justify-center rounded-full"
           style={{ color: moreActive || sheet === "more" ? "var(--text)" : "var(--muted)" }}
           aria-label="Lainnya"
+          title="Lainnya"
         >
-          <span style={{ color: moreActive || sheet === "more" ? "var(--text)" : "var(--muted)" }}>
-            <MoreIcon />
-          </span>
-          <span className="text-[10px] font-medium">Lainnya</span>
+          <MoreIcon />
         </button>
       </nav>
     </>
   );
 }
 
-function NavItem({
+function IconLink({
   item,
   active,
 }: {
@@ -140,23 +135,20 @@ function NavItem({
   return (
     <Link
       href={item.href}
-      className="flex min-w-[56px] flex-col items-center gap-0.5 rounded-full px-3 py-1.5"
+      className="flex h-10 w-10 items-center justify-center rounded-full"
       style={{ color: active ? "var(--text)" : "var(--muted)" }}
+      aria-label={item.label}
+      title={item.label}
     >
-      {/* ikon mewarisi warna currentColor -> ikut tema & status aktif */}
-      <span style={{ color: active ? "var(--text)" : "var(--muted)" }}>
-        <Icon active={active} />
-      </span>
-      <span className="text-[10px] font-medium">{item.label}</span>
+      <Icon active={active} />
     </Link>
   );
 }
 
-/* --- ikon SVG (mewarisi currentColor) --- */
 function base(active?: boolean) {
   return {
-    width: 22,
-    height: 22,
+    width: 24,
+    height: 24,
     viewBox: "0 0 24 24",
     fill: active ? "currentColor" : "none",
     stroke: "currentColor",

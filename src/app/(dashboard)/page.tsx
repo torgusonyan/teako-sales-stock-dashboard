@@ -1,19 +1,20 @@
 import KpiCard from "@/components/KpiCard";
 import PageHeader from "@/components/PageHeader";
 import ReportPdfButton from "@/components/ReportPdfButton";
-import { getSales, getProducts, getMaterialStock } from "@/lib/queries";
+import { getSales, getProducts, getMaterialStock, getOperationalCosts } from "@/lib/queries";
 import { computeKpi } from "@/lib/kpi";
 import { formatIDR, formatNumber } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [sales, products, stock] = await Promise.all([
+  const [sales, products, stock, costs] = await Promise.all([
     getSales(),
     getProducts(),
     getMaterialStock(),
+    getOperationalCosts(),
   ]);
-  const kpi = computeKpi(sales, products, stock);
+  const kpi = computeKpi(sales, products, stock, costs);
 
   return (
     <div className="space-y-5">
@@ -25,7 +26,9 @@ export default async function HomePage() {
 
         <div className="grid grid-cols-2 gap-3">
           <KpiCard label="Laba Kotor" value={formatIDR(kpi.grossProfit)} />
-          <KpiCard label="Laba Bersih" value={formatIDR(kpi.cleanProfit)} />
+          <KpiCard label="Laba Bersih" value={formatIDR(kpi.cleanProfit)} hint="setelah biaya operasional" />
+          <KpiCard label="Total Biaya Operasional" value={formatIDR(kpi.totalOpFee)} />
+          <KpiCard label="Jumlah Transaksi" value={formatNumber(kpi.totalSales)} />
         </div>
 
         <div>
@@ -52,10 +55,9 @@ export default async function HomePage() {
           </div>
         </div>
 
-        <KpiCard label="Jumlah Transaksi" value={formatNumber(kpi.totalSales)} />
       </div>
 
-      <ReportPdfButton sales={sales} products={products} stock={stock} />
+      <ReportPdfButton sales={sales} products={products} stock={stock} costs={costs} />
     </div>
   );
 }
