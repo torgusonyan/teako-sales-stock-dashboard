@@ -1,0 +1,43 @@
+"use client";
+
+import { useState, useTransition } from "react";
+
+export default function DeleteButton({
+  action,
+  id,
+  idField,
+  label = "Hapus",
+}: {
+  action: (formData: FormData) => Promise<{ ok: boolean; message: string } | void>;
+  id: string;
+  idField: string;
+  label?: string;
+}) {
+  const [pending, start] = useTransition();
+  const [err, setErr] = useState<string | null>(null);
+
+  function onClick() {
+    if (!confirm("Yakin hapus data ini?")) return;
+    setErr(null);
+    const fd = new FormData();
+    fd.set(idField, id);
+    start(async () => {
+      const res = await action(fd);
+      if (res && res.ok === false) setErr(res.message);
+    });
+  }
+
+  return (
+    <div className="flex flex-col items-end gap-1">
+      <button
+        onClick={onClick}
+        className="btn btn-ghost px-4 py-2 text-red-600"
+        disabled={pending}
+        type="button"
+      >
+        {pending ? "..." : label}
+      </button>
+      {err && <span className="max-w-[160px] text-right text-[10px] text-red-600">{err}</span>}
+    </div>
+  );
+}

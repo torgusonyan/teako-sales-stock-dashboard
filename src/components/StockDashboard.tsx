@@ -18,7 +18,6 @@ import type { MaterialStock } from "@/lib/types";
 import { formatNumber } from "@/lib/format";
 import KpiCard from "@/components/KpiCard";
 import PageHeader from "@/components/PageHeader";
-import DownloadPdfButton from "@/components/DownloadPdfButton";
 
 const STATUS_COLOR: Record<string, string> = {
   aman: "#7ac943",
@@ -48,11 +47,11 @@ export default function StockDashboard({ stock }: { stock: MaterialStock[] }) {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="Stok Material" showBack />
+      <PageHeader title="Stok Bahan" showBack />
 
       <div id="stock-report" className="space-y-4">
         <div className="grid grid-cols-2 gap-3">
-          <KpiCard label="Jenis Material" value={formatNumber(stock.length)} accent />
+          <KpiCard label="Jenis Bahan" value={formatNumber(stock.length)} accent />
           <KpiCard label="Total Sisa Stok" value={formatNumber(totalLeft)} />
           <KpiCard label="Perlu Restok" value={formatNumber(lowStock.length)} hint="menipis / habis" />
           <KpiCard label="Stok Habis" value={formatNumber(stock.filter((m) => m.status_stok === "habis").length)} />
@@ -62,7 +61,15 @@ export default function StockDashboard({ stock }: { stock: MaterialStock[] }) {
           <h2 className="mb-3 text-sm font-semibold">Distribusi Status Stok</h2>
           <ResponsiveContainer width="100%" height={240}>
             <PieChart>
-              <Pie data={statusDist} dataKey="value" nameKey="name" innerRadius={55} outerRadius={95} paddingAngle={2}>
+              <Pie
+                data={statusDist}
+                dataKey="value"
+                nameKey="name"
+                innerRadius={55}
+                outerRadius={95}
+                paddingAngle={2}
+                animationDuration={700}
+              >
                 {statusDist.map((s, i) => (
                   <Cell key={i} fill={STATUS_COLOR[s.name] ?? "#9aa0a8"} />
                 ))}
@@ -74,20 +81,26 @@ export default function StockDashboard({ stock }: { stock: MaterialStock[] }) {
         </div>
 
         <div className="card">
-          <h2 className="mb-3 text-sm font-semibold">Material Terbanyak Terpakai</h2>
+          <h2 className="mb-3 text-sm font-semibold">Bahan Terbanyak Terpakai</h2>
           <ResponsiveContainer width="100%" height={240}>
             <BarChart data={topUsed} layout="vertical" margin={{ left: 10 }}>
               <CartesianGrid strokeDasharray="3 3" opacity={0.15} horizontal={false} />
               <XAxis type="number" tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
               <YAxis type="category" dataKey="name" width={100} tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
-              <Tooltip />
-              <Bar dataKey="keluar" fill={LIME} radius={[8, 8, 8, 8]} />
+              <Tooltip cursor={{ fill: "var(--surface-2)", radius: 8 }} />
+              <Bar
+                dataKey="keluar"
+                fill={LIME}
+                radius={[8, 8, 8, 8]}
+                animationDuration={700}
+                activeBar={{ fill: "var(--accent-ink)", opacity: 0.85 }}
+              />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
         <div className="card">
-          <h2 className="mb-3 text-sm font-semibold">Material Perlu Restok</h2>
+          <h2 className="mb-3 text-sm font-semibold">Bahan Perlu Restok</h2>
           <div className="space-y-2">
             {lowStock.map((m) => (
               <div key={m.id_material} className="soft flex items-center justify-between p-3">
@@ -102,13 +115,12 @@ export default function StockDashboard({ stock }: { stock: MaterialStock[] }) {
             ))}
             {lowStock.length === 0 && (
               <div className="text-sm" style={{ color: "var(--muted)" }}>
-                Semua material dalam status aman.
+                Semua bahan dalam status aman.
               </div>
             )}
           </div>
         </div>
 
-        <DownloadPdfButton targetId="stock-report" filename="dashboard-stok" />
       </div>
     </div>
   );

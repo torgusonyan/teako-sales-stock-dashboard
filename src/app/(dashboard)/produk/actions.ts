@@ -18,10 +18,12 @@ export async function createProduct(formData: FormData): Promise<void> {
   revalidatePath("/input-penjualan");
 }
 
-export async function deleteProduct(formData: FormData): Promise<void> {
+export async function deleteProduct(formData: FormData) {
   const supabase = createClient();
   const id = String(formData.get("id_product") || "");
-  await supabase.from("products").delete().eq("id_product", id);
+  const { error } = await supabase.from("products").delete().eq("id_product", id);
+  if (error) return { ok: false, message: error.message };
   revalidatePath("/produk");
   revalidatePath("/input-penjualan");
+  return { ok: true, message: "Terhapus." };
 }
