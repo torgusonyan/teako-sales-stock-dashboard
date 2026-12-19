@@ -9,17 +9,29 @@ export async function createSale(formData: FormData) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const payload = {
+  // cek peran untuk menentukan apakah boleh set tanggal manual
+  let role = "viewer";
+  if (user) {
+    const { data } = await supabase.from("profiles").select("role").eq("id", user.id).single();
+    role = data?.role ?? "viewer";
+  }
+
+  const payload: Record<string, unknown> = {
     id_product: String(formData.get("id_product") || ""),
-    // nomor_penjualan diisi otomatis oleh trigger database (INV-YYYYMMDD-0001)
     quantity: Number(formData.get("quantity") || 0),
     discount: Number(formData.get("discount") || 0),
     harga_satuan: Number(formData.get("harga_satuan") || 0),
-    tanggal_beli: String(formData.get("tanggal_beli") || ""),
     tipe_pembayaran: String(formData.get("tipe_pembayaran") || "tunai"),
-    bank_tujuan: String(formData.get("bank_tujuan") || ""),
+    remarks: String(formData.get("remarks") || "").trim() || null,
     created_by: user?.id ?? null,
+    // tanggal_beli TIDAK dikirim untuk kasir -> DB pakai default now() (sampai detik)
   };
+
+  // hanya admin yang boleh menetapkan/menimpa tanggal (anti-manipulasi kasir)
+  const manualDate = String(formData.get("tanggal_beli") || "").trim();
+  if (role === "admin" && manualDate) {
+    payload.tanggal_beli = new Date(manualDate).toISOString();
+  }
 
   const { error } = await supabase.from("sales").insert(payload);
   if (error) return { ok: false, message: error.message };
