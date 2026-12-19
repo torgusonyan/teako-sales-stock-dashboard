@@ -28,6 +28,14 @@ export async function getMaterialStock(): Promise<MaterialStock[]> {
   return (data as MaterialStock[]) ?? [];
 }
 
+export async function getCategories(domain?: "produk" | "bahan") {
+  const supabase = createClient();
+  let q = supabase.from("categories").select("*").order("prefix");
+  if (domain) q = q.eq("domain", domain);
+  const { data } = await q;
+  return (data as { prefix: string; nama: string; domain: "produk" | "bahan" }[]) ?? [];
+}
+
 export async function getMovements(): Promise<StockMovement[]> {
   const supabase = createClient();
   const { data } = await supabase

@@ -1,8 +1,11 @@
 -- ============================================================
 -- Data dummy Teako Cups / Kantin Kampus
--- Jalankan di Supabase SQL Editor SETELAH 0001, 0002, 0003.
--- Aman dijalankan ulang (on conflict do nothing + hapus sampel lama opsional).
--- Harga_modal & harga jual di sini adalah PERKIRAAN dummy — sesuaikan nanti.
+-- Jalankan SEKALI, SEBELUM migration 0005.
+--   Urutan disarankan: 0001..0004 -> seed_teako.sql -> 0005.
+-- 0005 akan mengganti ID produk MN-* menjadi MB/GC/MK otomatis dan
+--   mengisi kolom kategori. JANGAN jalankan seed ini lagi setelah 0005
+--   (akan membuat ulang produk MN-* yang skemanya sudah usang).
+-- Harga di sini PERKIRAAN dummy — sesuaikan lewat aplikasi.
 -- ============================================================
 
 -- -------- (opsional) bersihkan data contoh lama dari seed.sql --------
