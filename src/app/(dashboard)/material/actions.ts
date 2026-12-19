@@ -29,6 +29,30 @@ export async function createMaterial(formData: FormData) {
   return { ok: true, message: "Bahan ditambahkan." };
 }
 
+export async function updateMaterial(formData: FormData) {
+  const supabase = createClient();
+  const id = String(formData.get("id_material") || "");
+  const nama_material = String(formData.get("nama_material") || "").trim();
+  if (!id || !nama_material) return { ok: false, message: "Nama bahan wajib diisi." };
+
+  const { error } = await supabase
+    .from("materials")
+    .update({
+      nama_material,
+      satuan: String(formData.get("satuan") || "").trim() || null,
+      harga_satuan: Number(formData.get("harga_satuan") || 0),
+      stok_minimum: Number(formData.get("stok_minimum") || 0),
+      lokasi_penyimpanan: String(formData.get("lokasi_penyimpanan") || "").trim() || null,
+    })
+    .eq("id_material", id);
+  if (error) return { ok: false, message: error.message };
+
+  revalidatePath("/material");
+  revalidatePath("/input-stok");
+  revalidatePath("/stok");
+  return { ok: true, message: "Bahan diperbarui." };
+}
+
 export async function deleteMaterial(formData: FormData) {
   const supabase = createClient();
   const id = String(formData.get("id_material") || "");
