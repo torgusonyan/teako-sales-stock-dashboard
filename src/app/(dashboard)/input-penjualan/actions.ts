@@ -11,7 +11,7 @@ export async function createSale(formData: FormData) {
 
   const payload = {
     id_product: String(formData.get("id_product") || ""),
-    nomor_penjualan: String(formData.get("nomor_penjualan") || ""),
+    // nomor_penjualan diisi otomatis oleh trigger database (INV-YYYYMMDD-0001)
     quantity: Number(formData.get("quantity") || 0),
     discount: Number(formData.get("discount") || 0),
     harga_satuan: Number(formData.get("harga_satuan") || 0),
