@@ -59,9 +59,10 @@ export default function ReportPdfButton({
 
       S.y = 100;
 
-      // --- helper judul seksi (menggeser kursor sendiri) ---
-      const sectionTitle = (text: string) => {
-        ensure(40);
+      // --- helper judul seksi: beri jarak ATAS + bawah agar tak menempel tabel ---
+      const sectionTitle = (text: string, topGap = 26) => {
+        S.y += topGap; // ruang sebelum judul (pemisah dari konten sebelumnya)
+        ensure(44);
         doc.setFont("helvetica", "bold");
         doc.setFontSize(13);
         doc.setTextColor(20, 20, 20);
@@ -70,11 +71,11 @@ export default function ReportPdfButton({
         doc.setLineWidth(2);
         doc.line(margin, S.y + 5, margin + 54, S.y + 5);
         doc.setFont("helvetica", "normal");
-        S.y += 24; // jarak aman sebelum konten -> tidak lagi tabrakan
+        S.y += 22; // jarak aman sebelum konten
       };
 
       // ===== Ringkasan KPI =====
-      sectionTitle("Ringkasan KPI");
+      sectionTitle("Ringkasan KPI", 0);
       const kpiRows: [string, string][] = [
         ["Total Penjualan (Revenue)", formatIDR(kpi.totalRevenue)],
         ["Laba Kotor", formatIDR(kpi.grossProfit)],
@@ -97,7 +98,6 @@ export default function ReportPdfButton({
         doc.setFont("helvetica", "normal");
         S.y += 16;
       });
-      S.y += 10;
 
       // ===== Rincian Penjualan =====
       sectionTitle("Rincian Penjualan");
@@ -121,7 +121,6 @@ export default function ReportPdfButton({
           ]),
         [2.4, 3, 0.9, 1.7, 1.6, 1.1]
       );
-      S.y += 10;
 
       // ===== Posisi Stok Bahan =====
       sectionTitle("Posisi Stok Bahan");
