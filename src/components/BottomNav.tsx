@@ -22,9 +22,9 @@ const more = [
 ];
 
 const inputOptions = [
-  { href: "/input-penjualan", label: "Input Penjualan", icon: "💰" },
-  { href: "/input-stok", label: "Input Stok", icon: "📦" },
-  { href: "/input-biaya", label: "Input Biaya Operasional", icon: "🧾" },
+  { href: "/input-penjualan", label: "Input Penjualan", Icon: SalesIcon },
+  { href: "/input-stok", label: "Input Stok", Icon: BoxIcon },
+  { href: "/input-biaya", label: "Input Biaya Operasional", Icon: ReceiptIcon },
 ];
 
 export default function BottomNav() {
@@ -50,17 +50,26 @@ export default function BottomNav() {
                 <div className="px-2 pb-2 text-xs font-semibold" style={{ color: "var(--muted)" }}>
                   Input Baru
                 </div>
-                {inputOptions.map((o) => (
-                  <Link
-                    key={o.href}
-                    href={o.href}
-                    onClick={closeAll}
-                    className="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm"
-                    style={{ background: "var(--surface-2)", color: "var(--text)" }}
-                  >
-                    <span className="text-lg">{o.icon}</span> {o.label}
-                  </Link>
-                ))}
+                {inputOptions.map((o) => {
+                  const Icon = o.Icon;
+                  return (
+                    <Link
+                      key={o.href}
+                      href={o.href}
+                      onClick={closeAll}
+                      className="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm"
+                      style={{ background: "var(--surface-2)", color: "var(--text)" }}
+                    >
+                      <span
+                        className="flex h-9 w-9 items-center justify-center rounded-full"
+                        style={{ background: "var(--accent)", color: "var(--accent-ink)" }}
+                      >
+                        <Icon />
+                      </span>
+                      {o.label}
+                    </Link>
+                  );
+                })}
               </>
             ) : (
               <>
@@ -194,6 +203,15 @@ function PlusIcon() {
   return (
     <svg {...svg()} strokeWidth={2.4}>
       <path d="M12 5v14M5 12h14" />
+    </svg>
+  );
+}
+function ReceiptIcon() {
+  // struk/nota untuk biaya operasional
+  return (
+    <svg {...svg()}>
+      <path d="M6 3h12v18l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3L6 21V3Z" />
+      <path d="M9 8h6M9 12h6" />
     </svg>
   );
 }
