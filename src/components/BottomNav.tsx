@@ -145,55 +145,66 @@ function IconLink({
   );
 }
 
-function base(active?: boolean) {
+// Ikon minimalis modern: stroke 2px, ujung membulat, bentuk sederhana.
+function svg() {
   return {
     width: 24,
     height: 24,
     viewBox: "0 0 24 24",
-    fill: active ? "currentColor" : "none",
+    fill: "none",
     stroke: "currentColor",
-    strokeWidth: 1.8,
+    strokeWidth: 2,
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
   };
 }
 function HomeIcon({ active }: { active?: boolean }) {
+  // rumah membulat; saat aktif diberi isian lembut
   return (
-    <svg {...base(active)}>
-      <path d="M3 10.5 12 3l9 7.5" />
-      <path d="M5 9.5V21h14V9.5" fill="none" />
+    <svg {...svg()}>
+      <path d="M4 11.5 12 5l8 6.5" />
+      <path d="M6 10.5V19a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-8.5" fill={active ? "currentColor" : "none"} fillOpacity={active ? 0.15 : 0} />
+      <path d="M10 20v-4h4v4" />
     </svg>
   );
 }
 function SalesIcon({ active }: { active?: boolean }) {
+  // grafik batang naik (penjualan)
   return (
-    <svg {...base(active)}>
-      <path d="M3 17l5-5 4 4 8-8" />
-      <path d="M21 8h-5" fill="none" />
+    <svg {...svg()}>
+      <path d="M4 20V10" />
+      <path d="M10 20V4" />
+      <path d="M16 20v-6" />
+      <path d="M3 20h18" />
+      {active && <circle cx="10" cy="4" r="1.6" fill="currentColor" stroke="none" />}
     </svg>
   );
 }
 function BoxIcon({ active }: { active?: boolean }) {
+  // kotak/paket stok
   return (
-    <svg {...base(active)}>
-      <path d="M21 8 12 3 3 8l9 5 9-5Z" />
-      <path d="M3 8v8l9 5 9-5V8" fill="none" />
+    <svg {...svg()}>
+      <path d="M4 7.5 12 4l8 3.5v9L12 20 4 16.5v-9Z" fill={active ? "currentColor" : "none"} fillOpacity={active ? 0.12 : 0} />
+      <path d="M4 7.5 12 11l8-3.5" />
+      <path d="M12 11v9" />
     </svg>
   );
 }
 function PlusIcon() {
   return (
-    <svg {...base(false)} strokeWidth={2.2}>
+    <svg {...svg()} strokeWidth={2.4}>
       <path d="M12 5v14M5 12h14" />
     </svg>
   );
 }
 function MoreIcon() {
+  // grid 4 titik (lebih modern dari 3 titik)
   return (
-    <svg {...base(false)}>
-      <circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none" />
-      <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
-      <circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none" />
+    <svg viewBox="0 0 24 24" width={24} height={24} fill="currentColor">
+      <circle cx="7" cy="7" r="1.8" />
+      <circle cx="17" cy="7" r="1.8" />
+      <circle cx="7" cy="17" r="1.8" />
+      <circle cx="17" cy="17" r="1.8" />
     </svg>
   );
 }
