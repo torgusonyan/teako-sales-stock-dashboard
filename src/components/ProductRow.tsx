@@ -70,9 +70,15 @@ export default function ProductRow({
               {p.id_product} · {p.tipe_produk ?? "-"}
             </div>
             <div className="text-xs" style={{ color: p.harga_jual > 0 ? "var(--muted)" : "#ef4444" }}>
-              modal {formatIDR(p.harga_modal)} · jual {formatIDR(p.harga_jual)}
+              jual {formatIDR(p.harga_jual)}
               {p.harga_jual <= 0 ? " — set harga jual!" : ""}
             </div>
+            {recipes.length === 0 && (
+              <div className="mt-1 inline-block rounded-md px-2 py-0.5 text-[11px]"
+                style={{ background: "rgba(245,197,66,0.18)", color: "#8a6d1a" }}>
+                ⚠ belum ada resep — HPP dihitung 0
+              </div>
+            )}
           </div>
           <div className="flex shrink-0 gap-2">
             <button className="btn btn-ghost px-3 py-2" onClick={() => setEditing(true)}>

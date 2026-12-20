@@ -41,13 +41,15 @@ Setiap dashboard punya tombol **Unduh PDF**. Tema **terang/gelap** di panel kont
    6. `supabase/migrations/0006_biaya_operasional.sql` (biaya operasional + 4 kategori default)
    7. `supabase/migrations/0007_sales_v2.sql` (tanggal_beli timestamp otomatis, QRIS/Tunai, bank_tujuan→remarks, audit)
    8. `supabase/migrations/0008_bom_recipe.sql` (resep/BOM + auto-deduksi stok, rollback, kebijakan stok negatif)
+   9. `supabase/migrations/0009_hpp_snapshot.sql` (HPP dikunci per penjualan dari resep × harga bahan)
 
-   **Urutan dengan data dummy:** 0001 → 0002 → 0003 → 0004 → `seed_teako.sql` → 0005.
-   Migrasi 0005 mengubah ID produk `MN-*` menjadi `MB/GC/MK` dan membuat ID
-   dibuat otomatis dari kategori. Admin bisa menambah kategori di halaman
-   **Kelola Kategori**.
+   **Urutan lengkap dengan data dummy (disarankan):**
+   `0001 → 0002 → 0003 → 0004 → seed_teako.sql → 0005 → 0006 → 0007 → 0008 → 0009 → seed_recipes.sql`
+   - `seed_teako.sql` dijalankan **sebelum 0005** (saat itu produk masih `MN-*`; 0005 mengganti ke `MB/GC/MK`).
+   - `seed_recipes.sql` dijalankan **paling akhir** (produk sudah `MB/GC/MK`, tabel resep & kolom HPP sudah ada).
 3. (Opsional) data dummy:
    - `supabase/seed_teako.sql` — menu & bahan Kantin Kampus (13 menu, 53 bahan) + stok awal + penjualan contoh. **Direkomendasikan.**
+   - `supabase/seed_recipes.sql` — contoh resep (BOM) untuk sebagian menu, agar deduksi stok & `hpp_snapshot` bisa langsung dites. Jalankan paling akhir.
    - `supabase/seed.sql` — data contoh konstruksi lama (boleh dilewati).
 4. Ambil kunci di **Project Settings → API**:
    - `Project URL` → `NEXT_PUBLIC_SUPABASE_URL`
@@ -103,11 +105,14 @@ Setelah itu admin bisa mengatur peran user lain dari halaman **/admin**.
 Hak akses dipaksakan di database lewat **Row Level Security**, bukan hanya di UI.
 
 ## Catatan perhitungan laba
-- **Laba kotor** = total revenue − (quantity × `harga_modal` produk).
-- **Laba bersih** saat ini **sama dengan laba kotor** karena belum ada tabel biaya
-  operasional. Jika ingin laba bersih sesungguhnya, tambahkan tabel `expenses`
-  (tanggal, kategori, nominal) lalu kurangkan dari laba kotor di `src/lib/kpi.ts`.
-  Beri tahu saya jika ingin fitur ini ditambahkan.
+- **HPP (cost) dikunci per penjualan** (`sales.hpp_snapshot`) saat transaksi:
+  `Σ(resep.qty_used × harga_satuan bahan saat itu) × quantity`. **Aturan ketat:
+  tanpa resep → HPP = 0** (tidak ada fallback ke `harga_modal`). Karena di-snapshot,
+  menaikkan harga bahan hari ini **tidak mengubah** laba penjualan kemarin.
+- **Laba kotor** = total revenue − Σ `hpp_snapshot`.
+- **Laba bersih** = laba kotor − total **biaya operasional** (dari modul Biaya Operasional).
+- Produk tanpa resep ditandai di **Kelola Produk** ("belum ada resep — HPP 0").
+- `harga_modal` kini hanya catatan; tidak memengaruhi perhitungan laba.
 
 ## Struktur data (ringkas)
 - `products` — master produk penjualan (termasuk `harga_modal`).
