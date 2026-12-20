@@ -41,10 +41,10 @@ export default function ProductForm({ categories }: { categories: Category[] }) 
         <input name="nama_produk" className="input" required />
       </label>
       <label className="field">
-        <span className="text-sm">Harga Modal (IDR)</span>
+        <span className="text-sm">Harga Modal (IDR) — opsional</span>
         <input name="harga_modal" type="number" step="0.01" className="input" defaultValue={0} />
         <span className="text-xs" style={{ color: "var(--muted)" }}>
-          Modal / HPP — untuk menghitung laba kotor.
+          Catatan saja. HPP &amp; laba kotor kini dihitung dari <b>resep × harga bahan</b>.
         </span>
       </label>
       <label className="field">

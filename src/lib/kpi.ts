@@ -108,11 +108,9 @@ export function computeKpi(
 ) {
   const totalRevenue = sales.reduce((a, s) => a + Number(s.total), 0);
 
-  const costByProduct = new Map(products.map((p) => [p.id_product, Number(p.harga_modal)]));
-  const totalCost = sales.reduce(
-    (a, s) => a + Number(s.quantity) * (costByProduct.get(s.id_product ?? "") ?? 0),
-    0
-  );
+  // HPP dari snapshot per penjualan (strict B: resep saja, 0 bila tak ada resep).
+  // Baris lama tanpa snapshot (null) dianggap 0.
+  const totalCost = sales.reduce((a, s) => a + Number(s.hpp_snapshot ?? 0), 0);
   const grossProfit = totalRevenue - totalCost;
 
   // total biaya operasional pada periode data yang diberikan

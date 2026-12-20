@@ -22,6 +22,7 @@ export interface Sale {
   tanggal_beli: string;
   tipe_pembayaran: PaymentType;
   remarks: string | null;
+  hpp_snapshot: number | null;
 }
 
 export interface Material {
