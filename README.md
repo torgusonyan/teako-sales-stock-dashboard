@@ -59,6 +59,21 @@ cp .env.local.example .env.local
 # isi kedua nilai di atas
 ```
 
+> ⚠️ **Rahasia & keamanan — WAJIB dibaca**
+>
+> - **Jangan pernah commit `.env.local`.** File itu sudah masuk `.gitignore`.
+>   Yang boleh di-commit hanya **`.env.local.example`** (berisi placeholder, tanpa nilai asli).
+> - Kunci yang dipakai aplikasi ini adalah **publishable/anon key** (`sb_publishable_...`).
+>   Aman di browser **selama RLS aktif di semua tabel** (sudah, lihat migrasi 0001 dst).
+> - **JANGAN PERNAH** memasukkan **secret / service_role key** (`sb_secret_...`) ke repo
+>   atau ke variabel `NEXT_PUBLIC_*`. Kunci itu melewati RLS dan membocorkannya = darurat.
+>   Hanya pakai di server-side env (jika suatu saat diperlukan), tidak pernah di kode klien.
+> - **Kalau sebuah kunci terlanjur ter-commit:** (1) rotate/regenerate kunci di
+>   Supabase → Settings → API Keys, (2) perbarui `.env.local` lokal + env var di Vercel,
+>   lalu redeploy, (3) hapus file dari *history* git (`git filter-repo`/`filter-branch`)
+>   dan force-push. Menambah ke `.gitignore` saja **tidak** menghapus dari history.
+> - Di Vercel, variabel disimpan di **Settings → Environment Variables** (bukan di repo).
+
 ### 3. Jalankan lokal
 ```bash
 npm install
