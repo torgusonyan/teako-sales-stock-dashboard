@@ -30,6 +30,30 @@ export async function createCategory(formData: FormData) {
   return { ok: true, message: "Kategori ditambahkan." };
 }
 
+export async function updateCategory(formData: FormData) {
+  const supabase = createClient();
+  const prefix = String(formData.get("prefix") || "");
+  const domain = String(formData.get("domain") || "");
+  const nama = String(formData.get("nama") || "").trim();
+
+  if (!nama) return { ok: false, message: "Nama kategori wajib diisi." };
+  if (domain !== "produk" && domain !== "bahan") {
+    return { ok: false, message: "Domain tidak valid." };
+  }
+
+  const { error } = await supabase
+    .from("categories")
+    .update({ nama })
+    .eq("prefix", prefix)
+    .eq("domain", domain);
+  if (error) return { ok: false, message: error.message };
+
+  revalidatePath("/kategori");
+  revalidatePath("/produk");
+  revalidatePath("/material");
+  return { ok: true, message: "Nama kategori diperbarui." };
+}
+
 export async function deleteCategory(formData: FormData) {
   const supabase = createClient();
   const prefix = String(formData.get("prefix") || "");
