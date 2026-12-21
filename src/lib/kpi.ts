@@ -108,7 +108,7 @@ export function computeKpi(
 ) {
   const totalRevenue = sales.reduce((a, s) => a + Number(s.total), 0);
 
-  // "Total Penjualan Maya": penjualan Minuman Botol (MR) + Ice Cream (IC) saja.
+  // "Total Penjualan Maya": penjualan Minuman Kulkas (MR) + Ice Cream (IC) saja.
   const mayaCategories = new Set(["MR", "IC"]);
   const productCategory = new Map(products.map((p) => [p.id_product, p.kategori]));
   const mayaRevenue = sales.reduce((a, s) => {

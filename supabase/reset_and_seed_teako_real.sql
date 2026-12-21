@@ -3,7 +3,7 @@
 -- Menghapus data produk/stok/penjualan + kategori produk & resale,
 -- lalu mengisi ulang DAFTAR PRODUK saja.
 --   * Minuman racikan & Makanan  -> produk biasa (resep diisi sendiri nanti).
---   * Cemilan, Minuman Botol, Ice Cream -> create_resale_item()
+--   * Cemilan, Minuman Kulkas, Ice Cream -> create_resale_item()
 --       (otomatis bikin produk + bahan kembar RS-xx + resep 1:1).
 -- Bahan/stok & resep untuk item racikan DIBIARKAN KOSONG -> diisi lewat app.
 --
@@ -33,7 +33,7 @@ insert into public.categories (prefix, nama, domain) values
   ('MK','Minuman','produk'),
   ('MB','Makanan','produk'),
   ('GC','Cemilan','produk'),
-  ('MR','Minuman Botol','produk'),
+  ('MR','Minuman Kulkas','produk'),
   ('IC','Ice Cream','produk')
 on conflict (prefix, domain) do nothing;
 

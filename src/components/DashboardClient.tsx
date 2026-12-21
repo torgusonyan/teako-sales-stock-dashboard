@@ -93,7 +93,7 @@ export default function DashboardClient({
         <KpiCard
           label="Total Penjualan Maya"
           value={formatIDR(kpi.mayaRevenue)}
-          hint="Minuman Botol + Ice Cream"
+          hint="Minuman Kulkas + Ice Cream"
         />
 
         <div className="grid grid-cols-2 gap-3">
