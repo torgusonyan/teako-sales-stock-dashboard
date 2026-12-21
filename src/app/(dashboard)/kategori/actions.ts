@@ -17,7 +17,12 @@ export async function createCategory(formData: FormData) {
   }
 
   const { error } = await supabase.from("categories").insert({ prefix, nama, domain });
-  if (error) return { ok: false, message: error.message };
+  if (error) {
+    const msg = error.message.includes("duplicate")
+      ? `Prefix ${prefix} sudah ada untuk domain ${domain}.`
+      : error.message;
+    return { ok: false, message: msg };
+  }
 
   revalidatePath("/kategori");
   revalidatePath("/produk");
@@ -28,7 +33,13 @@ export async function createCategory(formData: FormData) {
 export async function deleteCategory(formData: FormData) {
   const supabase = createClient();
   const prefix = String(formData.get("prefix") || "");
-  const { error } = await supabase.from("categories").delete().eq("prefix", prefix);
+  const domain = String(formData.get("domain") || "");
+  // kunci komposit: hapus hanya baris prefix+domain yang tepat
+  const { error } = await supabase
+    .from("categories")
+    .delete()
+    .eq("prefix", prefix)
+    .eq("domain", domain);
   if (error) return { ok: false, message: error.message };
   revalidatePath("/kategori");
   return { ok: true, message: "Kategori dihapus." };

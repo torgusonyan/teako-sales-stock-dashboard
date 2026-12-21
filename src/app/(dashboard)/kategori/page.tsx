@@ -51,7 +51,8 @@ function Section({
             action={deleteCategory}
             id={c.prefix}
             idField="prefix"
-            confirmText={`Hapus kategori ${c.prefix} (${c.nama})?`}
+            extra={{ domain: c.domain }}
+            confirmText={`Hapus kategori ${c.prefix} (${c.nama}) — ${c.domain}?`}
           />
         </div>
       ))}

@@ -6,12 +6,14 @@ export default function DeleteButton({
   action,
   id,
   idField,
+  extra,
   label = "Hapus",
   confirmText = "Yakin hapus data ini?",
 }: {
   action: (formData: FormData) => Promise<{ ok: boolean; message: string } | void>;
   id: string;
   idField: string;
+  extra?: Record<string, string>;
   label?: string;
   confirmText?: string;
 }) {
@@ -23,6 +25,7 @@ export default function DeleteButton({
     setErr(null);
     const fd = new FormData();
     fd.set(idField, id);
+    if (extra) Object.entries(extra).forEach(([k, v]) => fd.set(k, v));
     start(async () => {
       const res = await action(fd);
       if (res && res.ok === false) setErr(res.message);
