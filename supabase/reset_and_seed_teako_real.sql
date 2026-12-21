@@ -21,10 +21,12 @@ truncate table public.product_recipes  restart identity cascade;
 truncate table public.products         restart identity cascade;
 truncate table public.materials        restart identity cascade;
 
--- Hapus kategori PRODUK & kategori resale (bahan 'RS'); kategori bahan lain
--- (BP/PR/SY/...) dibiarkan — tidak mengganggu.
+-- Hapus kategori PRODUK & kategori bahan resale lama ('RS') serta kategori
+-- bahan mirror (MK/MB/GC/MR/IC) agar bersih; kategori bahan lain (BP/PR/SY/...)
+-- dibiarkan.
 delete from public.categories where domain = 'produk';
-delete from public.categories where domain = 'bahan' and prefix = 'RS';
+delete from public.categories
+  where domain = 'bahan' and prefix in ('RS','MK','MB','GC','MR','IC');
 
 -- ---------- 2) Kategori produk sesuai menu nyata ----------
 insert into public.categories (prefix, nama, domain) values
@@ -35,10 +37,8 @@ insert into public.categories (prefix, nama, domain) values
   ('IC','Ice Cream','produk')
 on conflict (prefix, domain) do nothing;
 
--- Kategori bahan untuk twin resale (prefix 'RS').
-insert into public.categories (prefix, nama, domain) values
-  ('RS','Barang Resale (stok)','bahan')
-on conflict (prefix, domain) do nothing;
+-- Catatan: kategori BAHAN untuk item resale (GC/MR/IC, domain 'bahan')
+-- dibuat otomatis oleh create_resale_item() -> ID bahan jadi 'B-GC-01', dst.
 
 -- ---------- 3) MINUMAN (racikan) -> produk biasa ----------
 insert into public.products (nama_produk, kategori, harga_modal, harga_jual) values

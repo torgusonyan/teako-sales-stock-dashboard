@@ -24,6 +24,15 @@ export default function ProductRow({
     materials.find((m) => m.id_material === id)?.nama_material ?? id;
   const matUnit = (id: string) =>
     materials.find((m) => m.id_material === id)?.satuan ?? "";
+  const matPrice = (id: string) =>
+    Number(materials.find((m) => m.id_material === id)?.harga_satuan ?? 0);
+
+  // HPP per porsi = Σ(qty_used × harga_satuan bahan). Sama dgn product_hpp() di DB.
+  const hppPorsi = recipes.reduce(
+    (a, r) => a + Number(r.qty_used) * matPrice(r.id_material),
+    0
+  );
+  const margin = p.harga_jual - hppPorsi;
 
   async function onSave(formData: FormData) {
     setPending(true);
@@ -73,10 +82,24 @@ export default function ProductRow({
               jual {formatIDR(p.harga_jual)}
               {p.harga_jual <= 0 ? " — set harga jual!" : ""}
             </div>
+            {recipes.length > 0 && (
+              <div className="text-xs" style={{ color: "var(--muted)" }}>
+                HPP/porsi {formatIDR(hppPorsi)} · margin{" "}
+                <span style={{ color: margin >= 0 ? "#16a34a" : "#ef4444" }}>
+                  {formatIDR(margin)}
+                </span>
+              </div>
+            )}
             {recipes.length === 0 && (
               <div className="mt-1 inline-block rounded-md px-2 py-0.5 text-[11px]"
                 style={{ background: "rgba(245,197,66,0.18)", color: "#8a6d1a" }}>
                 ⚠ belum ada resep — HPP dihitung 0
+              </div>
+            )}
+            {recipes.length > 0 && hppPorsi === 0 && (
+              <div className="mt-1 inline-block rounded-md px-2 py-0.5 text-[11px]"
+                style={{ background: "rgba(245,197,66,0.18)", color: "#8a6d1a" }}>
+                ⚠ HPP 0 — set harga satuan bahan di Kelola Bahan
               </div>
             )}
           </div>

@@ -1,6 +1,7 @@
 import PageHeader from "@/components/PageHeader";
 import CategoryForm from "@/components/CategoryForm";
 import CategoryRow from "@/components/CategoryRow";
+import SearchBox from "@/components/SearchBox";
 import { getCategories } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
@@ -16,8 +17,12 @@ export default async function KategoriPage() {
 
       <CategoryForm />
 
-      <Section title="Kategori Produk" list={produk} />
-      <Section title="Kategori Bahan" list={bahan} />
+      <SearchBox scope="kategori-list" placeholder="Cari kategori (prefix / nama)…" />
+
+      <div id="kategori-list" className="space-y-4">
+        <Section title="Kategori Produk" list={produk} />
+        <Section title="Kategori Bahan" list={bahan} />
+      </div>
 
       <div className="card text-xs" style={{ color: "var(--muted)" }}>
         Kategori yang masih dipakai produk/bahan tidak bisa dihapus.
