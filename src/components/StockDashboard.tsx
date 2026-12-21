@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import {
   BarChart,
   Bar,
@@ -26,7 +26,31 @@ const STATUS_COLOR: Record<string, string> = {
 };
 const LIME = "#c6f432";
 
-export default function StockDashboard({ stock }: { stock: MaterialStock[] }) {
+// Kategori diturunkan dari ID bahan: 'B-IC-01' -> 'IC', 'BP-01' -> 'BP'.
+function katOf(id: string): string {
+  const m = id.match(/^B-([A-Z]{2,})-/) || id.match(/^([A-Z]{2,})-/);
+  return m ? m[1] : "—";
+}
+
+export default function StockDashboard({ stock: allStock }: { stock: MaterialStock[] }) {
+  const [statusFilter, setStatusFilter] = useState<"semua" | "aman" | "menipis" | "habis">("semua");
+  const [katFilter, setKatFilter] = useState<string>("semua");
+
+  const kategoriList = useMemo(
+    () => Array.from(new Set(allStock.map((m) => katOf(m.id_material)))).sort(),
+    [allStock]
+  );
+
+  const stock = useMemo(
+    () =>
+      allStock.filter((m) => {
+        if (statusFilter !== "semua" && m.status_stok !== statusFilter) return false;
+        if (katFilter !== "semua" && katOf(m.id_material) !== katFilter) return false;
+        return true;
+      }),
+    [allStock, statusFilter, katFilter]
+  );
+
   const statusDist = useMemo(() => {
     const map = new Map<string, number>();
     stock.forEach((m) => map.set(m.status_stok, (map.get(m.status_stok) ?? 0) + 1));
@@ -48,6 +72,44 @@ export default function StockDashboard({ stock }: { stock: MaterialStock[] }) {
   return (
     <div className="space-y-5">
       <PageHeader title="Stok Bahan" showBack />
+
+      {/* Filter status */}
+      <div className="flex gap-1 overflow-x-auto rounded-full p-1" style={{ background: "var(--surface)" }}>
+        {(["semua", "aman", "menipis", "habis"] as const).map((s) => (
+          <button
+            key={s}
+            onClick={() => setStatusFilter(s)}
+            className={`pill whitespace-nowrap capitalize ${statusFilter === s ? "pill-active" : ""}`}
+          >
+            {s}
+          </button>
+        ))}
+      </div>
+
+      {/* Filter kategori */}
+      <div className="flex gap-1 overflow-x-auto rounded-full p-1" style={{ background: "var(--surface)" }}>
+        <button
+          onClick={() => setKatFilter("semua")}
+          className={`pill whitespace-nowrap ${katFilter === "semua" ? "pill-active" : ""}`}
+        >
+          Semua Kategori
+        </button>
+        {kategoriList.map((k) => (
+          <button
+            key={k}
+            onClick={() => setKatFilter(k)}
+            className={`pill whitespace-nowrap ${katFilter === k ? "pill-active" : ""}`}
+          >
+            {k}
+          </button>
+        ))}
+      </div>
+
+      {stock.length === 0 && (
+        <div className="card text-sm" style={{ color: "var(--muted)" }}>
+          Tidak ada bahan untuk filter ini.
+        </div>
+      )}
 
       {(() => {
         const negatif = stock.filter((m) => Number(m.quantity_left) < 0);
