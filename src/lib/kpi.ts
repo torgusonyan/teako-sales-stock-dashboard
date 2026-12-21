@@ -108,6 +108,14 @@ export function computeKpi(
 ) {
   const totalRevenue = sales.reduce((a, s) => a + Number(s.total), 0);
 
+  // "Total Penjualan Maya": penjualan Minuman Botol (MR) + Ice Cream (IC) saja.
+  const mayaCategories = new Set(["MR", "IC"]);
+  const productCategory = new Map(products.map((p) => [p.id_product, p.kategori]));
+  const mayaRevenue = sales.reduce((a, s) => {
+    const kat = s.id_product ? productCategory.get(s.id_product) : null;
+    return kat && mayaCategories.has(kat) ? a + Number(s.total) : a;
+  }, 0);
+
   // HPP dari snapshot per penjualan (strict B: resep saja, 0 bila tak ada resep).
   // Baris lama tanpa snapshot (null) dianggap 0.
   const totalCost = sales.reduce((a, s) => a + Number(s.hpp_snapshot ?? 0), 0);
@@ -147,6 +155,7 @@ export function computeKpi(
 
   return {
     totalRevenue,
+    mayaRevenue,
     grossProfit,
     cleanProfit,
     totalOpFee,

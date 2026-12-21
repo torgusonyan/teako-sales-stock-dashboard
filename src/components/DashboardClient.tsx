@@ -90,6 +90,12 @@ export default function DashboardClient({
       <div id="kpi-report" className="space-y-5">
         <KpiCard label="Total Penjualan (Revenue)" value={formatIDR(kpi.totalRevenue)} accent />
 
+        <KpiCard
+          label="Total Penjualan Maya"
+          value={formatIDR(kpi.mayaRevenue)}
+          hint="Minuman Botol + Ice Cream"
+        />
+
         <div className="grid grid-cols-2 gap-3">
           <KpiCard label="Laba Kotor" value={formatIDR(kpi.grossProfit)} />
           <KpiCard label="Laba Bersih" value={formatIDR(kpi.cleanProfit)} hint="setelah biaya operasional" />
