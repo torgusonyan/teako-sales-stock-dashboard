@@ -1,6 +1,7 @@
 import PageHeader from "@/components/PageHeader";
 import DeleteButton from "@/components/DeleteButton";
 import CostCategoryForm from "@/components/CostCategoryForm";
+import SearchBox from "@/components/SearchBox";
 import { getCostCategories } from "@/lib/queries";
 import { formatIDR } from "@/lib/format";
 import { deleteCostCategory, toggleCostCategory } from "./actions";
@@ -16,9 +17,11 @@ export default async function BiayaPage() {
 
       <CostCategoryForm />
 
-      <div className="space-y-3">
+      <SearchBox scope="biaya-list" placeholder="Cari kategori biaya…" />
+
+      <div id="biaya-list" className="space-y-3">
         {cats.map((c) => (
-          <div key={c.id} className="card flex items-center justify-between gap-3">
+          <div key={c.id} data-search={`${c.nama} ${c.tipe} ${c.catatan ?? ""}`} className="card flex items-center justify-between gap-3">
             <div className="min-w-0">
               <div className="text-sm font-semibold">{c.nama}</div>
               <div className="text-xs capitalize" style={{ color: "var(--muted)" }}>

@@ -18,7 +18,7 @@ export default function CategoryGroup({
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3" data-group>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
