@@ -3,6 +3,7 @@ import ProductForm from "@/components/ProductForm";
 import ResaleForm from "@/components/ResaleForm";
 import ProductRow from "@/components/ProductRow";
 import CategoryGroup from "@/components/CategoryGroup";
+import SearchBox from "@/components/SearchBox";
 import { getProducts, getCategories, getMaterials, getRecipes } from "@/lib/queries";
 import type { Category } from "@/lib/types";
 
@@ -52,31 +53,35 @@ export default async function ProdukPage() {
         const seen = new Set<string | null>();
 
         return (
-          <div className="space-y-5">
-            {groupKeys.map((key) => {
-              if (seen.has(key)) return null;
-              seen.add(key);
-              const group = products.filter((p) => p.kategori === key);
-              if (group.length === 0) return null;
-              return (
-                <CategoryGroup key={key ?? "none"} prefix={key} nama={nameOf(key)} count={group.length}>
-                  {group.map((p) => (
-                    <ProductRow
-                      key={p.id_product}
-                      p={p}
-                      materials={materials}
-                      recipes={recipes.filter((r) => r.id_product === p.id_product)}
-                    />
-                  ))}
-                </CategoryGroup>
-              );
-            })}
-            {products.length === 0 && (
-              <div className="card text-sm" style={{ color: "var(--muted)" }}>
-                Belum ada produk.
-              </div>
-            )}
-          </div>
+          <>
+            <SearchBox scope="produk-list" placeholder="Cari produk (nama / ID / kategori)…" />
+            <div id="produk-list" className="space-y-5">
+              {groupKeys.map((key) => {
+                if (seen.has(key)) return null;
+                seen.add(key);
+                const group = products.filter((p) => p.kategori === key);
+                if (group.length === 0) return null;
+                return (
+                  <CategoryGroup key={key ?? "none"} prefix={key} nama={nameOf(key)} count={group.length}>
+                    {group.map((p) => (
+                      <div key={p.id_product} data-search={`${p.nama_produk} ${p.id_product} ${key ?? ""} ${nameOf(key)}`}>
+                        <ProductRow
+                          p={p}
+                          materials={materials}
+                          recipes={recipes.filter((r) => r.id_product === p.id_product)}
+                        />
+                      </div>
+                    ))}
+                  </CategoryGroup>
+                );
+              })}
+              {products.length === 0 && (
+                <div className="card text-sm" style={{ color: "var(--muted)" }}>
+                  Belum ada produk.
+                </div>
+              )}
+            </div>
+          </>
         );
       })()}
     </div>

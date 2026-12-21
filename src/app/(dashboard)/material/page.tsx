@@ -2,6 +2,7 @@ import PageHeader from "@/components/PageHeader";
 import MaterialForm from "@/components/MaterialForm";
 import MaterialRow from "@/components/MaterialRow";
 import CategoryGroup from "@/components/CategoryGroup";
+import SearchBox from "@/components/SearchBox";
 import { getMaterials, getCategories } from "@/lib/queries";
 import type { Category } from "@/lib/types";
 
@@ -31,26 +32,31 @@ export default async function MaterialPage() {
         const seen = new Set<string | null>();
 
         return (
-          <div className="space-y-5">
-            {groupKeys.map((key) => {
-              if (seen.has(key)) return null;
-              seen.add(key);
-              const group = materials.filter((m) => m.kategori === key);
-              if (group.length === 0) return null;
-              return (
-                <CategoryGroup key={key ?? "none"} prefix={key} nama={nameOf(key)} count={group.length}>
-                  {group.map((m) => (
-                    <MaterialRow key={m.id_material} m={m} />
-                  ))}
-                </CategoryGroup>
-              );
-            })}
-            {materials.length === 0 && (
-              <div className="card text-sm" style={{ color: "var(--muted)" }}>
-                Belum ada bahan.
-              </div>
-            )}
-          </div>
+          <>
+            <SearchBox scope="bahan-list" placeholder="Cari bahan (nama / ID / kategori)…" />
+            <div id="bahan-list" className="space-y-5">
+              {groupKeys.map((key) => {
+                if (seen.has(key)) return null;
+                seen.add(key);
+                const group = materials.filter((m) => m.kategori === key);
+                if (group.length === 0) return null;
+                return (
+                  <CategoryGroup key={key ?? "none"} prefix={key} nama={nameOf(key)} count={group.length}>
+                    {group.map((m) => (
+                      <div key={m.id_material} data-search={`${m.nama_material} ${m.id_material} ${key ?? ""} ${nameOf(key)}`}>
+                        <MaterialRow m={m} />
+                      </div>
+                    ))}
+                  </CategoryGroup>
+                );
+              })}
+              {materials.length === 0 && (
+                <div className="card text-sm" style={{ color: "var(--muted)" }}>
+                  Belum ada bahan.
+                </div>
+              )}
+            </div>
+          </>
         );
       })()}
     </div>
