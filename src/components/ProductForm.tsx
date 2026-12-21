@@ -18,7 +18,7 @@ export default function ProductForm({ categories }: { categories: Category[] }) 
   }
 
   return (
-    <form id="product-form" action={onSubmit} className="card grid grid-cols-1 gap-4">
+    <form id="product-form" action={onSubmit} className="grid grid-cols-1 gap-4">
       <label className="field">
         <span className="text-sm">Kategori Produk</span>
         <select name="kategori" className="input" required defaultValue="">
