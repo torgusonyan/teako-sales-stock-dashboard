@@ -2,6 +2,7 @@ import PageHeader from "@/components/PageHeader";
 import ProductForm from "@/components/ProductForm";
 import ResaleForm from "@/components/ResaleForm";
 import ProductRow from "@/components/ProductRow";
+import CategoryGroup from "@/components/CategoryGroup";
 import { getProducts, getCategories, getMaterials, getRecipes } from "@/lib/queries";
 import type { Category } from "@/lib/types";
 
@@ -19,8 +20,24 @@ export default async function ProdukPage() {
     <div className="space-y-4">
       <PageHeader title="Kelola Produk" showBack />
 
-      <ProductForm categories={categories as Category[]} />
-      <ResaleForm categories={categories as Category[]} />
+      {/* Satu kartu input, dua subseksi: Produk dengan Resep & Produk Resale */}
+      <div className="card space-y-4">
+        <div className="text-sm font-semibold">Input Produk</div>
+
+        <div className="space-y-2">
+          <div className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--muted)" }}>
+            Produk dengan Resep
+          </div>
+          <ProductForm categories={categories as Category[]} />
+        </div>
+
+        <div className="space-y-2">
+          <div className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--muted)" }}>
+            Produk Resale
+          </div>
+          <ResaleForm categories={categories as Category[]} />
+        </div>
+      </div>
 
       {(() => {
         const cats = categories as Category[];
@@ -42,10 +59,7 @@ export default async function ProdukPage() {
               const group = products.filter((p) => p.kategori === key);
               if (group.length === 0) return null;
               return (
-                <div key={key ?? "none"} className="space-y-3">
-                  <div className="px-1 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--muted)" }}>
-                    {key} — {nameOf(key)} <span style={{ opacity: 0.6 }}>({group.length})</span>
-                  </div>
+                <CategoryGroup key={key ?? "none"} prefix={key} nama={nameOf(key)} count={group.length}>
                   {group.map((p) => (
                     <ProductRow
                       key={p.id_product}
@@ -54,7 +68,7 @@ export default async function ProdukPage() {
                       recipes={recipes.filter((r) => r.id_product === p.id_product)}
                     />
                   ))}
-                </div>
+                </CategoryGroup>
               );
             })}
             {products.length === 0 && (

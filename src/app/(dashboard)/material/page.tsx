@@ -1,6 +1,7 @@
 import PageHeader from "@/components/PageHeader";
 import MaterialForm from "@/components/MaterialForm";
 import MaterialRow from "@/components/MaterialRow";
+import CategoryGroup from "@/components/CategoryGroup";
 import { getMaterials, getCategories } from "@/lib/queries";
 import type { Category } from "@/lib/types";
 
@@ -37,14 +38,11 @@ export default async function MaterialPage() {
               const group = materials.filter((m) => m.kategori === key);
               if (group.length === 0) return null;
               return (
-                <div key={key ?? "none"} className="space-y-3">
-                  <div className="px-1 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--muted)" }}>
-                    {key} — {nameOf(key)} <span style={{ opacity: 0.6 }}>({group.length})</span>
-                  </div>
+                <CategoryGroup key={key ?? "none"} prefix={key} nama={nameOf(key)} count={group.length}>
                   {group.map((m) => (
                     <MaterialRow key={m.id_material} m={m} />
                   ))}
-                </div>
+                </CategoryGroup>
               );
             })}
             {materials.length === 0 && (

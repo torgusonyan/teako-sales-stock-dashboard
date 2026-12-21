@@ -19,12 +19,13 @@ export default function ResaleForm({ categories }: { categories: Category[] }) {
   }
 
   return (
-    <div className="card space-y-3">
+    <div className="space-y-3">
       <button
+        type="button"
         className="flex w-full items-center justify-between text-left"
         onClick={() => setOpen((v) => !v)}
       >
-        <span className="text-sm font-semibold">+ Barang Resale (jual = beli, 1:1)</span>
+        <span className="text-sm">+ Barang Resale (jual = beli, 1:1)</span>
         <span style={{ color: "var(--muted)" }}>{open ? "−" : "+"}</span>
       </button>
 
