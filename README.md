@@ -42,6 +42,7 @@ Setiap dashboard punya tombol **Unduh PDF**. Tema **terang/gelap** di panel kont
    7. `supabase/migrations/0007_sales_v2.sql` (tanggal_beli timestamp otomatis, QRIS/Tunai, bank_tujuan→remarks, audit)
    8. `supabase/migrations/0008_bom_recipe.sql` (resep/BOM + auto-deduksi stok, rollback, kebijakan stok negatif)
    9. `supabase/migrations/0009_hpp_snapshot.sql` (HPP dikunci per penjualan dari resep × harga bahan)
+   10. `supabase/migrations/0010_category_key_and_resale.sql` (kategori PK (prefix,domain) + barang resale)
 
    **Urutan lengkap dengan data dummy (disarankan):**
    `0001 → 0002 → 0003 → 0004 → seed_teako.sql → 0005 → 0006 → 0007 → 0008 → 0009 → seed_recipes.sql`

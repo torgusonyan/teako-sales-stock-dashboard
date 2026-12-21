@@ -49,6 +49,31 @@ export async function updateProduct(formData: FormData) {
   return { ok: true, message: "Produk diperbarui." };
 }
 
+// Barang resale: buat produk + bahan kembar (RS) + resep 1:1 via RPC DB.
+export async function createResaleItem(formData: FormData) {
+  const supabase = createClient();
+  const nama = String(formData.get("nama") || "").trim();
+  const kat_produk = String(formData.get("kat_produk") || "").trim();
+  if (!nama || !kat_produk) {
+    return { ok: false, message: "Nama & kategori produk wajib diisi." };
+  }
+  const { error } = await supabase.rpc("create_resale_item", {
+    p_nama: nama,
+    p_kat_produk: kat_produk,
+    p_harga_beli: Number(formData.get("harga_beli") || 0),
+    p_harga_jual: Number(formData.get("harga_jual") || 0),
+    p_satuan: String(formData.get("satuan") || "pcs"),
+    p_stok_minimum: Number(formData.get("stok_minimum") || 0),
+    p_lokasi: String(formData.get("lokasi") || "").trim() || null,
+  });
+  if (error) return { ok: false, message: error.message };
+
+  revalidatePath("/produk");
+  revalidatePath("/material");
+  revalidatePath("/input-penjualan");
+  return { ok: true, message: "Barang resale dibuat (produk + stok + resep 1:1)." };
+}
+
 export async function deleteProduct(formData: FormData) {
   const supabase = createClient();
   const id = String(formData.get("id_product") || "");
