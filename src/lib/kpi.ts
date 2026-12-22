@@ -23,8 +23,8 @@ function startOf(date: Date, g: Granularity): Date {
 function sumRange(sales: Sale[], from: Date, to: Date): number {
   return sales
     .filter((s) => {
-      const t = new Date(s.tanggal_beli);
-      return t >= from && t < to;
+      const t = parseLocal(s.tanggal_beli);
+      return t >= from.getTime() && t < to.getTime();
     })
     .reduce((acc, s) => acc + Number(s.total), 0);
 }
@@ -88,8 +88,14 @@ export function periodRange(period: Period, custom?: { from?: string; to?: strin
   return { from: d, to: now };
 }
 
+function parseLocal(dateStr: string): number {
+  // String date-only diparse sebagai tengah malam LOKAL, bukan UTC.
+  const s = /^\d{4}-\d{2}-\d{2}$/.test(dateStr) ? dateStr + "T00:00:00" : dateStr;
+  return new Date(s).getTime();
+}
+
 function inRange(dateStr: string, range: DateRange): boolean {
-  const t = new Date(dateStr).getTime();
+  const t = parseLocal(dateStr);
   if (range.from && t < range.from.getTime()) return false;
   if (range.to && t > range.to.getTime()) return false;
   return true;
