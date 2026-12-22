@@ -139,8 +139,16 @@ export default function DashboardClient({
   );
 }
 
+// Parse tanggal secara LOKAL. String date-only ('2026-12-20') oleh `new Date()`
+// dianggap UTC -> di WIB (UTC+7) jadi 07:00, bisa jatuh di luar rentang.
+// Append 'T00:00:00' agar diparse sebagai tengah malam waktu lokal.
+function parseLocal(dateStr: string): number {
+  const s = /^\d{4}-\d{2}-\d{2}$/.test(dateStr) ? dateStr + "T00:00:00" : dateStr;
+  return new Date(s).getTime();
+}
+
 function within(dateStr: string, range: { from: Date | null; to: Date | null }) {
-  const t = new Date(dateStr).getTime();
+  const t = parseLocal(dateStr);
   if (range.from && t < range.from.getTime()) return false;
   if (range.to && t > range.to.getTime()) return false;
   return true;
