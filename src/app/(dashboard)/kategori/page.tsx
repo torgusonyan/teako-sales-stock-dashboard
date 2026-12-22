@@ -1,9 +1,8 @@
 import PageHeader from "@/components/PageHeader";
-import DeleteButton from "@/components/DeleteButton";
 import CategoryForm from "@/components/CategoryForm";
+import CategoryRow from "@/components/CategoryRow";
 import SearchBox from "@/components/SearchBox";
 import { getCategories } from "@/lib/queries";
-import { deleteCategory } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -45,21 +44,7 @@ function Section({
         {title}
       </div>
       {list.map((c) => (
-        <div key={c.prefix} data-search={`${c.prefix} ${c.nama} ${c.domain}`} className="card flex items-center justify-between">
-          <div>
-            <div className="text-sm font-semibold">{c.prefix}</div>
-            <div className="text-xs" style={{ color: "var(--muted)" }}>
-              {c.nama}
-            </div>
-          </div>
-          <DeleteButton
-            action={deleteCategory}
-            id={c.prefix}
-            idField="prefix"
-            extra={{ domain: c.domain }}
-            confirmText={`Hapus kategori ${c.prefix} (${c.nama}) — ${c.domain}?`}
-          />
-        </div>
+        <CategoryRow key={`${c.prefix}-${c.domain}`} prefix={c.prefix} nama={c.nama} domain={c.domain} />
       ))}
       {list.length === 0 && (
         <div className="card text-sm" style={{ color: "var(--muted)" }}>
