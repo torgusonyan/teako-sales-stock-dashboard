@@ -62,6 +62,11 @@ export function periodRange(period: Period, custom?: { from?: string; to?: strin
   const now = new Date();
   const start = new Date(now);
   start.setHours(0, 0, 0, 0);
+  // Batas atas = AKHIR hari ini (23:59:59.999), bukan "now" instan.
+  // tanggal_beli adalah timestamptz; penjualan hari ini bisa ber-jam lebih
+  // besar dari "now" instan (mis. zona waktu / jam lokal) -> jangan terpotong.
+  const endToday = new Date(now);
+  endToday.setHours(23, 59, 59, 999);
 
   if (period === "all") return { from: null, to: null };
   if (period === "custom") {
@@ -70,22 +75,22 @@ export function periodRange(period: Period, custom?: { from?: string; to?: strin
       to: custom?.to ? new Date(custom.to + "T23:59:59") : null,
     };
   }
-  if (period === "harian") return { from: start, to: now };
+  if (period === "harian") return { from: start, to: endToday };
   if (period === "mingguan") {
     const d = new Date(start);
     const day = (d.getDay() + 6) % 7; // Senin awal pekan
     d.setDate(d.getDate() - day);
-    return { from: d, to: now };
+    return { from: d, to: endToday };
   }
   if (period === "bulanan") {
     const d = new Date(start);
     d.setDate(1);
-    return { from: d, to: now };
+    return { from: d, to: endToday };
   }
   // tahunan
   const d = new Date(start);
   d.setMonth(0, 1);
-  return { from: d, to: now };
+  return { from: d, to: endToday };
 }
 
 function parseLocal(dateStr: string): number {
