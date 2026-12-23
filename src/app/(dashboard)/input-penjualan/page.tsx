@@ -1,12 +1,12 @@
 import SaleForm from "@/components/SaleForm";
 import PageHeader from "@/components/PageHeader";
-import { getProducts, getMaterials } from "@/lib/queries";
+import { getProducts, getAddons } from "@/lib/queries";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
 export default async function InputPenjualanPage() {
-  const [products, materials] = await Promise.all([getProducts(), getMaterials()]);
+  const [products, addonsMaster] = await Promise.all([getProducts(), getAddons(true)]);
 
   const supabase = createClient();
   const {
@@ -24,7 +24,7 @@ export default async function InputPenjualanPage() {
       <p className="px-1 text-sm" style={{ color: "var(--muted)" }}>
         Total otomatis: (quantity × harga) − diskon.
       </p>
-      <SaleForm products={products} materials={materials} isAdmin={isAdmin} />
+      <SaleForm products={products} addonsMaster={addonsMaster} isAdmin={isAdmin} />
     </div>
   );
 }

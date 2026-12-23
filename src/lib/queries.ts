@@ -59,6 +59,14 @@ export async function getRecipes(id_product?: string) {
   return (data as import("@/lib/types").Recipe[]) ?? [];
 }
 
+export async function getAddons(activeOnly = false): Promise<import("@/lib/types").Addon[]> {
+  const supabase = createClient();
+  let q = supabase.from("addons").select("*").order("nama");
+  if (activeOnly) q = q.eq("aktif", true);
+  const { data } = await q;
+  return (data as import("@/lib/types").Addon[]) ?? [];
+}
+
 export async function getStockPolicy(): Promise<"warn" | "block"> {
   const supabase = createClient();
   const { data } = await supabase
