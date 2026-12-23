@@ -36,6 +36,13 @@ export default function StockForm({ materials }: { materials: Material[] }) {
           <input name="quantity_masuk" type="number" step="0.01" className="input" defaultValue={0} required />
         </label>
         <label className="field">
+          <span className="text-sm">Harga Beli per Satuan (batch ini)</span>
+          <input name="unit_cost" type="number" step="0.01" className="input" defaultValue={0} />
+          <span className="text-xs" style={{ color: "var(--muted)" }}>
+            Harga beli batch ini untuk perhitungan HPP FIFO. Kosong/0 → pakai Harga Satuan bahan saat ini.
+          </span>
+        </label>
+        <label className="field">
           <span className="text-sm">Keperluan / Sumber</span>
           <input
             name="keperluan"

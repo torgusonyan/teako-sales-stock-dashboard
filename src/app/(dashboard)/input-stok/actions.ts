@@ -16,6 +16,7 @@ export async function createMovement(formData: FormData) {
     id_material: String(formData.get("id_material") || ""),
     quantity_masuk: Number(formData.get("quantity_masuk") || 0),
     quantity_keluar: 0,
+    unit_cost: numOrNull(formData.get("unit_cost")),
     tipe_mutasi: "in",
     keperluan: String(formData.get("keperluan") || ""),
     tanggal_pembelian: emptyToNull(formData.get("tanggal_pembelian")),
@@ -37,4 +38,10 @@ export async function createMovement(formData: FormData) {
 function emptyToNull(v: FormDataEntryValue | null): string | null {
   const s = String(v || "");
   return s === "" ? null : s;
+}
+
+// 0 / kosong -> null, supaya batch pakai fallback harga_satuan bahan.
+function numOrNull(v: FormDataEntryValue | null): number | null {
+  const n = Number(v || 0);
+  return n > 0 ? n : null;
 }
