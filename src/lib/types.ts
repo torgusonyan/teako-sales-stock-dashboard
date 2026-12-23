@@ -19,6 +19,7 @@ export interface Sale {
   discount: number;
   harga_satuan: number;
   total: number;
+  addons_total: number;
   tanggal_beli: string;
   tipe_pembayaran: PaymentType;
   remarks: string | null;

@@ -26,7 +26,7 @@ function sumRange(sales: Sale[], from: Date, to: Date): number {
       const t = parseLocal(s.tanggal_beli);
       return t >= from.getTime() && t < to.getTime();
     })
-    .reduce((acc, s) => acc + Number(s.total), 0);
+    .reduce((acc, s) => acc + Number(s.total) + Number(s.addons_total ?? 0), 0);
 }
 
 // Performance periode saat ini vs sebelumnya untuk day/week/month/year
@@ -117,14 +117,16 @@ export function computeKpi(
   stock: MaterialStock[],
   costs: OperationalCost[] = []
 ) {
-  const totalRevenue = sales.reduce((a, s) => a + Number(s.total), 0);
+  // Omzet penjualan = total produk (generated) + omzet add-on.
+  const saleRevenue = (s: Sale) => Number(s.total) + Number(s.addons_total ?? 0);
+  const totalRevenue = sales.reduce((a, s) => a + saleRevenue(s), 0);
 
   // "Total Penjualan Maya": penjualan Minuman Kulkas (MR) + Ice Cream (IC) saja.
   const mayaCategories = new Set(["MR", "IC"]);
   const productCategory = new Map(products.map((p) => [p.id_product, p.kategori]));
   const mayaRevenue = sales.reduce((a, s) => {
     const kat = s.id_product ? productCategory.get(s.id_product) : null;
-    return kat && mayaCategories.has(kat) ? a + Number(s.total) : a;
+    return kat && mayaCategories.has(kat) ? a + saleRevenue(s) : a;
   }, 0);
 
   // HPP dari snapshot per penjualan (strict B: resep saja, 0 bila tak ada resep).
