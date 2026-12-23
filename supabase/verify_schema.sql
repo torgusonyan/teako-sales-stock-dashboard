@@ -10,7 +10,8 @@ with
 expected_tables(name) as (values
   ('profiles'),('products'),('sales'),('materials'),('stock_movements'),
   ('categories'),('cost_categories'),('operational_costs'),
-  ('product_recipes'),('app_settings'),('sales_audit')
+  ('product_recipes'),('app_settings'),('sales_audit'),
+  ('stock_batches'),('sale_cost_layers')
 ),
 -- 2) Kolom penting (tabel.kolom) yang sering jadi sumer masalah
 expected_columns(tbl, col) as (values
@@ -24,7 +25,11 @@ expected_columns(tbl, col) as (values
   ('materials','kategori'),      -- 0005
   ('materials','harga_satuan'),
   ('categories','domain'),       -- 0005/0010 (PK prefix,domain)
-  ('product_recipes','qty_used') -- 0008
+  ('product_recipes','qty_used'),-- 0008
+  ('stock_movements','unit_cost'),      -- 0012
+  ('stock_batches','qty_remaining'),    -- 0012
+  ('sale_cost_layers','subtotal_cost'), -- 0012
+  ('sale_cost_layers','is_estimated_cost') -- 0012
 ),
 -- 3) Fungsi wajib
 expected_functions(name) as (values
@@ -32,14 +37,17 @@ expected_functions(name) as (values
   ('current_role'),('handle_new_user'),('material_qty_left'),
   ('prevent_category_delete'),('product_hpp'),('rollback_sale_bom'),
   ('set_hpp_snapshot'),('set_material_id'),('set_nomor_penjualan'),
-  ('set_product_id'),('update_sale_bom'),('validate_kategori')
+  ('set_product_id'),('update_sale_bom'),('validate_kategori'),
+  ('create_batch_on_stockin'),('fifo_allocate'),  -- 0012
+  ('apply_sale_fifo'),('reverse_sale_fifo')        -- 0012
 ),
 -- 4) Trigger wajib
 expected_triggers(name) as (values
   ('on_auth_user_created'),('trg_apply_sale_bom'),('trg_prevent_category_delete'),
-  ('trg_rollback_sale_bom'),('trg_set_hpp_snapshot'),('trg_set_material_id'),
+  ('trg_rollback_sale_bom'),('trg_set_material_id'),  -- trg_set_hpp_snapshot di-drop di 0012 (HPP via FIFO)
   ('trg_set_nomor_penjualan'),('trg_set_product_id'),('trg_update_sale_bom'),
-  ('trg_validate_kategori_material'),('trg_validate_kategori_product')
+  ('trg_validate_kategori_material'),('trg_validate_kategori_product'),
+  ('trg_create_batch_on_stockin')   -- 0012
 ),
 -- 5) View wajib
 expected_views(name) as (values ('material_stock'))
