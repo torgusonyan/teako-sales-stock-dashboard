@@ -1,15 +1,31 @@
 import PageHeader from "@/components/PageHeader";
-import { getSales, getProducts, getCostLayerFlags } from "@/lib/queries";
+import SaleLogRow from "@/components/SaleLogRow";
+import { getSales, getProducts, getCostLayerFlags, getSalesWithAddons } from "@/lib/queries";
+import { createClient } from "@/lib/supabase/server";
 import { formatIDR, formatNumber, formatDateTime } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
 export default async function LogPenjualanPage() {
-  const [sales, products, flags] = await Promise.all([
+  const [sales, products, flags, addonSales] = await Promise.all([
     getSales(),
     getProducts(),
     getCostLayerFlags(),
+    getSalesWithAddons(),
   ]);
+
+  const supabase = createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  let role = "viewer";
+  if (user) {
+    const { data } = await supabase.from("profiles").select("role").eq("id", user.id).single();
+    role = data?.role ?? "viewer";
+  }
+  const canEdit = role === "editor" || role === "admin";
+  const isAdmin = role === "admin";
+
   const nameOf = (id: string | null) =>
     products.find((p) => p.id_product === id)?.nama_produk ?? "-";
   const typeOf = (id: string | null) =>
@@ -19,51 +35,19 @@ export default async function LogPenjualanPage() {
     <div className="space-y-4">
       <PageHeader title="Log Penjualan" showBack />
 
-      {/* mobile: kartu */}
+      {/* mobile: kartu (dengan edit/hapus utk editor+admin) */}
       <div className="space-y-3 md:hidden">
         {sales.map((s) => (
-          <div key={s.id} className="card space-y-1">
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold">
-                {nameOf(s.id_product)}
-                {flags[s.id]?.estimated && (
-                  <span
-                    className="ml-2 rounded-md px-2 py-0.5 text-[11px] align-middle"
-                    style={{ background: "rgba(245,197,66,0.18)", color: "#8a6d1a" }}
-                    title={`HPP estimasi — stok batch kurang${flags[s.id].unallocated ? ` (${formatNumber(flags[s.id].unallocated)} unit)` : ""}`}
-                  >
-                    ⚠ est.
-                  </span>
-                )}
-              </span>
-              <span className="text-sm font-semibold">
-                {formatIDR(Number(s.total) + Number(s.addons_total ?? 0))}
-              </span>
-            </div>
-            <div className="text-xs" style={{ color: "var(--muted)" }}>
-              {s.nomor_penjualan ?? "-"} · {typeOf(s.id_product)}
-            </div>
-            <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-xs">
-              <span>Qty: {formatNumber(s.quantity)}</span>
-              <span>Diskon: {formatIDR(s.discount)}</span>
-              {Number(s.addons_total ?? 0) > 0 && (
-                <span>Add-on: {formatIDR(Number(s.addons_total))}</span>
-              )}
-              <span>HPP: {formatIDR(Number(s.hpp_snapshot ?? 0))}</span>
-              <span>
-                Margin:{" "}
-                {(() => {
-                  const rev = Number(s.total) + Number(s.addons_total ?? 0);
-                  const m = rev - Number(s.hpp_snapshot ?? 0);
-                  return (
-                    <span style={{ color: m >= 0 ? "#16a34a" : "#ef4444" }}>{formatIDR(m)}</span>
-                  );
-                })()}
-              </span>
-              <span className="capitalize">{s.tipe_pembayaran}{s.remarks ? ` · ${s.remarks}` : ""}</span>
-              <span style={{ color: "var(--muted)" }}>{formatDateTime(s.tanggal_beli)}</span>
-            </div>
-          </div>
+          <SaleLogRow
+            key={s.id}
+            s={s}
+            products={products}
+            canEdit={canEdit}
+            isAdmin={isAdmin}
+            hasAddon={addonSales.has(s.id)}
+            estimated={!!flags[s.id]?.estimated}
+            unallocated={flags[s.id]?.unallocated ?? 0}
+          />
         ))}
         {sales.length === 0 && (
           <div className="card text-sm" style={{ color: "var(--muted)" }}>

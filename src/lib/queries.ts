@@ -86,6 +86,13 @@ export async function getMovements(): Promise<StockMovement[]> {
   return (data as StockMovement[]) ?? [];
 }
 
+// Set of sale_id yang punya add-on (untuk memblokir edit sesuai kebijakan).
+export async function getSalesWithAddons(): Promise<Set<string>> {
+  const supabase = createClient();
+  const { data } = await supabase.from("sale_addons").select("sale_id");
+  return new Set((data ?? []).map((r: { sale_id: string }) => r.sale_id));
+}
+
 // Flag estimasi per penjualan: map sale_id -> { estimated, unallocated }.
 export async function getCostLayerFlags(): Promise<
   Record<string, { estimated: boolean; unallocated: number }>
