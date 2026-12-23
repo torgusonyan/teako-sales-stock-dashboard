@@ -83,6 +83,13 @@ export default function PanduanPage() {
             <li>Penjualan baru memakai harga bahan terbaru.</li>
             <li>Produk <b>tanpa resep</b> → HPP = 0 (tak ada perkiraan).</li>
           </ul>
+          <p className="soft rounded-md px-3 py-2 text-xs">
+            <b>FIFO:</b> biaya diambil dari <b>batch stok</b> (harga per pembelian),
+            dikonsumsi urut masuk — yang lebih dulu dibeli dipakai lebih dulu. Satu
+            penjualan bisa memakai beberapa batch dgn harga berbeda. Bila stok batch
+            kurang, HPP dipakai estimasi (harga batch terakhir / Harga Beli Standar)
+            dan ditandai <b>est.</b> di Log Penjualan.
+          </p>
           <p style={{ color: "var(--muted)" }}>
             Contoh: harga Indomie kemarin 2.950 → margin penjualan kemarin tetap
             (jual 6.000 − 2.950). Hari ini harga naik 3.000 → penjualan hari ini

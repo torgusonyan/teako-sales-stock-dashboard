@@ -103,3 +103,27 @@ export interface Recipe {
   id_material: string;
   qty_used: number;
 }
+
+export interface StockBatch {
+  id: string;
+  material_id: string;
+  mutation_id: string | null;
+  qty_received: number;
+  qty_remaining: number;
+  unit_cost: number;
+  received_at: string;
+  created_at: string;
+}
+
+export interface SaleCostLayer {
+  id: string;
+  sale_id: string;
+  material_id: string;
+  batch_id: string | null;
+  qty_deducted: number;
+  unit_cost_snapshot: number;
+  subtotal_cost: number;
+  is_estimated_cost: boolean;
+  unallocated_qty: number;
+  created_at: string;
+}
