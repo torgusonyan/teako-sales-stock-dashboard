@@ -77,3 +77,33 @@ export async function getMovements(): Promise<StockMovement[]> {
     .order("tanggal_mutasi", { ascending: false });
   return (data as StockMovement[]) ?? [];
 }
+
+// Flag estimasi per penjualan: map sale_id -> { estimated, unallocated }.
+export async function getCostLayerFlags(): Promise<
+  Record<string, { estimated: boolean; unallocated: number }>
+> {
+  const supabase = createClient();
+  const { data } = await supabase
+    .from("sale_cost_layers")
+    .select("sale_id, is_estimated_cost, unallocated_qty");
+  const map: Record<string, { estimated: boolean; unallocated: number }> = {};
+  (data ?? []).forEach((r: { sale_id: string; is_estimated_cost: boolean; unallocated_qty: number }) => {
+    const cur = map[r.sale_id] ?? { estimated: false, unallocated: 0 };
+    cur.estimated = cur.estimated || r.is_estimated_cost;
+    cur.unallocated += Number(r.unallocated_qty);
+    map[r.sale_id] = cur;
+  });
+  return map;
+}
+
+// Batch tersisa per bahan (untuk drawer audit admin).
+export async function getRemainingBatches(): Promise<import("@/lib/types").StockBatch[]> {
+  const supabase = createClient();
+  const { data } = await supabase
+    .from("stock_batches")
+    .select("*")
+    .gt("qty_remaining", 0)
+    .order("material_id")
+    .order("received_at");
+  return (data as import("@/lib/types").StockBatch[]) ?? [];
+}

@@ -45,8 +45,11 @@ export default function MaterialForm({ categories }: { categories: Category[] })
         <input name="satuan" className="input" placeholder="kg / liter / pcs / botol" />
       </label>
       <label className="field">
-        <span className="text-sm">Harga Satuan (IDR)</span>
+        <span className="text-sm">Harga Beli Standar / Acuan (IDR)</span>
         <input name="harga_satuan" type="number" step="0.01" className="input" defaultValue={0} />
+        <span className="text-xs" style={{ color: "var(--muted)" }}>
+          Hanya acuan &amp; cadangan. HPP sebenarnya memakai harga per-batch (FIFO) dari Input Stok.
+        </span>
       </label>
       <label className="field">
         <span className="text-sm">Stok Minimum</span>

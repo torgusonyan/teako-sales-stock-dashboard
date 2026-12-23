@@ -1,11 +1,15 @@
 import PageHeader from "@/components/PageHeader";
-import { getSales, getProducts } from "@/lib/queries";
+import { getSales, getProducts, getCostLayerFlags } from "@/lib/queries";
 import { formatIDR, formatNumber, formatDateTime } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
 export default async function LogPenjualanPage() {
-  const [sales, products] = await Promise.all([getSales(), getProducts()]);
+  const [sales, products, flags] = await Promise.all([
+    getSales(),
+    getProducts(),
+    getCostLayerFlags(),
+  ]);
   const nameOf = (id: string | null) =>
     products.find((p) => p.id_product === id)?.nama_produk ?? "-";
   const typeOf = (id: string | null) =>
@@ -20,7 +24,18 @@ export default async function LogPenjualanPage() {
         {sales.map((s) => (
           <div key={s.id} className="card space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold">{nameOf(s.id_product)}</span>
+              <span className="text-sm font-semibold">
+                {nameOf(s.id_product)}
+                {flags[s.id]?.estimated && (
+                  <span
+                    className="ml-2 rounded-md px-2 py-0.5 text-[11px] align-middle"
+                    style={{ background: "rgba(245,197,66,0.18)", color: "#8a6d1a" }}
+                    title={`HPP estimasi — stok batch kurang${flags[s.id].unallocated ? ` (${formatNumber(flags[s.id].unallocated)} unit)` : ""}`}
+                  >
+                    ⚠ est.
+                  </span>
+                )}
+              </span>
               <span className="text-sm font-semibold">{formatIDR(s.total)}</span>
             </div>
             <div className="text-xs" style={{ color: "var(--muted)" }}>
@@ -77,7 +92,18 @@ export default async function LogPenjualanPage() {
                 <td className="td">{formatIDR(s.harga_satuan)}</td>
                 <td className="td">{formatIDR(s.discount)}</td>
                 <td className="td font-medium">{formatIDR(s.total)}</td>
-                <td className="td">{formatIDR(Number(s.hpp_snapshot ?? 0))}</td>
+                <td className="td">
+                  {formatIDR(Number(s.hpp_snapshot ?? 0))}
+                  {flags[s.id]?.estimated && (
+                    <span
+                      className="ml-1 rounded px-1 text-[11px]"
+                      style={{ background: "rgba(245,197,66,0.18)", color: "#8a6d1a" }}
+                      title={`HPP estimasi${flags[s.id].unallocated ? ` — ${formatNumber(flags[s.id].unallocated)} unit tak teralokasi` : ""}`}
+                    >
+                      est
+                    </span>
+                  )}
+                </td>
                 <td className="td" style={{ color: Number(s.total) - Number(s.hpp_snapshot ?? 0) >= 0 ? "#16a34a" : "#ef4444" }}>
                   {formatIDR(Number(s.total) - Number(s.hpp_snapshot ?? 0))}
                 </td>

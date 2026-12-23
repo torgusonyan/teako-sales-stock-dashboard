@@ -68,7 +68,7 @@ export default function MaterialRow({ m }: { m: Material }) {
           <input name="satuan" className="input" defaultValue={m.satuan ?? ""} />
         </label>
         <label className="field">
-          <span className="text-sm">Harga Satuan</span>
+          <span className="text-sm">Harga Beli Standar / Acuan</span>
           <input name="harga_satuan" type="number" step="0.01" className="input" defaultValue={m.harga_satuan} />
         </label>
         <label className="field">
