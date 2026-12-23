@@ -29,6 +29,13 @@ export default async function LogPenjualanPage() {
             <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-xs">
               <span>Qty: {formatNumber(s.quantity)}</span>
               <span>Diskon: {formatIDR(s.discount)}</span>
+              <span>HPP: {formatIDR(Number(s.hpp_snapshot ?? 0))}</span>
+              <span>
+                Margin:{" "}
+                <span style={{ color: Number(s.total) - Number(s.hpp_snapshot ?? 0) >= 0 ? "#16a34a" : "#ef4444" }}>
+                  {formatIDR(Number(s.total) - Number(s.hpp_snapshot ?? 0))}
+                </span>
+              </span>
               <span className="capitalize">{s.tipe_pembayaran}{s.remarks ? ` · ${s.remarks}` : ""}</span>
               <span style={{ color: "var(--muted)" }}>{formatDateTime(s.tanggal_beli)}</span>
             </div>
@@ -53,6 +60,8 @@ export default async function LogPenjualanPage() {
               <th className="th">Harga</th>
               <th className="th">Diskon</th>
               <th className="th">Total</th>
+              <th className="th">HPP</th>
+              <th className="th">Margin</th>
               <th className="th">Tgl</th>
               <th className="th">Bayar</th>
               <th className="th">Remarks</th>
@@ -68,6 +77,10 @@ export default async function LogPenjualanPage() {
                 <td className="td">{formatIDR(s.harga_satuan)}</td>
                 <td className="td">{formatIDR(s.discount)}</td>
                 <td className="td font-medium">{formatIDR(s.total)}</td>
+                <td className="td">{formatIDR(Number(s.hpp_snapshot ?? 0))}</td>
+                <td className="td" style={{ color: Number(s.total) - Number(s.hpp_snapshot ?? 0) >= 0 ? "#16a34a" : "#ef4444" }}>
+                  {formatIDR(Number(s.total) - Number(s.hpp_snapshot ?? 0))}
+                </td>
                 <td className="td">{formatDateTime(s.tanggal_beli)}</td>
                 <td className="td capitalize">{s.tipe_pembayaran}</td>
                 <td className="td">{s.remarks ?? "-"}</td>

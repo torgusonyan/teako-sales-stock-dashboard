@@ -18,6 +18,7 @@ const more = [
   { href: "/material", label: "Kelola Bahan" },
   { href: "/biaya", label: "Kelola Biaya Operasional" },
   { href: "/kategori", label: "Kelola Kategori" },
+  { href: "/panduan", label: "Panduan" },
   { href: "/admin", label: "Admin" },
 ];
 

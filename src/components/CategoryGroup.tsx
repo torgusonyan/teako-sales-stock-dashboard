@@ -11,7 +11,7 @@ export default function CategoryGroup({
 }: {
   prefix: string | null;
   nama: string;
-  count: number;
+  count?: number;
   children: ReactNode;
   defaultOpen?: boolean;
 }) {
@@ -27,7 +27,8 @@ export default function CategoryGroup({
       >
         <span>
           {prefix ? `${prefix} — ` : ""}
-          {nama} <span style={{ opacity: 0.6 }}>({count})</span>
+          {nama}
+          {typeof count === "number" && <span style={{ opacity: 0.6 }}> ({count})</span>}
         </span>
         <span aria-hidden style={{ fontSize: "0.9rem" }}>{open ? "▾" : "▸"}</span>
       </button>
