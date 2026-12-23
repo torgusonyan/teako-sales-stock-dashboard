@@ -19,10 +19,12 @@ export default function ReportPdfButton({
   periodLabel?: string;
 }) {
   const [loading, setLoading] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
-  async function generate() {
-    setLoading(true);
-    try {
+  const fileName = `laporan-teako-cups-${new Date().toISOString().slice(0, 10)}.pdf`;
+
+  // Bangun dokumen PDF (dipakai utk preview & unduh).
+  async function buildDoc() {
       const { default: jsPDF } = await import("jspdf");
       const kpi = computeKpi(sales, products, stock, costs);
 
@@ -141,16 +143,83 @@ export default function ReportPdfButton({
         [1, 3.2, 1, 1, 1, 1.2]
       );
 
-      doc.save(`laporan-teako-cups-${new Date().toISOString().slice(0, 10)}.pdf`);
+      return doc;
+  }
+
+  // Buka pratinjau: render PDF ke blob URL lalu tampilkan di modal (iframe).
+  async function openPreview() {
+    setLoading(true);
+    try {
+      const doc = await buildDoc();
+      const url = doc.output("bloburl") as unknown as string;
+      setPreviewUrl(url);
     } finally {
       setLoading(false);
     }
   }
 
+  // Unduh langsung (tanpa pratinjau).
+  async function download() {
+    setLoading(true);
+    try {
+      const doc = await buildDoc();
+      doc.save(fileName);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function closePreview() {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setPreviewUrl(null);
+  }
+
   return (
-    <button onClick={generate} className="btn btn-primary w-full" disabled={loading}>
-      {loading ? "Menyiapkan laporan..." : "Unduh Laporan PDF"}
-    </button>
+    <>
+      <div className="grid grid-cols-2 gap-2">
+        <button onClick={openPreview} className="btn btn-ghost w-full" disabled={loading}>
+          {loading ? "Menyiapkan..." : "Pratinjau"}
+        </button>
+        <button onClick={download} className="btn btn-primary w-full" disabled={loading}>
+          {loading ? "Menyiapkan..." : "Unduh PDF"}
+        </button>
+      </div>
+
+      {previewUrl && (
+        <div
+          className="fixed inset-0 z-50 flex flex-col p-3"
+          style={{ background: "rgba(0,0,0,0.6)" }}
+          onClick={closePreview}
+        >
+          <div
+            className="mx-auto flex h-full w-full max-w-3xl flex-col overflow-hidden rounded-xl"
+            style={{ background: "var(--surface)" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-2 p-3">
+              <span className="text-sm font-semibold">Pratinjau Laporan</span>
+              <div className="flex gap-2">
+                <button
+                  className="btn btn-primary px-3 py-1 text-sm"
+                  onClick={() => {
+                    const a = document.createElement("a");
+                    a.href = previewUrl;
+                    a.download = fileName;
+                    a.click();
+                  }}
+                >
+                  Unduh
+                </button>
+                <button className="btn btn-ghost px-3 py-1 text-sm" onClick={closePreview}>
+                  Tutup
+                </button>
+              </div>
+            </div>
+            <iframe title="Pratinjau PDF" src={previewUrl} className="h-full w-full flex-1" style={{ border: 0 }} />
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
