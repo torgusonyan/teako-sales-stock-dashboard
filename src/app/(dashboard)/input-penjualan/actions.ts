@@ -33,8 +33,44 @@ export async function createSale(formData: FormData) {
     payload.tanggal_beli = new Date(manualDate).toISOString();
   }
 
-  const { error } = await supabase.from("sales").insert(payload);
+  const { data: inserted, error } = await supabase
+    .from("sales")
+    .insert(payload)
+    .select("id")
+    .single();
   if (error) return { ok: false, message: error.message };
+
+  // Add-on (opsional): dikirim sebagai JSON [{id_material, qty, unit_price}]
+  // Dibuat SETELAH sale ada (butuh sale_id). Trigger DB mengurus stok/FIFO/HPP.
+  const addonsRaw = String(formData.get("addons") || "").trim();
+  if (addonsRaw && inserted?.id) {
+    try {
+      const addons = JSON.parse(addonsRaw) as {
+        id_material: string;
+        qty: number;
+        unit_price: number;
+      }[];
+      const rows = addons
+        .filter((a) => a.id_material && Number(a.qty) > 0)
+        .map((a) => ({
+          sale_id: inserted.id,
+          id_material: a.id_material,
+          qty: Number(a.qty),
+          unit_price: Number(a.unit_price || 0),
+        }));
+      if (rows.length > 0) {
+        const { error: aerr } = await supabase.from("sale_addons").insert(rows);
+        if (aerr) {
+          return {
+            ok: false,
+            message: "Penjualan tersimpan, tapi add-on gagal: " + aerr.message,
+          };
+        }
+      }
+    } catch {
+      return { ok: false, message: "Format add-on tidak valid." };
+    }
+  }
 
   revalidatePath("/log-penjualan");
   revalidatePath("/penjualan");

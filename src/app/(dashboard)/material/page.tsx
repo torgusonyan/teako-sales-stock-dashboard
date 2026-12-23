@@ -16,7 +16,7 @@ export default async function MaterialPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Kelola Bahan" showBack />
+      <PageHeader title="Kelola Stok" showBack />
 
       <MaterialForm categories={categories as Category[]} />
 

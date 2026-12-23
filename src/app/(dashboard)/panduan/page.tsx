@@ -18,7 +18,7 @@ export default function PanduanPage() {
         <div className="card space-y-2 text-sm">
           <p>Urutan pemakaian yang disarankan setiap hari:</p>
           <ol className="list-decimal space-y-1 pl-5">
-            <li><b>Cek harga bahan</b> di <i>Kelola Bahan</i> — pastikan Harga Satuan sesuai harga beli hari ini (ini dipakai untuk hitung HPP).</li>
+            <li><b>Cek harga bahan</b> di <i>Kelola Stok</i> — pastikan Harga Satuan sesuai harga beli hari ini (ini dipakai untuk hitung HPP).</li>
             <li><b>Input Stok</b> bila ada belanja/stok masuk baru (menu <b>+</b> → Input Stok).</li>
             <li><b>Input Penjualan</b> setiap ada transaksi (menu <b>+</b> → Input Penjualan).</li>
             <li><b>Pantau Beranda</b> (dashboard) untuk revenue, laba, dan transaksi.</li>
@@ -62,7 +62,7 @@ export default function PanduanPage() {
           <p style={{ background: "rgba(245,197,66,0.18)", color: "#8a6d1a" }} className="rounded-md px-3 py-2 text-xs">
             <b>Penting:</b> halaman ini hanya untuk <b>stok masuk</b>. Stok keluar
             terjadi otomatis saat penjualan (lewat resep). Harga di input stok
-            TIDAK mengubah HPP — HPP memakai <b>Harga Satuan</b> di Kelola Bahan.
+            TIDAK mengubah HPP — HPP memakai <b>Harga Satuan</b> di Kelola Stok.
           </p>
         </div>
       </CategoryGroup>
@@ -102,7 +102,7 @@ export default function PanduanPage() {
       <CategoryGroup prefix={null} nama="5. Mengubah harga bahan (harian)">
         <div className="card space-y-2 text-sm">
           <ol className="list-decimal space-y-1 pl-5">
-            <li>Buka <b>Kelola Bahan</b> (menu <b>⋮</b>).</li>
+            <li>Buka <b>Kelola Stok</b> (menu <b>⋮</b>).</li>
             <li>Cari bahan (pakai kotak <b>Cari</b> bila banyak).</li>
             <li>Ketuk <b>Ubah</b> → ubah <b>Harga Satuan</b> ke harga beli terbaru → Simpan.</li>
           </ol>
@@ -123,7 +123,7 @@ export default function PanduanPage() {
             <li><b>Produk Resale</b>: barang beli-jual apa adanya (mis. Golda, es krim). Otomatis membuat bahan kembar + resep 1:1 → jual 1 = stok turun 1.</li>
           </ul>
           <p>HPP/porsi &amp; margin tampil di kartu produk (perkiraan dari harga bahan sekarang).</p>
-          <p><b>Kelola Bahan</b> — master stok. Set Harga Satuan, stok minimum, lokasi. Dikelompokkan per kategori, bisa dicari.</p>
+          <p><b>Kelola Stok</b> — master stok. Set Harga Satuan, stok minimum, lokasi. Dikelompokkan per kategori, bisa dicari.</p>
           <p><b>Kelola Biaya Operasional</b> — daftar kategori biaya (listrik, sewa, dll) untuk input biaya &amp; laba bersih.</p>
           <p><b>Kelola Kategori</b> — tambah/ubah/hapus kategori produk &amp; bahan. Tombol <b>Ubah</b> untuk ganti nama.</p>
           <p style={{ color: "var(--muted)" }}>
@@ -158,7 +158,7 @@ export default function PanduanPage() {
           <div>
             <p className="font-semibold">FAQ / masalah umum</p>
             <ul className="list-disc space-y-1 pl-5">
-              <li><b>HPP 0?</b> Produk belum punya resep, atau Harga Satuan bahan masih 0. Set di Kelola Bahan.</li>
+              <li><b>HPP 0?</b> Produk belum punya resep, atau Harga Satuan bahan masih 0. Set di Kelola Stok.</li>
               <li><b>Penjualan tak muncul di dashboard?</b> Cek filter periode (mis. pakai "Semua"), dan pastikan tanggal penjualan masuk periode.</li>
               <li><b>Stok minus?</b> Terjual melebihi stok tercatat — input stok masuk untuk mengoreksi.</li>
               <li><b>Tak bisa tambah/ubah data?</b> Peran akun harus editor/admin. Hubungi admin.</li>

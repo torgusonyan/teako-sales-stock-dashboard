@@ -36,7 +36,9 @@ export default async function LogPenjualanPage() {
                   </span>
                 )}
               </span>
-              <span className="text-sm font-semibold">{formatIDR(s.total)}</span>
+              <span className="text-sm font-semibold">
+                {formatIDR(Number(s.total) + Number(s.addons_total ?? 0))}
+              </span>
             </div>
             <div className="text-xs" style={{ color: "var(--muted)" }}>
               {s.nomor_penjualan ?? "-"} · {typeOf(s.id_product)}
@@ -44,12 +46,19 @@ export default async function LogPenjualanPage() {
             <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-xs">
               <span>Qty: {formatNumber(s.quantity)}</span>
               <span>Diskon: {formatIDR(s.discount)}</span>
+              {Number(s.addons_total ?? 0) > 0 && (
+                <span>Add-on: {formatIDR(Number(s.addons_total))}</span>
+              )}
               <span>HPP: {formatIDR(Number(s.hpp_snapshot ?? 0))}</span>
               <span>
                 Margin:{" "}
-                <span style={{ color: Number(s.total) - Number(s.hpp_snapshot ?? 0) >= 0 ? "#16a34a" : "#ef4444" }}>
-                  {formatIDR(Number(s.total) - Number(s.hpp_snapshot ?? 0))}
-                </span>
+                {(() => {
+                  const rev = Number(s.total) + Number(s.addons_total ?? 0);
+                  const m = rev - Number(s.hpp_snapshot ?? 0);
+                  return (
+                    <span style={{ color: m >= 0 ? "#16a34a" : "#ef4444" }}>{formatIDR(m)}</span>
+                  );
+                })()}
               </span>
               <span className="capitalize">{s.tipe_pembayaran}{s.remarks ? ` · ${s.remarks}` : ""}</span>
               <span style={{ color: "var(--muted)" }}>{formatDateTime(s.tanggal_beli)}</span>
@@ -91,7 +100,9 @@ export default async function LogPenjualanPage() {
                 <td className="td">{formatNumber(s.quantity)}</td>
                 <td className="td">{formatIDR(s.harga_satuan)}</td>
                 <td className="td">{formatIDR(s.discount)}</td>
-                <td className="td font-medium">{formatIDR(s.total)}</td>
+                <td className="td font-medium">
+                  {formatIDR(Number(s.total) + Number(s.addons_total ?? 0))}
+                </td>
                 <td className="td">
                   {formatIDR(Number(s.hpp_snapshot ?? 0))}
                   {flags[s.id]?.estimated && (
@@ -104,9 +115,14 @@ export default async function LogPenjualanPage() {
                     </span>
                   )}
                 </td>
-                <td className="td" style={{ color: Number(s.total) - Number(s.hpp_snapshot ?? 0) >= 0 ? "#16a34a" : "#ef4444" }}>
-                  {formatIDR(Number(s.total) - Number(s.hpp_snapshot ?? 0))}
-                </td>
+                {(() => {
+                  const m = Number(s.total) + Number(s.addons_total ?? 0) - Number(s.hpp_snapshot ?? 0);
+                  return (
+                    <td className="td" style={{ color: m >= 0 ? "#16a34a" : "#ef4444" }}>
+                      {formatIDR(m)}
+                    </td>
+                  );
+                })()}
                 <td className="td">{formatDateTime(s.tanggal_beli)}</td>
                 <td className="td capitalize">{s.tipe_pembayaran}</td>
                 <td className="td">{s.remarks ?? "-"}</td>

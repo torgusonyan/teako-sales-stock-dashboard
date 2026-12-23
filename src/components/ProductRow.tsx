@@ -99,7 +99,7 @@ export default function ProductRow({
             {recipes.length > 0 && hppPorsi === 0 && (
               <div className="mt-1 inline-block rounded-md px-2 py-0.5 text-[11px]"
                 style={{ background: "rgba(245,197,66,0.18)", color: "#8a6d1a" }}>
-                ⚠ HPP 0 — set harga satuan bahan di Kelola Bahan
+                ⚠ HPP 0 — set harga satuan bahan di Kelola Stok
               </div>
             )}
           </div>

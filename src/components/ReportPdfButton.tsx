@@ -115,7 +115,7 @@ export default function ReportPdfButton({
             s.nomor_penjualan ?? "-",
             nameOf(s.id_product),
             formatNumber(s.quantity),
-            formatIDR(s.total),
+            formatIDR(Number(s.total) + Number(s.addons_total ?? 0)),
             formatDate(s.tanggal_beli),
             s.tipe_pembayaran,
           ]),

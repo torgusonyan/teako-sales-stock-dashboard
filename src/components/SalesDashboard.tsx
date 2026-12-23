@@ -49,7 +49,7 @@ export default function SalesDashboard({
     const map = new Map<string, number>();
     sales.forEach((s) => {
       const k = bucketKey(s.tanggal_beli, g);
-      map.set(k, (map.get(k) ?? 0) + Number(s.total));
+      map.set(k, (map.get(k) ?? 0) + Number(s.total) + Number(s.addons_total ?? 0));
     });
     const arr = Array.from(map, ([periode, total]) => ({ periode, total }));
     const maxIdx = arr.reduce((mi, cur, i, a) => (cur.total > a[mi].total ? i : mi), 0);
@@ -59,7 +59,7 @@ export default function SalesDashboard({
   const byPayment = useMemo(() => {
     const map = new Map<string, number>();
     sales.forEach((s) =>
-      map.set(s.tipe_pembayaran, (map.get(s.tipe_pembayaran) ?? 0) + Number(s.total))
+      map.set(s.tipe_pembayaran, (map.get(s.tipe_pembayaran) ?? 0) + Number(s.total) + Number(s.addons_total ?? 0))
     );
     return Array.from(map, ([name, value]) => ({ name, value }));
   }, [sales]);
