@@ -1,8 +1,10 @@
 import PageHeader from "@/components/PageHeader";
 import SaleLogRow from "@/components/SaleLogRow";
+import SaleRowActions from "@/components/SaleRowActions";
+import DateRangeFilter from "@/components/DateRangeFilter";
 import { getSales, getProducts, getCostLayerFlags, getSalesWithAddons } from "@/lib/queries";
 import { createClient } from "@/lib/supabase/server";
-import { formatIDR, formatNumber, formatDateTime } from "@/lib/format";
+import { formatIDR, formatNumber, formatDateTime, isoDate } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -35,19 +37,23 @@ export default async function LogPenjualanPage() {
     <div className="space-y-4">
       <PageHeader title="Log Penjualan" showBack />
 
+      <DateRangeFilter scope="log-penjualan" />
+
+      <div id="log-penjualan" className="space-y-4">
       {/* mobile: kartu (dengan edit/hapus utk editor+admin) */}
       <div className="space-y-3 md:hidden">
         {sales.map((s) => (
-          <SaleLogRow
-            key={s.id}
-            s={s}
-            products={products}
-            canEdit={canEdit}
-            isAdmin={isAdmin}
-            hasAddon={addonSales.has(s.id)}
-            estimated={!!flags[s.id]?.estimated}
-            unallocated={flags[s.id]?.unallocated ?? 0}
-          />
+          <div key={s.id} data-date={isoDate(s.tanggal_beli)}>
+            <SaleLogRow
+              s={s}
+              products={products}
+              canEdit={canEdit}
+              isAdmin={isAdmin}
+              hasAddon={addonSales.has(s.id)}
+              estimated={!!flags[s.id]?.estimated}
+              unallocated={flags[s.id]?.unallocated ?? 0}
+            />
+          </div>
         ))}
         {sales.length === 0 && (
           <div className="card text-sm" style={{ color: "var(--muted)" }}>
@@ -73,11 +79,12 @@ export default async function LogPenjualanPage() {
               <th className="th">Tgl</th>
               <th className="th">Bayar</th>
               <th className="th">Remarks</th>
+              {canEdit && <th className="th">Aksi</th>}
             </tr>
           </thead>
           <tbody>
             {sales.map((s) => (
-              <tr key={s.id}>
+              <tr key={s.id} data-date={isoDate(s.tanggal_beli)}>
                 <td className="td">{s.nomor_penjualan ?? "-"}</td>
                 <td className="td">{nameOf(s.id_product)}</td>
                 <td className="td">{typeOf(s.id_product)}</td>
@@ -110,10 +117,21 @@ export default async function LogPenjualanPage() {
                 <td className="td">{formatDateTime(s.tanggal_beli)}</td>
                 <td className="td capitalize">{s.tipe_pembayaran}</td>
                 <td className="td">{s.remarks ?? "-"}</td>
+                {canEdit && (
+                  <td className="td">
+                    <SaleRowActions
+                      s={s}
+                      products={products}
+                      isAdmin={isAdmin}
+                      hasAddon={addonSales.has(s.id)}
+                    />
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>
         </table>
+      </div>
       </div>
     </div>
   );

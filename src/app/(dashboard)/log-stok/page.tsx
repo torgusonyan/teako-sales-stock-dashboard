@@ -1,6 +1,7 @@
 import PageHeader from "@/components/PageHeader";
+import DateRangeFilter from "@/components/DateRangeFilter";
 import { getMovements, getMaterialStock } from "@/lib/queries";
-import { formatNumber, formatIDR, formatDate } from "@/lib/format";
+import { formatNumber, formatIDR, formatDate, isoDate } from "@/lib/format";
 import type { StockStatus } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -13,13 +14,16 @@ export default async function LogStokPage() {
     <div className="space-y-4">
       <PageHeader title="Log Mutasi Stok" showBack />
 
+      <DateRangeFilter scope="log-stok" />
+
+      <div id="log-stok" className="space-y-4">
       {/* mobile: kartu */}
       <div className="space-y-3 md:hidden">
         {movements.map((mv) => {
           const m = info(mv.id_material);
           const status = (m?.status_stok ?? "aman") as StockStatus;
           return (
-            <div key={mv.id} className="card space-y-1">
+            <div key={mv.id} data-date={isoDate(mv.tanggal_mutasi)} className="card space-y-1">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-semibold">{m?.nama_material ?? mv.id_material}</span>
                 <span className={`badge badge-${status}`}>{status}</span>
@@ -66,7 +70,7 @@ export default async function LogStokPage() {
               const m = info(mv.id_material);
               const status = (m?.status_stok ?? "aman") as StockStatus;
               return (
-                <tr key={mv.id}>
+                <tr key={mv.id} data-date={isoDate(mv.tanggal_mutasi)}>
                   <td className="td">{mv.id_material}</td>
                   <td className="td">{m?.nama_material ?? "-"}</td>
                   <td className="td">{m?.tipe_material ?? "-"}</td>
@@ -82,6 +86,7 @@ export default async function LogStokPage() {
             })}
           </tbody>
         </table>
+      </div>
       </div>
     </div>
   );
