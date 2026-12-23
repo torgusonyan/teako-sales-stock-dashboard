@@ -46,17 +46,18 @@ export async function createSale(formData: FormData) {
   if (addonsRaw && inserted?.id) {
     try {
       const addons = JSON.parse(addonsRaw) as {
-        id_material: string;
-        qty: number;
+        addon_id: string;
+        addon_qty: number;
         unit_price: number;
       }[];
       const rows = addons
-        .filter((a) => a.id_material && Number(a.qty) > 0)
+        .filter((a) => a.addon_id && Number(a.addon_qty) > 0)
         .map((a) => ({
           sale_id: inserted.id,
-          id_material: a.id_material,
-          qty: Number(a.qty),
+          addon_id: a.addon_id,
+          addon_qty: Number(a.addon_qty),
           unit_price: Number(a.unit_price || 0),
+          // id_material & qty diisi otomatis oleh trigger on_addon_insert dari master
         }));
       if (rows.length > 0) {
         const { error: aerr } = await supabase.from("sale_addons").insert(rows);

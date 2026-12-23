@@ -105,6 +105,16 @@ export interface Recipe {
   qty_used: number;
 }
 
+export interface Addon {
+  id: string;
+  nama: string;
+  harga_jual: number;
+  id_material: string;
+  qty_used: number;
+  satuan: string | null;
+  aktif: boolean;
+}
+
 export interface StockBatch {
   id: string;
   material_id: string;
