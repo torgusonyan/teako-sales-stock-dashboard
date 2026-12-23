@@ -67,6 +67,18 @@ export async function getAddons(activeOnly = false): Promise<import("@/lib/types
   return (data as import("@/lib/types").Addon[]) ?? [];
 }
 
+export async function getSalesAudit(): Promise<
+  { id: string; sale_id: string | null; field: string; old_value: string | null; new_value: string | null; changed_at: string }[]
+> {
+  const supabase = createClient();
+  const { data } = await supabase
+    .from("sales_audit")
+    .select("id, sale_id, field, old_value, new_value, changed_at")
+    .order("changed_at", { ascending: false })
+    .limit(200);
+  return (data as never) ?? [];
+}
+
 export async function getStockPolicy(): Promise<"warn" | "block"> {
   const supabase = createClient();
   const { data } = await supabase

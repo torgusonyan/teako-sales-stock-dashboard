@@ -1,6 +1,7 @@
 import PageHeader from "@/components/PageHeader";
+import DateRangeFilter from "@/components/DateRangeFilter";
 import { getOperationalCosts } from "@/lib/queries";
-import { formatIDR } from "@/lib/format";
+import { formatIDR, isoDate } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -21,10 +22,13 @@ export default async function LogBiayaPage() {
     <div className="space-y-4">
       <PageHeader title="Log Biaya Operasional" showBack />
 
+      <DateRangeFilter scope="log-biaya" />
+
+      <div id="log-biaya" className="space-y-4">
       {/* mobile cards */}
       <div className="space-y-3 md:hidden">
         {costs.map((c) => (
-          <div key={c.id} className="card space-y-1">
+          <div key={c.id} data-date={isoDate(c.tanggal)} className="card space-y-1">
             <div className="flex items-center justify-between">
               <span className="text-sm font-semibold">{c.nama_biaya}</span>
               <span className="text-sm font-semibold">{formatIDR(c.nominal)}</span>
@@ -57,7 +61,7 @@ export default async function LogBiayaPage() {
           </thead>
           <tbody>
             {costs.map((c) => (
-              <tr key={c.id}>
+              <tr key={c.id} data-date={isoDate(c.tanggal)}>
                 <td className="td">{fmtDateTime(c.tanggal)}</td>
                 <td className="td">{c.nama_biaya}</td>
                 <td className="td font-medium">{formatIDR(c.nominal)}</td>
@@ -67,6 +71,7 @@ export default async function LogBiayaPage() {
             ))}
           </tbody>
         </table>
+      </div>
       </div>
     </div>
   );

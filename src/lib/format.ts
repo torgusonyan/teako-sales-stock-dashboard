@@ -29,6 +29,16 @@ export function formatDate(value: string | Date | null | undefined): string {
   }).format(d);
 }
 
+// 'YYYY-MM-DD' waktu LOKAL, untuk atribut data-date & perbandingan filter.
+export function isoDate(value: string | Date | null | undefined): string {
+  if (!value) return "";
+  const d = typeof value === "string" ? new Date(value) : value;
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
 export function formatDateTime(value: string | Date | null | undefined): string {
   if (!value) return "-";
   const d = typeof value === "string" ? new Date(value) : value;

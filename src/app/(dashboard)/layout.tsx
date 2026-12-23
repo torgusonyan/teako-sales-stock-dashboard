@@ -19,7 +19,7 @@ export default async function DashboardLayout({
   return (
     <div className="min-h-screen">
       {/* kontainer mobile-first, terpusat di layar lebar */}
-      <div className="mx-auto w-full max-w-[520px] px-4 pb-28 pt-5">
+      <div className="mx-auto w-full max-w-[520px] px-4 pb-28 pt-5 lg:max-w-4xl">
         {children}
       </div>
       <BottomNav />
