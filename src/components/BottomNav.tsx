@@ -27,6 +27,7 @@ const more = [
 const inputOptions = [
   { href: "/input-penjualan", label: "Input Penjualan", Icon: SalesIcon },
   { href: "/input-stok", label: "Input Stok", Icon: BoxIcon },
+  { href: "/koreksi-stok", label: "Koreksi Stok", Icon: BoxIcon },
   { href: "/input-biaya", label: "Input Biaya Operasional", Icon: ReceiptIcon },
 ];
 

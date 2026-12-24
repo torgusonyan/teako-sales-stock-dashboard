@@ -48,6 +48,7 @@ export interface StockMovement {
   tanggal_tiba: string | null;
   tanggal_mutasi: string;
   catatan: string | null;
+  tipe_mutasi: string;
 }
 
 export interface MaterialStock {

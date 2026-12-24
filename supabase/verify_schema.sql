@@ -11,7 +11,7 @@ expected_tables(name) as (values
   ('profiles'),('products'),('sales'),('materials'),('stock_movements'),
   ('categories'),('cost_categories'),('operational_costs'),
   ('product_recipes'),('app_settings'),('sales_audit'),
-  ('stock_batches'),('sale_cost_layers'),('sale_addons'),('addons')
+  ('stock_batches'),('sale_cost_layers'),('sale_addons'),('addons'),('stock_audit')
 ),
 -- 2) Kolom penting (tabel.kolom) yang sering jadi sumer masalah
 expected_columns(tbl, col) as (values
@@ -48,7 +48,9 @@ expected_functions(name) as (values
   ('apply_sale_fifo'),('reverse_sale_fifo'),       -- 0012
   ('apply_addon'),('on_addon_insert'),             -- 0013
   ('after_addon_insert'),('before_addon_delete'),  -- 0013
-  ('addon_set_satuan')                             -- 0014
+  ('addon_set_satuan'),                            -- 0014
+  ('guard_sale_update'),('audit_sale_update'),('audit_sale_delete'), -- 0015
+  ('delete_stockin'),('correct_stock')             -- 0016
 ),
 -- 4) Trigger wajib
 expected_triggers(name) as (values
