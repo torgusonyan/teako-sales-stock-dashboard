@@ -1,6 +1,8 @@
 import PageHeader from "@/components/PageHeader";
 import DateRangeFilter from "@/components/DateRangeFilter";
+import StockInDeleteButton from "@/components/StockInDeleteButton";
 import { getMovements, getMaterialStock } from "@/lib/queries";
+import { createClient } from "@/lib/supabase/server";
 import { formatNumber, formatIDR, formatDate, isoDate } from "@/lib/format";
 import type { StockStatus } from "@/lib/types";
 
@@ -9,6 +11,17 @@ export const dynamic = "force-dynamic";
 export default async function LogStokPage() {
   const [movements, stock] = await Promise.all([getMovements(), getMaterialStock()]);
   const info = (id: string) => stock.find((m) => m.id_material === id);
+
+  const supabase = createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  let role = "viewer";
+  if (user) {
+    const { data } = await supabase.from("profiles").select("role").eq("id", user.id).single();
+    role = data?.role ?? "viewer";
+  }
+  const canEdit = role === "editor" || role === "admin";
 
   return (
     <div className="space-y-4">
@@ -37,6 +50,9 @@ export default async function LogStokPage() {
                 <span>Sisa: {formatNumber(m?.quantity_left ?? 0)}</span>
                 {mv.keperluan && <span>{mv.keperluan}</span>}
                 <span style={{ color: "var(--muted)" }}>{formatDate(mv.tanggal_mutasi)}</span>
+                {canEdit && mv.tipe_mutasi === "in" && (
+                  <StockInDeleteButton movementId={mv.id} />
+                )}
               </div>
             </div>
           );
@@ -63,6 +79,7 @@ export default async function LogStokPage() {
               <th className="th">Status</th>
               <th className="th">Lokasi</th>
               <th className="th">Tgl Beli</th>
+              {canEdit && <th className="th">Aksi</th>}
             </tr>
           </thead>
           <tbody>
@@ -81,6 +98,17 @@ export default async function LogStokPage() {
                   <td className="td"><span className={`badge badge-${status}`}>{status}</span></td>
                   <td className="td">{m?.lokasi_penyimpanan ?? "-"}</td>
                   <td className="td">{formatDate(mv.tanggal_pembelian)}</td>
+                  {canEdit && (
+                    <td className="td">
+                      {mv.tipe_mutasi === "in" ? (
+                        <StockInDeleteButton movementId={mv.id} />
+                      ) : (
+                        <span className="text-[11px]" style={{ color: "var(--muted)" }}>
+                          {mv.tipe_mutasi}
+                        </span>
+                      )}
+                    </td>
+                  )}
                 </tr>
               );
             })}
