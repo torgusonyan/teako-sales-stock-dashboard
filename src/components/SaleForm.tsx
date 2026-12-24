@@ -22,10 +22,43 @@ export default function SaleForm({
   const [qty, setQty] = useState<number | "">("");
   const [discount, setDiscount] = useState<number | "">(0);
   const [addons, setAddons] = useState<AddonLine[]>([]);
+  const [kategori, setKategori] = useState<string>(""); // "" = semua
+  const [selectedProduct, setSelectedProduct] = useState<string>("");
+
+  // daftar kategori unik dari produk (prefix + nama tampilan)
+  const categoryOptions = useMemo(() => {
+    const map = new Map<string, string>();
+    products.forEach((p) => {
+      const key = p.kategori ?? "—";
+      if (!map.has(key)) map.set(key, p.tipe_produk || key);
+    });
+    return Array.from(map, ([prefix, nama]) => ({ prefix, nama }));
+  }, [products]);
+
+  // produk yang tampil di dropdown sesuai filter kategori
+  const visibleProducts = useMemo(
+    () => (kategori ? products.filter((p) => (p.kategori ?? "—") === kategori) : products),
+    [products, kategori]
+  );
 
   function onPickProduct(e: React.ChangeEvent<HTMLSelectElement>) {
-    const p = products.find((x) => x.id_product === e.target.value);
+    const id = e.target.value;
+    setSelectedProduct(id);
+    const p = products.find((x) => x.id_product === id);
     setHarga(p && p.harga_jual > 0 ? Number(p.harga_jual) : "");
+  }
+
+  // ganti kategori -> reset produk bila tak cocok dgn kategori baru
+  function onPickCategory(e: React.ChangeEvent<HTMLSelectElement>) {
+    const kat = e.target.value;
+    setKategori(kat);
+    if (selectedProduct) {
+      const p = products.find((x) => x.id_product === selectedProduct);
+      if (kat && p && (p.kategori ?? "—") !== kat) {
+        setSelectedProduct("");
+        setHarga("");
+      }
+    }
   }
 
   const addonsRevenue = useMemo(
@@ -82,6 +115,8 @@ export default function SaleForm({
       setQty("");
       setDiscount(0);
       setAddons([]);
+      setSelectedProduct("");
+      setKategori("");
     }
   }
 
@@ -92,13 +127,33 @@ export default function SaleForm({
       </p>
       <div className="grid grid-cols-1 gap-4">
         <label className="field">
+          <span className="text-sm">Kategori</span>
+          <select className="input" value={kategori} onChange={onPickCategory}>
+            <option value="">Semua Kategori</option>
+            {categoryOptions.map((c) => (
+              <option key={c.prefix} value={c.prefix}>
+                {c.prefix} — {c.nama}
+              </option>
+            ))}
+          </select>
+          <span className="text-xs" style={{ color: "var(--muted)" }}>
+            Filter tampilan saja — mempersempit daftar produk di bawah.
+          </span>
+        </label>
+        <label className="field">
           <span className="text-sm">Produk</span>
-          <select name="id_product" className="input" required onChange={onPickProduct}>
+          <select
+            name="id_product"
+            className="input"
+            required
+            value={selectedProduct}
+            onChange={onPickProduct}
+          >
             <option value="">— Pilih produk —</option>
             {(() => {
-              // kelompokkan produk per kategori (prefix); label grup = tipe_produk/nama kategori
+              // kelompokkan produk (yang tampil) per kategori
               const groups = new Map<string, { label: string; items: typeof products }>();
-              products.forEach((p) => {
+              visibleProducts.forEach((p) => {
                 const key = p.kategori ?? "—";
                 const g = groups.get(key) ?? { label: p.tipe_produk || key, items: [] };
                 g.items.push(p);
