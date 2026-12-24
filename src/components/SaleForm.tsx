@@ -95,11 +95,25 @@ export default function SaleForm({
           <span className="text-sm">Produk</span>
           <select name="id_product" className="input" required onChange={onPickProduct}>
             <option value="">— Pilih produk —</option>
-            {products.map((p) => (
-              <option key={p.id_product} value={p.id_product}>
-                {p.id_product} — {p.nama_produk}
-              </option>
-            ))}
+            {(() => {
+              // kelompokkan produk per kategori (prefix); label grup = tipe_produk/nama kategori
+              const groups = new Map<string, { label: string; items: typeof products }>();
+              products.forEach((p) => {
+                const key = p.kategori ?? "—";
+                const g = groups.get(key) ?? { label: p.tipe_produk || key, items: [] };
+                g.items.push(p);
+                groups.set(key, g);
+              });
+              return Array.from(groups.entries()).map(([key, g]) => (
+                <optgroup key={key} label={`${key} — ${g.label}`}>
+                  {g.items.map((p) => (
+                    <option key={p.id_product} value={p.id_product}>
+                      {p.id_product} — {p.nama_produk}
+                    </option>
+                  ))}
+                </optgroup>
+              ));
+            })()}
           </select>
         </label>
         <label className="field">
