@@ -1,4 +1,4 @@
-# Kantin Syrasia — Sales & Stock Dashboard
+# Teako Cups — Sales & Stock Dashboard
 
 Dashboard penjualan & stok untuk Kantin Syrasia. Dibangun dengan **Next.js 14 (App Router)**,
 **Supabase** (Postgres + Auth + RLS), **Recharts**, dan ekspor **PDF**. Antarmuka Bahasa
