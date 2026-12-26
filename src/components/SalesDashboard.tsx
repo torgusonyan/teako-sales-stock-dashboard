@@ -131,9 +131,10 @@ export default function SalesDashboard({
                 outerRadius={95}
                 paddingAngle={2}
                 animationDuration={700}
+                stroke="none"
               >
                 {byPayment.map((_, i) => (
-                  <Cell key={i} fill={COLORS[i % COLORS.length]} />
+                  <Cell key={i} fill={COLORS[i % COLORS.length]} stroke="none" />
                 ))}
               </Pie>
               <Legend />

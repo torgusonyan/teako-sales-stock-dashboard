@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import type { Material } from "@/lib/types";
+import type { Material, Category } from "@/lib/types";
 import { formatIDR, formatNumber } from "@/lib/format";
 import { updateMaterial, deleteMaterial } from "@/app/(dashboard)/material/actions";
 
-export default function MaterialRow({ m }: { m: Material }) {
+export default function MaterialRow({ m, categories = [] }: { m: Material; categories?: Category[] }) {
   const [editing, setEditing] = useState(false);
   const [pending, setPending] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
@@ -62,6 +62,21 @@ export default function MaterialRow({ m }: { m: Material }) {
         <span className="text-sm">Nama Bahan</span>
         <input name="nama_material" className="input" defaultValue={m.nama_material} required />
       </label>
+      {categories.length > 0 && (
+        <label className="field">
+          <span className="text-sm">Pindahkan ke Kategori</span>
+          <select name="kategori" className="input" defaultValue={m.kategori ?? ""}>
+            {categories.map((c) => (
+              <option key={c.prefix} value={c.prefix}>
+                {c.prefix} — {c.nama}
+              </option>
+            ))}
+          </select>
+          <span className="text-xs" style={{ color: "var(--muted)" }}>
+            ID bahan ({m.id_material}) tetap — hanya kategori yang berubah.
+          </span>
+        </label>
+      )}
       <div className="grid grid-cols-2 gap-3">
         <label className="field">
           <span className="text-sm">Satuan</span>

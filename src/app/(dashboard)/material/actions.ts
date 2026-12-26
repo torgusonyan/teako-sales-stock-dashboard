@@ -35,15 +35,20 @@ export async function updateMaterial(formData: FormData) {
   const nama_material = String(formData.get("nama_material") || "").trim();
   if (!id || !nama_material) return { ok: false, message: "Nama bahan wajib diisi." };
 
+  const patch: Record<string, unknown> = {
+    nama_material,
+    satuan: String(formData.get("satuan") || "").trim() || null,
+    harga_satuan: Number(formData.get("harga_satuan") || 0),
+    stok_minimum: Number(formData.get("stok_minimum") || 0),
+    lokasi_penyimpanan: String(formData.get("lokasi_penyimpanan") || "").trim() || null,
+  };
+  // Pindah kategori (opsional). ID bahan TIDAK berubah -> aman utk FIFO/riwayat.
+  const kategori = String(formData.get("kategori") || "").trim();
+  if (kategori) patch.kategori = kategori;
+
   const { error } = await supabase
     .from("materials")
-    .update({
-      nama_material,
-      satuan: String(formData.get("satuan") || "").trim() || null,
-      harga_satuan: Number(formData.get("harga_satuan") || 0),
-      stok_minimum: Number(formData.get("stok_minimum") || 0),
-      lokasi_penyimpanan: String(formData.get("lokasi_penyimpanan") || "").trim() || null,
-    })
+    .update(patch)
     .eq("id_material", id);
   if (error) return { ok: false, message: error.message };
 
