@@ -121,6 +121,14 @@ export function computeKpi(
   const saleRevenue = (s: Sale) => Number(s.total) + Number(s.addons_total ?? 0);
   const totalRevenue = sales.reduce((a, s) => a + saleRevenue(s), 0);
 
+  // Omzet per tipe pembayaran
+  const qrisRevenue = sales
+    .filter((s) => s.tipe_pembayaran === "qris")
+    .reduce((a, s) => a + saleRevenue(s), 0);
+  const tunaiRevenue = sales
+    .filter((s) => s.tipe_pembayaran === "tunai")
+    .reduce((a, s) => a + saleRevenue(s), 0);
+
   // "Total Penjualan Maya": penjualan Minuman Kulkas (MR) + Ice Cream (IC) saja.
   const mayaCategories = new Set(["MR", "IC"]);
   const productCategory = new Map(products.map((p) => [p.id_product, p.kategori]));
@@ -168,6 +176,8 @@ export function computeKpi(
 
   return {
     totalRevenue,
+    qrisRevenue,
+    tunaiRevenue,
     mayaRevenue,
     grossProfit,
     cleanProfit,

@@ -123,3 +123,16 @@ body {
     border-top: 1px solid var(--border);
   }
 }
+
+/* Hilangkan garis fokus/outline putih saat sektor chart (pie/bar) diklik */
+.recharts-sector:focus,
+.recharts-surface:focus,
+.recharts-wrapper :focus,
+.recharts-pie-sector path:focus,
+.recharts-rectangle:focus {
+  outline: none !important;
+}
+.recharts-sector,
+.recharts-rectangle {
+  outline: none;
+}

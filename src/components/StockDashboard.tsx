@@ -149,9 +149,10 @@ export default function StockDashboard({ stock: allStock }: { stock: MaterialSto
                 outerRadius={95}
                 paddingAngle={2}
                 animationDuration={700}
+                stroke="none"
               >
                 {statusDist.map((s, i) => (
-                  <Cell key={i} fill={STATUS_COLOR[s.name] ?? "#9aa0a8"} />
+                  <Cell key={i} fill={STATUS_COLOR[s.name] ?? "#9aa0a8"} stroke="none" />
                 ))}
               </Pie>
               <Legend />

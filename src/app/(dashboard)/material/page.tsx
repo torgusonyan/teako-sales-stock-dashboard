@@ -44,7 +44,7 @@ export default async function MaterialPage() {
                   <CategoryGroup key={key ?? "none"} prefix={key} nama={nameOf(key)} count={group.length}>
                     {group.map((m) => (
                       <div key={m.id_material} data-search={`${m.nama_material} ${m.id_material} ${key ?? ""} ${nameOf(key)}`}>
-                        <MaterialRow m={m} />
+                        <MaterialRow m={m} categories={cats} />
                       </div>
                     ))}
                   </CategoryGroup>
