@@ -16,6 +16,7 @@ import {
 } from "recharts";
 import type { Sale, Product } from "@/lib/types";
 import { formatIDR } from "@/lib/format";
+import { periodRange, type Period } from "@/lib/kpi";
 import PageHeader from "@/components/PageHeader";
 
 type Granularity = "harian" | "mingguan" | "bulanan" | "tahunan";
@@ -45,6 +46,23 @@ export default function SalesDashboard({
 }) {
   const [g, setG] = useState<Granularity>("bulanan");
 
+  // Penjualan dalam periode terpilih (hari ini / pekan ini / bulan ini / tahun ini).
+  // Dipakai utk Per Tipe Pembayaran & Produk Terlaris agar ikut berubah saat
+  // periode diganti. (Tren Penjualan tetap menampilkan seluruh data, dikelompokkan.)
+  const inPeriod = useMemo(() => {
+    const range = periodRange(g as Period);
+    const parse = (ds: string) => {
+      const s = /^\d{4}-\d{2}-\d{2}$/.test(ds) ? ds + "T00:00:00" : ds;
+      return new Date(s).getTime();
+    };
+    return sales.filter((s) => {
+      const t = parse(s.tanggal_beli);
+      if (range.from && t < range.from.getTime()) return false;
+      if (range.to && t > range.to.getTime()) return false;
+      return true;
+    });
+  }, [sales, g]);
+
   const timeSeries = useMemo(() => {
     const map = new Map<string, number>();
     sales.forEach((s) => {
@@ -58,15 +76,15 @@ export default function SalesDashboard({
 
   const byPayment = useMemo(() => {
     const map = new Map<string, number>();
-    sales.forEach((s) =>
+    inPeriod.forEach((s) =>
       map.set(s.tipe_pembayaran, (map.get(s.tipe_pembayaran) ?? 0) + Number(s.total) + Number(s.addons_total ?? 0))
     );
     return Array.from(map, ([name, value]) => ({ name, value }));
-  }, [sales]);
+  }, [inPeriod]);
 
   const byProduct = useMemo(() => {
     const map = new Map<string, number>();
-    sales.forEach((s) => {
+    inPeriod.forEach((s) => {
       const name =
         products.find((p) => p.id_product === s.id_product)?.nama_produk ?? s.id_product ?? "Lainnya";
       map.set(name, (map.get(name) ?? 0) + Number(s.total));
@@ -74,7 +92,7 @@ export default function SalesDashboard({
     return Array.from(map, ([name, total]) => ({ name, total }))
       .sort((a, b) => b.total - a.total)
       .slice(0, 6);
-  }, [sales, products]);
+  }, [inPeriod, products]);
 
   return (
     <div className="space-y-5">
@@ -120,7 +138,17 @@ export default function SalesDashboard({
         </div>
 
         <div className="card">
-          <h2 className="mb-3 text-sm font-semibold">Per Tipe Pembayaran</h2>
+          <h2 className="mb-3 text-sm font-semibold">
+            Per Tipe Pembayaran{" "}
+            <span className="font-normal capitalize" style={{ color: "var(--muted)" }}>
+              ({g})
+            </span>
+          </h2>
+          {byPayment.length === 0 ? (
+            <div className="py-10 text-center text-sm" style={{ color: "var(--muted)" }}>
+              Belum ada penjualan pada periode ini.
+            </div>
+          ) : (
           <ResponsiveContainer width="100%" height={240}>
             <PieChart>
               <Pie
@@ -141,10 +169,21 @@ export default function SalesDashboard({
               <Tooltip formatter={(v: number) => formatIDR(v)} />
             </PieChart>
           </ResponsiveContainer>
+          )}
         </div>
 
         <div className="card">
-          <h2 className="mb-3 text-sm font-semibold">Produk Terlaris</h2>
+          <h2 className="mb-3 text-sm font-semibold">
+            Produk Terlaris{" "}
+            <span className="font-normal capitalize" style={{ color: "var(--muted)" }}>
+              ({g})
+            </span>
+          </h2>
+          {byProduct.length === 0 ? (
+            <div className="py-10 text-center text-sm" style={{ color: "var(--muted)" }}>
+              Belum ada penjualan pada periode ini.
+            </div>
+          ) : (
           <ResponsiveContainer width="100%" height={240}>
             <BarChart data={byProduct} layout="vertical" margin={{ left: 10 }}>
               <CartesianGrid strokeDasharray="3 3" opacity={0.15} horizontal={false} />
@@ -163,6 +202,7 @@ export default function SalesDashboard({
               />
             </BarChart>
           </ResponsiveContainer>
+          )}
         </div>
 
       </div>
