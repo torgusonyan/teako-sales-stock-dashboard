@@ -9,7 +9,7 @@ export default function KpiCard({
 }: {
   label: string;
   value: string;
-  delta?: number;
+  delta?: number | null;
   hint?: string;
   accent?: boolean;
 }) {
@@ -23,17 +23,23 @@ export default function KpiCard({
       </div>
       <div className="kpi-value mt-1">{value}</div>
       {delta !== undefined && (
-        <div
-          className={`mt-1 text-xs font-medium ${
-            accent
-              ? ""
-              : delta >= 0
-                ? "text-green-600 dark:text-green-400"
-                : "text-red-600 dark:text-red-400"
-          }`}
-        >
-          {formatPercent(delta)} vs lalu
-        </div>
+        delta === null ? (
+          <div className="mt-1 text-xs font-medium" style={{ color: accent ? "var(--accent-ink)" : "var(--muted)", opacity: 0.8 }}>
+            baru · belum ada pembanding
+          </div>
+        ) : (
+          <div
+            className={`mt-1 text-xs font-medium ${
+              accent
+                ? ""
+                : delta >= 0
+                  ? "text-green-600 dark:text-green-400"
+                  : "text-red-600 dark:text-red-400"
+            }`}
+          >
+            {formatPercent(delta)} vs lalu
+          </div>
+        )
       )}
       {hint && (
         <div className="mt-1 text-xs" style={{ color: accent ? "var(--accent-ink)" : "var(--muted)", opacity: 0.7 }}>

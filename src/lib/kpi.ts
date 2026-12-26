@@ -30,7 +30,7 @@ function sumRange(sales: Sale[], from: Date, to: Date): number {
 }
 
 // Performance periode saat ini vs sebelumnya untuk day/week/month/year
-export function periodGrowth(sales: Sale[], g: Granularity): number {
+export function periodGrowth(sales: Sale[], g: Granularity): number | null {
   const now = new Date();
   const currentStart = startOf(now, g);
   const step =
@@ -47,6 +47,8 @@ export function periodGrowth(sales: Sale[], g: Granularity): number {
 
   const current = sumRange(sales, currentStart, nextStart);
   const previous = sumRange(sales, prevStart, currentStart);
+  // Tak ada data periode sebelumnya -> tak bisa dibandingkan (null = "baru").
+  if (previous === 0) return null;
   return growthPercent(current, previous);
 }
 
